@@ -23,14 +23,21 @@ typedef enum {
 } s21_bool;
 
 typedef enum {
-    OK,
-    IS_TOO_LARGE,
+    OUT_OF_RANGE = -1,
+    OK = 0,
+    IS_TOO_LARGE = 1,
     CONVERTATION_ERR = 1,
     CALCULATION_ERR = 1,
-    IS_TOO_SMALL,
-    DIV_BY_ZERO,
+    IS_TOO_SMALL = 2,
+    DIV_BY_ZERO = 3,
 } err_code;
 
+// константы
+static const unsigned bits_in_byte = 8;
+static const unsigned bits_in_int = 32;
+static const unsigned ints_in_mantissa = 3;
+static const unsigned bits_in_mantissa = ints_in_mantissa * bits_in_int;
+static const unsigned max_scale = 28;
 
 // Арифметические операторы
 int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result);  // Сложение двух чисел
@@ -53,10 +60,12 @@ int s21_from_decimal_to_int(s21_decimal src, int *dst);     // Преобраз�
 int s21_from_decimal_to_float(s21_decimal src, float *dst); // Преобразование из s21_decimal в float
 
 // Округление
-int s21_floor(s21_decimal value, s21_decimal *result);      // Округление вниз
+int s21_floor(s21_decimal value, s21_decimal *result);      // Округление до ближайшего целого числа вниз
 int s21_round(s21_decimal value, s21_decimal *result);      // Округление до ближайшего целого
 int s21_truncate(s21_decimal value, s21_decimal *result);   // Отбрасывание дробной части
-int s21_negate(s21_decimal value, s21_decimal *result);     // Изменение знака числа
+
+// Возвращает результат умножения указанного decimal на -1
+int s21_negate(s21_decimal value, s21_decimal *result);
 
 // Общие функции
 void printBinary(unsigned int x);
@@ -71,4 +80,5 @@ int is_zero(s21_decimal const *value);          // Проверка на нол�
 // Получение и установка битов
 int get_bit(s21_decimal value, int bit_index);                  // Получение значения бита по индексу
 int set_bit(s21_decimal *value, int bit_index, int bit_value);  // Установка значения бита по индексу
+
 #endif

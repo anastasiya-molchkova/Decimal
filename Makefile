@@ -68,5 +68,5 @@ memtest: all
 	rm -rf $(OBJ_DIR) s21_decimal.a memtest
 
 run:
-	@$(CC) -Werror work.c
-	@./a.out
+	gcc -Werror -Wextra common.c work.c
+	./a.out
