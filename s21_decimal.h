@@ -4,8 +4,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define MAX_INTS 4 
+
 typedef union {
-    unsigned bits[4];
+    unsigned bits[MAX_INTS];
     struct {
         unsigned low;
         unsigned middle;
