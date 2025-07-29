@@ -3,7 +3,7 @@
 // Функции для проверки состояния числа
 int is_nan(s21_decimal value);                  // Проверка на NaN (не число)
 int is_inf(s21_decimal value);                  // Проверка на бесконечность
-int is_valid(s21_decimal value);                // Проверка на корректность числа 
+int is_valid(s21_decimal value);                // Проверка на корректность числа ???
 
 // Проверка на ноль
 int is_zero(s21_decimal const *value) {
@@ -13,7 +13,7 @@ int is_zero(s21_decimal const *value) {
 // вспомогательная функция для get и set bit
 int get_correct_offset(int bit_index, int* byte_index, int* bit_offset)
 {
-    int res = 0;
+    res_code res = OK;
     if (bit_index < 0 || ((unsigned)bit_index >= bits_in_mantissa))
         res = OUT_OF_RANGE;
     *byte_index = bit_index / bits_in_int;           // Индекс байта 0,1,2
@@ -25,7 +25,7 @@ int get_correct_offset(int bit_index, int* byte_index, int* bit_offset)
 int get_bit(s21_decimal value, int bit_index) {
     int byte_index = 0;
     int bit_offset = 0;
-    int res = get_correct_offset(bit_index, &byte_index, &bit_offset);
+    res_code res = get_correct_offset(bit_index, &byte_index, &bit_offset);
     
     if ( res != OUT_OF_RANGE)
     {
@@ -39,7 +39,7 @@ int get_bit(s21_decimal value, int bit_index) {
 int set_bit(s21_decimal *value, int bit_index, int bit_value) {
     int byte_index = 0;
     int bit_offset = 0;
-    int res = get_correct_offset(bit_index, &byte_index, &bit_offset);
+    res_code res = get_correct_offset(bit_index, &byte_index, &bit_offset);
     
     if (res != OUT_OF_RANGE)
     {
@@ -80,4 +80,11 @@ int s21_negate(s21_decimal value, s21_decimal *result)
     result->is_negative = !(value.is_negative);
     
     return OK;
+}
+
+// зануляет переданный децимал
+void make_zero_decimal(s21_decimal* dcm)
+{
+    for (unsigned i = 0; i <= ints_in_mantissa; i++ )
+        dcm->bits[i] = 0;
 }

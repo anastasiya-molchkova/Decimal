@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>            // для конвертации из float в decimal
 
 typedef union {
     unsigned bits[4];
@@ -30,7 +31,7 @@ typedef enum {
     CALCULATION_ERR = 1,
     IS_TOO_SMALL = 2,
     DIV_BY_ZERO = 3,
-} err_code;
+} res_code;
 
 // константы
 static const unsigned bits_in_byte = 8;
@@ -69,7 +70,8 @@ int s21_negate(s21_decimal value, s21_decimal *result);
 
 // Общие функции
 void printBinary(unsigned int x);
-void printDecimalBinary(s21_decimal num); 
+void printDecimalBinary(s21_decimal num);
+void make_zero_decimal(s21_decimal* dcm); 
 
 // Функции для проверки состояния числа
 int is_nan(s21_decimal value);                  // Проверка на NaN (не число)
