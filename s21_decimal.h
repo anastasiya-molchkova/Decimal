@@ -47,7 +47,7 @@ typedef enum {
     OUT_OF_RANGE = -1,
     OK = 0,
     IS_TOO_LARGE = 1,
-    CONVERTATIONS_ERR = 1,
+    CONVERTATION_ERR = 1,
     CALCULATION_ERR = 1,
     IS_TOO_SMALL = 2,
     DIV_BY_ZERO = 3,
