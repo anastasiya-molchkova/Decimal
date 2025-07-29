@@ -55,7 +55,12 @@ int set_bit(s21_decimal *value, int bit_index, int bit_value) {
 // выводит на экран  число типа unsigned int в двоичной записи
 void printBinary(unsigned num) {
     for (int i = bits_in_int - 1; i >= 0; i--) {
-        printf("%d", (num >> i) & 1);
+        if (((num >> i) & 1) == 0) {
+             printf("0");
+        } else {
+            printf("\033[3m1\033[0m");
+        }
+        // printf("%d", (num >> i) & 1);
         if (i % bits_in_byte == 0) printf(" ");
     }
     printf("\n");
@@ -63,7 +68,15 @@ void printBinary(unsigned num) {
 
 // выводит на экран decimal число в двоичной записи
 void printDecimalBinary(s21_decimal num) {
-    for(int i = ints_in_mantissa; i >= 0; i--) {
+    for(int i = INTS_IN_DECIMAL - 1; i >= 0; i--) {
+        printf("[%d] ", i);
+        printBinary(num.bits[i]);
+    }
+}
+
+void printBigDecimalBinary(big_decimal num, const char *ints) {
+    for(int i = INTS_IN_BIGDECIMAL - 1; i >= 0; i--) {
+        if (strlen(ints) && strchr(ints, '0' + i) == NULL) continue; // Пропускаем индексы, не указанные в строке
         printf("[%d] ", i);
         printBinary(num.bits[i]);
     }
@@ -80,4 +93,86 @@ int s21_negate(s21_decimal value, s21_decimal *result)
     result->is_negative = !(value.is_negative);
     
     return OK;
+}
+
+// Смещение битов влево на Shift
+int decimalShiftLeft(s21_decimal *value, unsigned shift) {
+    int res = OK;
+
+    if (res == OK && shift > 0) {
+        unsigned overflow = 0;
+        for (unsigned i = 0; i < ints_in_mantissa; i++) {
+            unsigned memo = value->bits[i];
+            value->bits[i] = (memo << shift) | overflow; // Сдвиг влево с учетом предыдущего переполнения
+            overflow = memo >> (bits_in_int - shift); // Сохраняем переполнение
+        }
+        // Если в overflow есть значение для bits[3], возвращаем ошибку переполнения
+        if (overflow != 0) {
+            res = OUT_OF_RANGE; 
+        }
+    }
+
+    return res;
+}
+
+// Сложение мантисс двух чисел
+int addDecimalMantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
+    int res = OK;
+
+    unsigned memo = 0;
+    for (unsigned i = 0; res == OK && i < bits_in_mantissa; i++) {
+        unsigned sum = get_bit(value_1, i) + get_bit(value_2, i) + memo;
+        if (sum > 1) {
+            memo = 1; // Перенос в следующий бит
+        } else {
+            memo = 0;
+        }
+        sum %= 2; // 1 + 1 = 2 % 2 = 0
+        res = set_bit(result, i, sum);
+    }
+
+    if (memo > 0) {
+        // Если остался перенос в bits[3], значит переполнение
+        res = OUT_OF_RANGE;
+        printf("addDecimalMantissa: overflow occurred, returning OUT_OF_RANGE\n");
+    }
+
+    return res;
+}
+
+int decimalMultiplyBy10(s21_decimal *value) {
+    int res = OK;
+    
+    value->scale++; // Увеличиваем scale на 1
+    if (value->scale > max_scale) {
+        res = OUT_OF_RANGE; // Проверка на переполнение scale
+        printf("s21_decimalMultiplyBy10: scale overflow, returning OUT_OF_RANGE\n");
+    }
+    
+    s21_decimal dec1 = *value; 
+    s21_decimal dec2 = *value; 
+    if (res == OK)
+        res = decimalShiftLeft(&dec1, 3);// умножение на 8
+    if (res == OK) 
+        res = decimalShiftLeft(&dec2, 1);// умножение на 2
+    if (res == OK) 
+        res = addDecimalMantissa(dec1, dec2, value); // Сложение "двинутых" мантисс 8 + 2 = 10
+
+    return res;
+}
+
+int decimalAllignment(s21_decimal *value_1, s21_decimal *value_2) {
+    int res = OK;
+
+    if (value_1->scale > value_2->scale) {
+        unsigned scale_diff = value_1->scale - value_2->scale;
+        for (unsigned i = 0; res == OK && i < scale_diff; i++)
+            res = decimalMultiplyBy10(value_2); // Умножаем value_2 на 10 scale_diff раз
+    } else if (value_2->scale > value_1->scale) {
+        unsigned scale_diff = value_2->scale - value_1->scale;
+        for (unsigned i = 0; res == OK && i < scale_diff; i++)
+            res = decimalMultiplyBy10(value_1); // Умножаем value_1 на 10 scale_diff раз
+    }
+
+    return res;
 }

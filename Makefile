@@ -9,7 +9,7 @@ ifeq ($(UNAME), Linux)
 	MEMTEST_EXEC = valgrind
 endif
 
-SRC = $(wildcard units/*.c)
+SRC = common.c $(wildcard units/*.c)
 
 OBJ_DIR = obj
 OBJ = $(patsubst %.c, $(OBJ_DIR)/%.o, $(SRC))
@@ -18,7 +18,6 @@ TEST_EXEC = test_s21_decimal
 GCOV_DIR = gcov_report
 
 all: clean s21_decimal.a
-# all: run
 
 s21_decimal.a: $(OBJ)
 	ar rcs $@ $^
@@ -68,5 +67,5 @@ memtest: all
 	rm -rf $(OBJ_DIR) s21_decimal.a memtest
 
 run:
-	gcc -Werror -Wextra common.c work.c
+	gcc -Werror -Wextra units/bigdecimal.c common.c work.c
 	./a.out

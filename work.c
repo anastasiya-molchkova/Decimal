@@ -1,116 +1,126 @@
 #include "s21_decimal.h"
 
-// Смещение битов влево на Shift
-int decimalShiftLeft(s21_decimal *value, unsigned shift) {
-    int res = OK;
-
-    if (res == OK && shift > 0) {
-        unsigned overflow = 0;
-        for (unsigned i = 0; i < MAX_INTS - 1; i++) {
-            unsigned temp = value->bits[i];
-            value->bits[i] = (temp << shift) | overflow; // Сдвиг влево с учетом предыдущего переполнения
-            overflow = temp >> (bits_in_int - shift); // Сохраняем переполнение
-        }
-        // Если в overflow есть значение для bits[3], возвращаем ошибку переполнения
-        if (overflow != 0) {
-            res = OUT_OF_RANGE; 
-            printf("decimalShiftLeft: overflow occurred, returning OUT_OF_RANGE\n");
-        }
-    }
-
-    return res;
-}
-
-// Сложение мантисс двух чисел
-int addDecimalMantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
-    int res = OK;
-
-    unsigned temp = 0;
-    for (unsigned i = 0; res == OK && i < bits_in_mantissa; i++) {
-        unsigned sum = get_bit(value_1, i) + get_bit(value_2, i) + temp;
-        if (sum > 1) {
-            temp = 1; // Перенос в следующий бит
-        } else {
-            temp = 0;
-        }
-        sum %= 2; // 1 + 1 = 2 % 2 = 0
-        res = set_bit(result, i, sum);
-    }
-
-    if (temp > 0) {
-        // Если остался перенос в bits[3], значит переполнение
-        res = OUT_OF_RANGE;
-        printf("addDecimalMantissa: overflow occurred, returning OUT_OF_RANGE\n");
-    }
-
-    return res;
-}
-
-int decimalMultiplyBy10(s21_decimal *value) {
-    int res = OK;
-    
-    value->scale++; // Увеличиваем scale на 1
-    if (value->scale > max_scale) {
-        res = OUT_OF_RANGE; // Проверка на переполнение scale
-        printf("s21_decimalMultiplyBy10: scale overflow, returning OUT_OF_RANGE\n");
-    }
-    
-    s21_decimal dec1 = *value; 
-    s21_decimal dec2 = *value; 
-    if (res == OK)
-        res = decimalShiftLeft(&dec1, 3);// умножение на 8
-    if (res == OK) 
-        res = decimalShiftLeft(&dec2, 1);// умножение на 2
-    if (res == OK) 
-        res = addDecimalMantissa(dec1, dec2, value); // Сложение "двинутых" мантисс 8 + 2 = 10
-
-    return res;
-}
-
-int decimalAlligment(s21_decimal *value_1, s21_decimal *value_2) {
-    int res = OK;
-
-    if (value_1->scale > value_2->scale) {
-        unsigned scale_diff = value_1->scale - value_2->scale;
-        for (unsigned i = 0; res == OK && i < scale_diff; i++)
-            res = decimalMultiplyBy10(value_2); // Умножаем value_2 на 10 scale_diff раз
-    } else if (value_2->scale > value_1->scale) {
-        unsigned scale_diff = value_2->scale - value_1->scale;
-        for (unsigned i = 0; res == OK && i < scale_diff; i++)
-            res = decimalMultiplyBy10(value_1); // Умножаем value_1 на 10 scale_diff раз
-    }
-
-    return res;
-}
-
 int main() {
 
+
+    big_decimal bdcm1 = {0};
+    big_decimal bdcm2 = {0};
+    big_decimal bdcm3 = {0};
+
+
+
+    // // Пример использования bigdec_Allignment
+    // bdcm1.bits[0] = 1;
+    // bdcm1.scale = 28;
+
+    // bdcm2.bits[0] = 1;
+    // bdcm2.scale = 0;
+
+    // printf("BigDecimal_1 before alignment:\n");
+    // printBigDecimalBinary(bdcm1, "701");
+    // printf("BigDecimal_1 scale: %u bits[0]: %u\n\n", bdcm1.scale, bdcm1.bits[0]);
+
+    // printf("BigDecimal_2 before alignment:\n");
+    // printBigDecimalBinary(bdcm2, "701");
+    // printf("BigDecimal_2 scale: %u bits[0]: %u\n\n", bdcm2.scale, bdcm2.bits[0]);
+
+    // //  выравнивание scale двух чисел
+    // bigdec_Allignment(&bdcm1, &bdcm2);
+
+
+    // printf("BigDecimal_1 after alignment:\n");
+    // printBigDecimalBinary(bdcm1, "701");
+    // printf("BigDecimal_1 scale: %u bits[0]: %u\n\n", bdcm1.scale, bdcm1.bits[0]);
+
+    // printf("BigDecimal_2 after alignment:\n");
+    // printBigDecimalBinary(bdcm2, "");
+    // printf("BigDecimal_2 scale: %u bits[0]: %u\n\n", bdcm2.scale, bdcm2.bits[0]);
+
+
+
+    //  умножение на 10
+    bdcm1.bits[0] = 1;
+    for(int i=0; i < 5; i++)
+        bigdec_MultiplyBy10(&bdcm1);
+    printBigDecimalBinary(bdcm1, "");
+    printf("BigDecimal_1 scale: %u bits[0]: %u\n\n", bdcm1.scale, bdcm1.bits[0]);
+
+
+    // // Пример использования addDecimalMantissa
+    // bdcm1.bits[0] = 0b11111111111111111111111111111111;
+    // bdcm1.bits[1] = 0b11111111111111111111111111111111;
+    // bdcm1.bits[2] = 0b11111111111111111111111111111111;
+    // bdcm1.bits[3] = 0b11111111111111111111111111111111;
+    // bdcm1.bits[4] = 0b11111111111111111111111111111111;
+    // bdcm1.bits[5] = 0b11111111111111111111111111111111;
+    // bdcm1.bits[6] = 0b01111111111111111111111111111111;
+
+    // bdcm2.bits[0] = 0b11111111111111111111111111111111;
+    // bdcm2.bits[1] = 0b11111111111111111111111111111111;
+    // bdcm2.bits[2] = 0b11111111111111111111111111111111;
+    // bdcm2.bits[3] = 0b11111111111111111111111111111111;
+    // bdcm2.bits[4] = 0b11111111111111111111111111111111;
+    // bdcm2.bits[5] = 0b11111111111111111111111111111111;
+    // bdcm2.bits[6] = 0b11111111111111111111111111111111;
+
+    // printf("bdcm1 defore add:\n");
+    // printBigDecimalBinary(bdcm1, "");
+    // printf("Result bits[0]: %u\n", bdcm1.bits[0]);
+
+    // printf("\nbdcm2 before add:\n");
+    // printBigDecimalBinary(bdcm2, "");
+    // printf("Result bits[0]: %u\n", bdcm2.bits[0]);
+
+    // bigdec_addMantissa(bdcm1, bdcm2, &bdcm3);
+    // printf("\nAfter add bdcm1 + bdcm2:\n");
+    // printBigDecimalBinary(bdcm3, "");
+    // printf("dcm3 result bits[0]: %u\n", bdcm3.bits[0]);
+
+
+ 
+
+
+
+    // Пример использования bigdec_set_bit
+    // bdcm1.bits[0] = 255;
+    // bdcm1.bits[1] = 255;
+    // bdcm1.bits[2] = 255;
+    // bdcm1.bits[3] = 255;
+    // bdcm1.bits[4] = 255;
+    // bdcm1.bits[5] = 255;
+    // bdcm1.bits[6] = 255;
+    // printBigDecimalBinary(bdcm1);
+    // printf("\n");    
+    // bigdec_ShiftLeft(&bdcm1, 25);
+    // printBigDecimalBinary(bdcm1);
+
     
-    s21_decimal dcm1 = {0};
-    s21_decimal dcm2 = {0};
-    s21_decimal dcm3 = {0};
+    // s21_decimal dcm1 = {0};
+    // s21_decimal dcm2 = {0};
+    // s21_decimal dcm3 = {0};
 
-    // пример использования decimalAlligment
-    dcm1.bits[0] = 1;
-    dcm1.scale = 2;
-    dcm2.bits[0] = 1;
-    dcm2.scale = 3;
-    printf("Decimal_1 before alignment:\n");
-    printDecimalBinary(dcm1);
-    printf("Decimal_1 scale: %u bits[0]: %u\n\n", dcm1.scale, dcm1.bits[0]);
+    // // пример использования decimalAlligment
+    // dcm1.bits[0] = 1;
+    // dcm1.scale = 2;
+    // dcm2.bits[0] = 1;
+    // dcm2.scale = 3;
+    // printf("Decimal_1 before alignment:\n");
+    // printDecimalBinary(dcm1);
+    // printf("Decimal_1 scale: %u bits[0]: %u\n\n", dcm1.scale, dcm1.bits[0]);
 
-    printf("Decimal_2 before alignment:\n");
-    printDecimalBinary(dcm2);  
-    printf("Decimal_2 scale: %u bits[0]: %u\n\n", dcm2.scale, dcm2.bits[0]);
+    // printf("Decimal_2 before alignment:\n");
+    // printDecimalBinary(dcm2);  
+    // printf("Decimal_2 scale: %u bits[0]: %u\n\n", dcm2.scale, dcm2.bits[0]);
 
-    decimalAlligment(&dcm1, &dcm2);
-    printf("Decimal_1 after alignment:\n");
-    printDecimalBinary(dcm1);
-    printf("Decimal_1 scale: %u bits[0]: %u\n\n", dcm1.scale, dcm1.bits[0]);
+    // decimalAlligment(&dcm1, &dcm2);
 
-    printf("Decimal_2 after alignment:\n");
-    printDecimalBinary(dcm1);
-    printf("Decimal_2 scale: %u bits[0]: %u\n\n", dcm2.scale, dcm2.bits[0]);
+    // printf("Decimal_1 after alignment:\n");
+    // printDecimalBinary(dcm1);
+    // printf("Decimal_1 scale: %u bits[0]: %u\n\n", dcm1.scale, dcm1.bits[0]);
+
+    // printf("Decimal_2 after alignment:\n");
+    // printDecimalBinary(dcm1);
+    // printf("Decimal_2 scale: %u bits[0]: %u\n\n", dcm2.scale, dcm2.bits[0]);
 
 
 
