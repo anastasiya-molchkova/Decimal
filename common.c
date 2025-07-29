@@ -1,10 +1,5 @@
 #include "s21_decimal.h"
 
-// Функции для проверки состояния числа
-int is_nan(s21_decimal value);                  // Проверка на NaN (не число)
-int is_inf(s21_decimal value);                  // Проверка на бесконечность
-int is_valid(s21_decimal value);                // Проверка на корректность числа ???
-
 // Проверка на ноль
 int is_zero(s21_decimal const *value) {
     return !(value->bits[0] || value->bits[1] || value->bits[2]);
@@ -52,7 +47,7 @@ int set_bit(s21_decimal *value, int bit_index, int bit_value) {
     return res;
 }
 
-// выводит на экран  число типа unsigned int в двоичной записи
+// выводит на экран  число типа unsigned int в двоичной записи    -> *((unsigned*)&num)
 void printBinary(unsigned num) {
     for (int i = bits_in_int - 1; i >= 0; i--) {
         if (((num >> i) & 1) == 0) {
@@ -68,10 +63,18 @@ void printBinary(unsigned num) {
 
 // выводит на экран decimal число в двоичной записи
 void printDecimalBinary(s21_decimal num) {
-    for(int i = INTS_IN_DECIMAL - 1; i >= 0; i--) {
+    for(int i = ints_in_mantissa; i >= 0; i--) {
         printf("[%d] ", i);
         printBinary(num.bits[i]);
     }
+}
+
+// выводит на экран decimal  как инты
+void printDecimalAsInts(s21_decimal num) {
+    if (num.is_negative) putc('-', stdout);
+    for(int i = ints_in_mantissa-1; i >= 0; i--)
+        printf("%u ", num.bits[i]);
+    printf("scale = %u\n", num.scale);
 }
 
 void printBigDecimalBinary(big_decimal num, const char *ints) {
@@ -92,7 +95,8 @@ void make_zero_decimal(s21_decimal* dcm)
 // Возвращает результат умножения указанного decimal на -1
 int s21_negate(s21_decimal value, s21_decimal *result)
 {
-    for (int i = 0; i <= ints_in_mantissa; i++)
+    if (!result) return CALCULATION_ERR;
+    for (unsigned i = 0; i <= ints_in_mantissa; i++)
         result->bits[i] = value.bits[i];
 
     result->is_negative = !(value.is_negative);
@@ -100,7 +104,7 @@ int s21_negate(s21_decimal value, s21_decimal *result)
     return OK;
 }
 
-// Смещение битов влево на Shift
+// Смещение битов влево на shift
 int decimalShiftLeft(s21_decimal *value, unsigned shift) {
     int res = OK;
 
@@ -127,11 +131,10 @@ int addDecimalMantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *re
     unsigned memo = 0;
     for (unsigned i = 0; res == OK && i < bits_in_mantissa; i++) {
         unsigned sum = get_bit(value_1, i) + get_bit(value_2, i) + memo;
-        if (sum > 1) {
+        if (sum > 1)
             memo = 1; // Перенос в следующий бит
-        } else {
+        else
             memo = 0;
-        }
         sum %= 2; // 1 + 1 = 2 % 2 = 0
         res = set_bit(result, i, sum);
     }
@@ -148,18 +151,19 @@ int addDecimalMantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *re
 int decimalMultiplyBy10(s21_decimal *value) {
     int res = OK;
     
-    value->scale++; // Увеличиваем scale на 1
-    if (value->scale > max_scale) {
-        res = OUT_OF_RANGE; // Проверка на переполнение scale
-        printf("s21_decimalMultiplyBy10: scale overflow, returning OUT_OF_RANGE\n");
+    if (value->scale >= max_scale) {
+        res = OUT_OF_RANGE;
+        printf("s21_decimalMultiplyBy10: scale overflow, returned OUT_OF_RANGE\n");
     }
+    else 
+        value->scale++;
     
     s21_decimal dec1 = *value; 
     s21_decimal dec2 = *value; 
     if (res == OK)
-        res = decimalShiftLeft(&dec1, 3);// умножение на 8
+        res = decimalShiftLeft(&dec1, 3);  // умножение на 8
     if (res == OK) 
-        res = decimalShiftLeft(&dec2, 1);// умножение на 2
+        res = decimalShiftLeft(&dec2, 1);  // умножение на 2
     if (res == OK) 
         res = addDecimalMantissa(dec1, dec2, value); // Сложение "двинутых" мантисс 8 + 2 = 10
 

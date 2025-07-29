@@ -16,14 +16,15 @@ int s21_truncate(s21_decimal value, s21_decimal *result)
     {
         make_zero_decimal(result);
         result->is_negative = value.is_negative;        // scale оставляем 0
-        for (int i = 0; i <= ints_in_mantissa; i++)
+        for (unsigned i = 0; i <= ints_in_mantissa; i++)
             result->bits[i] = value.bits[i];
-        int scale = (int)value.scale;
-        while (scale) 
-        {
-            bitwise_div_by_ten(result);                 // деление на 10 
-            --scale;
-        }
+        // int scale = (int)value.scale;
+        // while (scale) 
+        // {
+        //     bitwise_div_by_ten(result);                 // деление на 10 нацело (остаток игнорируем)
+        //     --scale;
+        // }
     }
     return truncation_res;
+    
 }  
