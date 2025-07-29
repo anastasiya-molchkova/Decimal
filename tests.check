@@ -1,5 +1,6 @@
 #include "s21_decimal.h"
 #include <stdio.h>
+#include <math.h>
 
 
 // ##################################################################### //
@@ -194,14 +195,47 @@ ck_assert_int_eq(value3.bits[7], 1);// overflow in the last bit
 
 
 // ##################################################################### //
-// ----------------------------- bigdec_MultiplyBy10    -------------------- //
+// ----------------------------- bigdec_MultiplyBy10-------------------- //
 // ##################################################################### //
 
-// #test bigdec_MultiplyBy10_test1
-// big_decimal value1 = {0};
-// value1.bits[0] = 1;
-// for(int i=0; i < 5; i++) {
-//     bigdec_MultiplyBy10(&value1);
-//     // ck_assert_int_eq(value1.bits[0], 10 * i); // 1 * 10^5 = 100000
-//     ck_assert_int_eq(value1.scale, i); // scale should remain 0
-// }
+#test bigdec_MultiplyBy10_test1
+big_decimal value1 = {0};
+value1.bits[0] = 1;
+for(int i=0; i < 9; i++) {
+    bigdec_MultiplyBy10(&value1);
+    ck_assert_int_eq(value1.bits[0], pow(10, i+1)); // 1 * 10^5 = 100000
+    ck_assert_int_eq(value1.scale, i+1); // scale should remain 0
+}
+
+
+// ##################################################################### //
+// ----------------------------- bigdec_Allignment -------------------- //
+// ##################################################################### //
+#test bigdec_Allignment_test1
+big_decimal value1 = {0};
+big_decimal value2 = {0};
+
+value1.bits[0] = 1;
+value1.scale = 5;
+value2.bits[0] = 1;
+value2.scale = 0;
+ck_assert_int_eq(bigdec_Allignment(&value1, &value2), OK);
+ck_assert_int_eq(value1.scale, 5);
+ck_assert_int_eq(value2.scale, 5);
+ck_assert_int_eq(value1.bits[0], 1);
+ck_assert_int_eq(value2.bits[0], 100000); // 1 * 10^5
+
+
+#test bigdec_Allignment_test2
+big_decimal value1 = {0};
+big_decimal value2 = {0};
+
+value1.bits[0] = 1;
+value1.scale = 0;
+value2.bits[0] = 1;
+value2.scale = 5;
+ck_assert_int_eq(bigdec_Allignment(&value1, &value2), OK);
+ck_assert_int_eq(value1.scale, 5);
+ck_assert_int_eq(value2.scale, 5);
+ck_assert_int_eq(value1.bits[0], 100000); // 1 * 10^5
+ck_assert_int_eq(value2.bits[0], 1);

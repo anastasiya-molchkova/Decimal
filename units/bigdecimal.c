@@ -80,8 +80,10 @@ int bigdec_addMantissa(big_decimal value_1, big_decimal value_2, big_decimal *re
         bigdec_set_bit(result, i+1, memo);
     }
 
-    if (memo > 0)
-        printf("bigdec_addMantissa: overflow occurred, returning OUT_OF_RANGE\n");
+    // if (memo > 0) {
+    //     res = OUT_OF_RANGE; // Если остался перенос в bits[7], значит переполнение
+    //     printf("bigdec_addMantissa: overflow occurred, returning OUT_OF_RANGE\n");
+    // }
 
     return res;
 }

@@ -11,7 +11,7 @@ int main() {
 
     // // Пример использования bigdec_Allignment
     // bdcm1.bits[0] = 1;
-    // bdcm1.scale = 28;
+    // bdcm1.scale = 5;
 
     // bdcm2.bits[0] = 1;
     // bdcm2.scale = 0;
@@ -34,16 +34,17 @@ int main() {
 
     // printf("BigDecimal_2 after alignment:\n");
     // printBigDecimalBinary(bdcm2, "");
-    // printf("BigDecimal_2 scale: %u bits[0]: %u\n\n", bdcm2.scale, bdcm2.bits[0]);
+    // printf("BigDecimal_2 scale: %u bits[0]: %u\n", bdcm2.scale, bdcm2.bits[0]);
 
 
 
-    //  умножение на 10
-    bdcm1.bits[0] = 1;
-    for(int i=0; i < 5; i++)
-        bigdec_MultiplyBy10(&bdcm1);
-    printBigDecimalBinary(bdcm1, "");
-    printf("BigDecimal_1 scale: %u bits[0]: %u\n\n", bdcm1.scale, bdcm1.bits[0]);
+
+    // //  умножение на 10
+    // bdcm1.bits[0] = 1;
+    // for(int i=0; i < 50; i++)
+    //     bigdec_MultiplyBy10(&bdcm1);
+    // printBigDecimalBinary(bdcm1, "");
+    // printf("BigDecimal_1 scale: %u bits[0]: %u\n\n", bdcm1.scale, bdcm1.bits[0]);
 
 
     // // Пример использования addDecimalMantissa
@@ -94,10 +95,17 @@ int main() {
     // bigdec_ShiftLeft(&bdcm1, 25);
     // printBigDecimalBinary(bdcm1);
 
+
+
+// ##################################################################### //
+// ----------------------------- decimal funcs -------------------- //
+// ##################################################################### //
+
+
     
-    // s21_decimal dcm1 = {0};
-    // s21_decimal dcm2 = {0};
-    // s21_decimal dcm3 = {0};
+    s21_decimal dcm1 = {0};
+    s21_decimal dcm2 = {0};
+    s21_decimal dcm3 = {0};
 
     // // пример использования decimalAlligment
     // dcm1.bits[0] = 1;
@@ -144,21 +152,25 @@ int main() {
 
 
 
-    // // Пример использования addDecimalMantissa
-    // dcm1.bits[0] = 15;
-    // dcm2.bits[0] = 15;
-    // printf("dcm1 defore add:\n");
-    // printDecimalBinary(dcm1);
-    // printf("Result bits[0]: %u\n", dcm1.bits[0]);
+    // Пример использования addDecimalMantissa
+    dcm1.bits[0] = 0b11111111111111111111111111111111;
+    dcm2.bits[0] = 0b11111111111111111111111111111111;
 
-    // printf("\ndcm2 before add:\n");
-    // printDecimalBinary(dcm2);
-    // printf("Result bits[0]: %u\n", dcm2.bits[0]);
+    dcm1.bits[0] = 15;
+    dcm2.bits[0] = 15;
 
-    // addDecimalMantissa(dcm1, dcm2, &dcm3);
-    // printf("\nAfter add dcm1 + dcm2:\n");
-    // printDecimalBinary(dcm3);
-    // printf("dcm3 result bits[0]: %u\n", dcm3.bits[0]);
+    printf("dcm1 defore add:\n");
+    printDecimalBinary(dcm1);
+    printf("Result bits[0]: %u\n", dcm1.bits[0]);
+
+    printf("\ndcm2 before add:\n");
+    printDecimalBinary(dcm2);
+    printf("Result bits[0]: %u\n", dcm2.bits[0]);
+
+    addDecimalMantissa(dcm1, dcm2, &dcm3);
+    printf("\nAfter add dcm1 + dcm2:\n");
+    printDecimalBinary(dcm3);
+    printf("dcm3 result bits[0]: %u\n", dcm3.bits[0]);
 
 
 
