@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
+#include <string.h>   // для конвертации из float в decimal
 
 // константы
 #define INTS_IN_DECIMAL 4
@@ -51,7 +51,7 @@ typedef enum {
     CALCULATION_ERR = 1,
     IS_TOO_SMALL = 2,
     DIV_BY_ZERO = 3,
-} err_code;
+} res_code;
 
 // Арифметические операторы
 int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result);  // Сложение двух чисел
@@ -85,6 +85,7 @@ int s21_negate(s21_decimal value, s21_decimal *result);
 void printBinary(unsigned int x);
 void printDecimalBinary(s21_decimal num); 
 void printBigDecimalBinary(big_decimal num, const char *ints);
+void make_zero_decimal(s21_decimal* dcm);
 
 // Функции для проверки состояния числа
 int is_nan(s21_decimal value);                  // Проверка на NaN (не число)
@@ -96,10 +97,10 @@ int is_zero(s21_decimal const *value);          // Проверка на нол�
 int get_bit(s21_decimal value, int bit_index);                  // Получение значения бита по индексу
 int set_bit(s21_decimal *value, int bit_index, int bit_value);  // Установка значения бита по индексу
 
-int decimalShiftLeft(s21_decimal *value, unsigned shift);           // Смещение битов влево на Shift
+int decimalShiftLeft(s21_decimal *value, unsigned shift);                              // Смещение битов влево на Shift
 int addDecimalMantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *result); // Сложение мантисс двух чисел
-int decimalMultiplyBy10(s21_decimal *value);                        // Умножение decimal на 10
-int decimalAlligment(s21_decimal *value_1, s21_decimal *value_2);   // Выравнивание scale двух decimal чисел
+int decimalMultiplyBy10(s21_decimal *value);                                           // Умножение decimal на 10
+int decimalAlligment(s21_decimal *value_1, s21_decimal *value_2);                      // Выравнивание scale двух decimal чисел
 
 // Функции для работы с big_decimal
 int bigdec_get_correct_offset(unsigned bit_index, unsigned* byte_index, unsigned* bit_offset);
@@ -108,6 +109,6 @@ int bigdec_set_bit(big_decimal *value, unsigned bit_index, unsigned bit_value);
 int bigdec_ShiftLeft(big_decimal *value, unsigned shift);
 int bigdec_addMantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
 int bigdec_MultiplyBy10(big_decimal *value);
-int bigdec_Allignment(big_decimal *value_1, big_decimal *value_2);
+int bigdec_Alignment(big_decimal *value_1, big_decimal *value_2);
 
 #endif
