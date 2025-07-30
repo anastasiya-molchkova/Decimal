@@ -105,7 +105,7 @@ int bigdec_MultiplyBy10(big_decimal *value) {
     return res;
 }
 
-int bigdec_Allignment(big_decimal *value_1, big_decimal *value_2) {
+int bigdec_Alignment(big_decimal *value_1, big_decimal *value_2) {
     int res = OK;
 
     if (value_1->scale > value_2->scale) {

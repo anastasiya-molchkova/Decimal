@@ -1,7 +1,7 @@
 #include "../s21_decimal.h"
 
 // Округление до ближайшего целого числа вниз
-int s21_floor(s21_decimal value, s21_decimal *result);      // 5465466
+int s21_floor(s21_decimal value, s21_decimal *result);      // 
 
 // Округление до ближайшего целого
 int s21_round(s21_decimal value, s21_decimal *result);      

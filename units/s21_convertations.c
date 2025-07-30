@@ -111,7 +111,7 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
             exp++;
             dst->scale = 0;
         }
-        if (res == OK) 
+        if (res == OK)
             dst->scale = (unsigned)(-exp);
     }
 
@@ -133,18 +133,22 @@ int s21_from_decimal_to_int(s21_decimal src, int *dst)
         // из README: если в числе decimal есть дробная часть, то её следует отбросить (0.9 преобразуется в 0)
             res = s21_truncate(src, &int_dec);
         // int_dec.scale == 0
-        if (int_dec.middle || int_dec.middle)
+        if (int_dec.middle || int_dec.high)
             res = CONVERTATION_ERR;
         
-        if (res == OK)
+        if (res == OK && (int_dec.low <= INT_MAX))
         {
             *dst = int_dec.low;
             if (is_negative) 
                 *dst += -1;
         }
-        else *dst = 0;
+        else 
+        {
+            *dst = 0;
+            res = CONVERTATION_ERR;
+        }
     }
-    return (res == OK)?OK:CONVERTATION_ERR;
+    return res;
 }     
 
 // Преобразование из s21_decimal в float
@@ -233,6 +237,28 @@ int main()
     dec.low = 43269000;
     dec.middle = 127;
     dec.scale = 6;
+    dec.is_negative = FALSE;
+    putc('\n', stdout);
+    printDecimalAsInts(dec);
+    if (s21_from_decimal_to_int(dec, &int_v) == OK)
+        printf("dec to int result: %d\n", int_v);
+    else printf("dec to int result: CONVERTATION_ERR\n");
+
+    make_zero_decimal(&dec);
+    dec.low = INT_MAX;
+    dec.middle = 0;
+    dec.scale = 0;
+    dec.is_negative = FALSE;
+    putc('\n', stdout);
+    printDecimalAsInts(dec);
+    if (s21_from_decimal_to_int(dec, &int_v) == OK)
+        printf("dec to int result: %d\n", int_v);
+    else printf("dec to int result: CONVERTATION_ERR\n");
+
+    make_zero_decimal(&dec);
+    dec.low = (unsigned)INT_MAX + 1;
+    dec.middle = 0;
+    dec.scale = 0;
     dec.is_negative = FALSE;
     putc('\n', stdout);
     printDecimalAsInts(dec);
