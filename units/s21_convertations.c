@@ -152,12 +152,40 @@ int s21_from_decimal_to_int(s21_decimal src, int *dst)
 }     
 
 // Преобразование из s21_decimal в float
-int s21_from_decimal_to_float(s21_decimal src, float *dst);
+int s21_from_decimal_to_float(s21_decimal src, float *dst)
+{
+    if (!dst) return CONVERTATION_ERR;
+    res_code res = OK;
+    *dst = 0.0;
+    if (!is_zero(&src))
+    {
+        long double big_float = 0;
+        for (unsigned i = 0; (i < bits_in_mantissa) && (res == OK); i++)
+        {
+            s21_bool is_one = get_bit(src, i);
+            long double tmp = big_float;
+            if (is_one)
+                big_float += pow(2, i);
+            if (big_float < tmp)        // сомнительная, но проверка на переполнение
+                res = IS_TOO_LARGE;
+        }
+        if (res == OK)
+        {
+            unsigned scale = src.scale;
+            while (scale--) big_float /= 10;
+            *dst = (float)big_float;
+        }
+    }
+
+    if (src.is_negative)
+        *dst *= -1;
+
+    return res;
+}
+
 /*
 int main()
 {
-    printf("main func:\n");
-
     float flt = 0.0003429853520f;         // 3.429854E-04
     printf("\nfloat numb = %+.6E\n", flt);
     s21_decimal dec = {{0, 0, 0, 0}};
@@ -265,6 +293,79 @@ int main()
     if (s21_from_decimal_to_int(dec, &int_v) == OK)
         printf("dec to int result: %d\n", int_v);
     else printf("dec to int result: CONVERTATION_ERR\n");
+
+    s21_decimal round_result = {{0,0,0,0}};
+    s21_decimal dec1 = {{0,0,0,545}};
+    dec1.scale = 1;
+    putc('\n', stdout);
+    printDecimalAsInts(dec1);
+    if (s21_floor(dec1, &round_result) == OK)
+    {
+        printf("rounding result: ");
+        printDecimalAsInts(round_result);
+    }
+    else printf("floor rounding result: CONVERTATION_ERR\n");
+
+    dec1.is_negative = TRUE;
+    putc('\n', stdout);
+    printDecimalAsInts(dec1);
+    if (s21_floor(dec1, &round_result) == OK)
+    {
+        printf("rounding result: ");
+        printDecimalAsInts(round_result);
+    }
+    else printf("floor rounding result: CONVERTATION_ERR\n");
+
+    putc('\n', stdout);
+    printDecimalAsInts(dec1);
+    if (s21_round(dec1, &round_result) == OK)
+    {
+        printf("rounding result: ");
+        printDecimalAsInts(round_result);
+    }
+    else printf("rounding result: CONVERTATION_ERR\n");
+
+    dec1.is_negative = FALSE;
+    dec1.low = 34012;
+    dec1.scale = 2;
+    putc('\n', stdout);
+    printDecimalAsInts(dec1);
+    if (s21_round(dec1, &round_result) == OK)
+    {
+        printf("rounding result: ");
+        printDecimalAsInts(round_result);
+    }
+    else printf("rounding result: CONVERTATION_ERR\n");
+
+    dec1.low = 34050;
+    putc('\n', stdout);
+    printDecimalAsInts(dec1);
+    if (s21_round(dec1, &round_result) == OK)
+    {
+        printf("rounding result: ");
+        printDecimalAsInts(round_result);
+    }
+    else printf("rounding result: CONVERTATION_ERR\n");
+
+    dec1.low = 34350;
+    putc('\n', stdout);
+    printDecimalAsInts(dec1);
+    if (s21_round(dec1, &round_result) == OK)
+    {
+        printf("rounding result: ");
+        printDecimalAsInts(round_result);
+    }
+    else printf("rounding result: CONVERTATION_ERR\n");
+
+    dec1.low = 34657;
+    putc('\n', stdout);
+    printDecimalAsInts(dec1);
+    if (s21_round(dec1, &round_result) == OK)
+    {
+        printf("rounding result: ");
+        printDecimalAsInts(round_result);
+    }
+    else printf("rounding result: CONVERTATION_ERR\n");
 
     return 0;
 }
