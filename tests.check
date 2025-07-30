@@ -211,7 +211,7 @@ for(int i=0; i < 9; i++) {
 // ##################################################################### //
 // ----------------------------- bigdec_Allignment -------------------- //
 // ##################################################################### //
-#test bigdec_Allignment_test1
+#test bigdec_Alignment_test1
 big_decimal value1 = {0};
 big_decimal value2 = {0};
 
@@ -219,14 +219,14 @@ value1.bits[0] = 1;
 value1.scale = 5;
 value2.bits[0] = 1;
 value2.scale = 0;
-ck_assert_int_eq(bigdec_Allignment(&value1, &value2), OK);
+ck_assert_int_eq(bigdec_Alignment(&value1, &value2), OK);
 ck_assert_int_eq(value1.scale, 5);
 ck_assert_int_eq(value2.scale, 5);
 ck_assert_int_eq(value1.bits[0], 1);
 ck_assert_int_eq(value2.bits[0], 100000); // 1 * 10^5
 
 
-#test bigdec_Allignment_test2
+#test bigdec_Alignment_test2
 big_decimal value1 = {0};
 big_decimal value2 = {0};
 
@@ -234,7 +234,7 @@ value1.bits[0] = 1;
 value1.scale = 0;
 value2.bits[0] = 1;
 value2.scale = 5;
-ck_assert_int_eq(bigdec_Allignment(&value1, &value2), OK);
+ck_assert_int_eq(bigdec_Alignment(&value1, &value2), OK);
 ck_assert_int_eq(value1.scale, 5);
 ck_assert_int_eq(value2.scale, 5);
 ck_assert_int_eq(value1.bits[0], 100000); // 1 * 10^5

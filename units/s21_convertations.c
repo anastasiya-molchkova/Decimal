@@ -153,7 +153,7 @@ int s21_from_decimal_to_int(s21_decimal src, int *dst)
 
 // Преобразование из s21_decimal в float
 int s21_from_decimal_to_float(s21_decimal src, float *dst);
-
+/*
 int main()
 {
     printf("main func:\n");
@@ -268,3 +268,4 @@ int main()
 
     return 0;
 }
+*/
