@@ -219,7 +219,7 @@ value1.bits[0] = 1;
 value1.scale = 5;
 value2.bits[0] = 1;
 value2.scale = 0;
-ck_assert_int_eq(bigdec_Allignment(&value1, &value2), OK);
+ck_assert_int_eq(bigdec_Alignment(&value1, &value2), OK);
 ck_assert_int_eq(value1.scale, 5);
 ck_assert_int_eq(value2.scale, 5);
 ck_assert_int_eq(value1.bits[0], 1);
@@ -234,7 +234,7 @@ value1.bits[0] = 1;
 value1.scale = 0;
 value2.bits[0] = 1;
 value2.scale = 5;
-ck_assert_int_eq(bigdec_Allignment(&value1, &value2), OK);
+ck_assert_int_eq(bigdec_Alignment(&value1, &value2), OK);
 ck_assert_int_eq(value1.scale, 5);
 ck_assert_int_eq(value2.scale, 5);
 ck_assert_int_eq(value1.bits[0], 100000); // 1 * 10^5
