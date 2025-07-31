@@ -3,9 +3,23 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>   // для конвертации из float в decimal
+#include <limits.h>   // для граничных значений типов (при преобразованиях)
+
+// константы
+#define INTS_IN_DECIMAL 4
+#define INTS_IN_BIGDECIMAL 8
+static const unsigned bits_in_byte = 8;
+static const unsigned bits_in_int = 32;
+static const unsigned ints_in_mantissa = 3;
+static const unsigned bits_in_mantissa = ints_in_mantissa * bits_in_int;
+//!!
+static const unsigned ints_in_big_mantissa = INTS_IN_BIGDECIMAL - 1;
+static const unsigned bits_in_big_mantissa = ints_in_big_mantissa * bits_in_int;
+static const unsigned max_scale = 28;
 
 typedef union {
-    unsigned bits[4];
+    unsigned bits[INTS_IN_DECIMAL];
     struct {
         unsigned low;
         unsigned middle;
@@ -16,6 +30,19 @@ typedef union {
         unsigned is_negative:1;
     };
 } s21_decimal;
+
+static const s21_decimal max_decimal = {{0x0, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF}};
+
+typedef union {
+    unsigned bits[INTS_IN_BIGDECIMAL];
+    struct {
+        unsigned mantissa[INTS_IN_BIGDECIMAL - 1];
+        unsigned lower_word:16;
+        unsigned scale:8;
+        unsigned zero:7;
+        unsigned is_negative:1;
+    };
+} big_decimal;
 
 typedef enum {
     FALSE,
@@ -30,14 +57,7 @@ typedef enum {
     CALCULATION_ERR = 1,
     IS_TOO_SMALL = 2,
     DIV_BY_ZERO = 3,
-} err_code;
-
-// константы
-static const unsigned bits_in_byte = 8;
-static const unsigned bits_in_int = 32;
-static const unsigned ints_in_mantissa = 3;
-static const unsigned bits_in_mantissa = ints_in_mantissa * bits_in_int;
-static const unsigned max_scale = 28;
+} res_code;
 
 // Арифметические операторы
 int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result);  // Сложение двух чисел
@@ -69,16 +89,39 @@ int s21_negate(s21_decimal value, s21_decimal *result);
 
 // Общие функции
 void printBinary(unsigned int x);
-void printDecimalBinary(s21_decimal num); 
+void printDecimalBinary(s21_decimal num);
+void printDecimalAsInts(s21_decimal num); 
+void printBigDecimalBinary(big_decimal num, const char *ints);
+void make_zero_decimal(s21_decimal* dcm);
 
 // Функции для проверки состояния числа
-int is_nan(s21_decimal value);                  // Проверка на NaN (не число)
-int is_inf(s21_decimal value);                  // Проверка на бесконечность
-int is_valid(s21_decimal value);                // Проверка на корректность числа 
+// int is_nan(s21_decimal value);                  // Проверка на NaN (не число)
+// int is_inf(s21_decimal value);                  // Проверка на бесконечность
+// int is_valid(s21_decimal value);                // Проверка на корректность числа 
 int is_zero(s21_decimal const *value);          // Проверка на ноль
 
 // Получение и установка битов
 int get_bit(s21_decimal value, int bit_index);                  // Получение значения бита по индексу
 int set_bit(s21_decimal *value, int bit_index, int bit_value);  // Установка значения бита по индексу
+
+int decimalShiftLeft(s21_decimal *value, unsigned shift);                              // Смещение битов влево на Shift
+int addDecimalMantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *result); // Сложение мантисс двух чисел
+int decimalMultiplyBy10(s21_decimal *value);                                           // Умножение decimal на 10
+int decimalAligment(s21_decimal *value_1, s21_decimal *value_2);                       // Выравнивание scale двух decimal чисел
+
+// Функции для работы с big_decimal
+int bigdec_get_correct_offset(unsigned bit_index, unsigned* byte_index, unsigned* bit_offset);
+int bigdec_get_bit(big_decimal value, unsigned bit_index);
+int bigdec_set_bit(big_decimal *value, unsigned bit_index, unsigned bit_value);
+int bigdec_ShiftLeft(big_decimal *value, unsigned shift);
+int bigdec_addMantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
+int bigdec_MultiplyBy10(big_decimal *value);
+int bigdec_Alignment(big_decimal *value_1, big_decimal *value_2);
+int decimal_to_bigdec(s21_decimal dec, big_decimal *big_dec);
+int bigdec_to_decimal(big_decimal big_dec, s21_decimal *dec);
+int bigdec_comparison_mantissa(big_decimal, big_decimal);  //сравнение -1:первое меньше, 0:равны, 1:первое больше
+int bigdec_ShiftRight(big_decimal *value, unsigned shift);
+int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
+int bigdec_sub_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result); //вычитание мантисс
 
 #endif
