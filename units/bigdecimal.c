@@ -1,5 +1,16 @@
 #include "../s21_decimal.h"
 
+// Проверка на ноль
+s21_bool bigdec_is_zero(s21_decimal const value) {
+    int res = TRUE;
+    for (unsigned i = 0; i < INTS_IN_BIGDECIMAL - 1; i++)
+        if (value.bits[i] != 0) {
+            res = FALSE; // не ноль
+            break;
+        }
+    return res; 
+}
+
 // вспомогательная функция для get и set bit
 int bigdec_get_correct_offset(unsigned bit_index, unsigned* byte_index, unsigned* bit_offset)
 {
@@ -77,13 +88,8 @@ int bigdec_addMantissa(big_decimal value_1, big_decimal value_2, big_decimal *re
         sum %= 2; // 1 + 1 = 2 % 2 = 0
         // printf("bigdec_addMantissa: i = %u, sum = %u, memo = %u\n", i, sum, memo);
         res = bigdec_set_bit(result, i, sum);
-        bigdec_set_bit(result, i+1, memo);
     }
-
-    // if (memo > 0) {
-    //     res = OUT_OF_RANGE; // Если остался перенос в bits[7], значит переполнение
-    //     printf("bigdec_addMantissa: overflow occurred, returning OUT_OF_RANGE\n");
-    // }
+    bigdec_set_bit(result, i+1, memo);
 
     return res;
 }

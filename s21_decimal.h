@@ -13,7 +13,10 @@ static const unsigned bits_in_byte = 8;
 static const unsigned bits_in_int = 32;
 static const unsigned ints_in_mantissa = 3;
 static const unsigned bits_in_mantissa = ints_in_mantissa * bits_in_int;
+static const unsigned ints_in_big_mantissa = INTS_IN_BIGDECIMAL - 1;
+static const unsigned bits_in_big_mantissa = ints_in_big_mantissa * bits_in_int;
 static const unsigned max_scale = 28;
+
 
 typedef union {
     unsigned bits[INTS_IN_DECIMAL];
