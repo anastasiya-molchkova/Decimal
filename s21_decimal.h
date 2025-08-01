@@ -110,18 +110,19 @@ int decimalMultiplyBy10(s21_decimal *value);                                    
 int decimalAligment(s21_decimal *value_1, s21_decimal *value_2);                       // Выравнивание scale двух decimal чисел
 
 // Функции для работы с big_decimal
-int bigdec_get_correct_offset(unsigned bit_index, unsigned* byte_index, unsigned* bit_offset);
+void bigdec_get_correct_offset(unsigned bit_index, unsigned* byte_index, unsigned* bit_offset);
 int bigdec_get_bit(big_decimal value, unsigned bit_index);
-int bigdec_set_bit(big_decimal *value, unsigned bit_index, unsigned bit_value);
-int bigdec_ShiftLeft(big_decimal *value, unsigned shift);
-int bigdec_addMantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
-int bigdec_MultiplyBy10(big_decimal *value);
-int bigdec_Alignment(big_decimal *value_1, big_decimal *value_2);
+void bigdec_set_bit(big_decimal *value, unsigned bit_index, unsigned bit_value);
+res_code bigdec_shift_left(big_decimal *value, const unsigned shift);
+void bigdec_add_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
+res_code bigdec_multiply_by_10(big_decimal *value);             // Умножение на 10
+res_code bigdec_alignment(big_decimal *value_1, big_decimal *value_2);
 int decimal_to_bigdec(s21_decimal dec, big_decimal *big_dec);
 int bigdec_to_decimal(big_decimal big_dec, s21_decimal *dec);
 int bigdec_comparison_mantissa(big_decimal, big_decimal);  //сравнение -1:первое меньше, 0:равны, 1:первое больше
-int bigdec_ShiftRight(big_decimal *value, unsigned shift);
+res_code bigdec_shift_right(big_decimal *value, const unsigned shift);
 int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
 int bigdec_sub_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result); //вычитание мантисс
+res_code bigdec_div_by_10(big_decimal* value);             // деление на 10 без нацело
 
 #endif
