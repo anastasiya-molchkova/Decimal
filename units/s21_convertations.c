@@ -98,7 +98,7 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
     while (exp > 0 && res == OK)
     // -exp == scale > 0 поэтому нужно уменьшить экспоненту до 0, умножая мантиссу на 10 
     {
-        res = decimalMultiplyBy10(dst);
+        res = decimal_multiply_by10(dst);
         exp--;
         dst->scale = 0;
     }
@@ -107,7 +107,7 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
     {
         while ((-exp > (int)max_scale) && (res == OK))
         {
-            res = decimalMultiplyBy10(dst);
+            res = decimal_multiply_by10(dst);
             exp++;
             dst->scale = 0;
         }

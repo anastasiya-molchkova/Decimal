@@ -104,18 +104,30 @@ int is_zero(s21_decimal const *value);          // Проверка на нол�
 int get_bit(s21_decimal value, int bit_index);                  // Получение значения бита по индексу
 int set_bit(s21_decimal *value, int bit_index, int bit_value);  // Установка значения бита по индексу
 
-int decimalShiftLeft(s21_decimal *value, unsigned shift);                              // Смещение битов влево на Shift
-int addDecimalMantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *result); // Сложение мантисс двух чисел
-int decimalMultiplyBy10(s21_decimal *value);                                           // Умножение decimal на 10
-int decimalAligment(s21_decimal *value_1, s21_decimal *value_2);                       // Выравнивание scale двух decimal чисел
+int decimal_shift_left(s21_decimal *value, unsigned shift);                              // Смещение битов влево на Shift
+int add_decimal_mantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *result); // Сложение мантисс двух чисел
+int decimal_multiply_by10(s21_decimal *value);                                           // Умножение decimal на 10
+int decimal_aligment(s21_decimal *value_1, s21_decimal *value_2);                       // Выравнивание scale двух decimal чисел
 
 // Функции для работы с big_decimal
+s21_bool bigdec_is_zero(big_decimal const value); // Проверка на ноль
 int bigdec_get_correct_offset(unsigned bit_index, unsigned* byte_index, unsigned* bit_offset);
 int bigdec_get_bit(big_decimal value, unsigned bit_index);
 int bigdec_set_bit(big_decimal *value, unsigned bit_index, unsigned bit_value);
-int bigdec_ShiftLeft(big_decimal *value, unsigned shift);
-int bigdec_addMantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
-int bigdec_MultiplyBy10(big_decimal *value);
-int bigdec_Alignment(big_decimal *value_1, big_decimal *value_2);
+int bigdec_shift_left(big_decimal *value, unsigned shift);
+int bigdec_add_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
+int bigdec_multiply_by10(big_decimal *value);
+int bigdec_alignment(big_decimal *value_1, big_decimal *value_2);
 
+res_code bigdec_shift_right(big_decimal *value, const unsigned shift);
+int bigdec_comparison_mantissa(big_decimal value_1, big_decimal value_2);
+int decimal_to_bigdec(s21_decimal dec, big_decimal *big_dec);
+int bigdec_sub_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
+int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
+res_code bigdec_div_by_10(big_decimal* value);
+
+
+// временные функции для печати s21_decimal
+void print_s21_decimal(const s21_decimal value);
+int string_to_decimal(const char* str, s21_decimal* result);
 #endif

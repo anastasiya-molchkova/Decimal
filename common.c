@@ -105,7 +105,7 @@ int s21_negate(s21_decimal value, s21_decimal *result)
 }
 
 // Смещение битов влево на shift
-int decimalShiftLeft(s21_decimal *value, unsigned shift) {
+int decimal_shift_left(s21_decimal *value, unsigned shift) {
     int res = OK;
 
     if (res == OK && shift > 0) {
@@ -125,7 +125,7 @@ int decimalShiftLeft(s21_decimal *value, unsigned shift) {
 }
 
 // Сложение мантисс двух чисел
-int addDecimalMantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
+int add_decimal_mantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
     int res = OK;
 
     unsigned memo = 0;
@@ -142,18 +142,18 @@ int addDecimalMantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *re
     if (memo > 0) {
         // Если остался перенос в bits[3], значит переполнение
         res = OUT_OF_RANGE;
-        printf("addDecimalMantissa: overflow occurred, returning OUT_OF_RANGE\n");
+        printf("add_decimal_mantissa: overflow occurred, returning OUT_OF_RANGE\n");
     }
 
     return res;
 }
 
-int decimalMultiplyBy10(s21_decimal *value) {
+int decimal_multiply_by10(s21_decimal *value) {
     int res = OK;
     
     if (value->scale >= max_scale) {
         res = OUT_OF_RANGE;
-        printf("s21_decimalMultiplyBy10: scale overflow, returned OUT_OF_RANGE\n");
+        printf("s21_decimal_multiply_by10: scale overflow, returned OUT_OF_RANGE\n");
     }
     else 
         value->scale++;
@@ -161,11 +161,11 @@ int decimalMultiplyBy10(s21_decimal *value) {
     s21_decimal dec1 = *value; 
     s21_decimal dec2 = *value; 
     if (res == OK)
-        res = decimalShiftLeft(&dec1, 3);  // умножение на 8
+        res = decimal_shift_left(&dec1, 3);  // умножение на 8
     if (res == OK) 
-        res = decimalShiftLeft(&dec2, 1);  // умножение на 2
+        res = decimal_shift_left(&dec2, 1);  // умножение на 2
     if (res == OK) 
-        res = addDecimalMantissa(dec1, dec2, value); // Сложение "двинутых" мантисс 8 + 2 = 10
+        res = add_decimal_mantissa(dec1, dec2, value); // Сложение "двинутых" мантисс 8 + 2 = 10
 
     return res;
 }
@@ -176,11 +176,11 @@ int decimalAlignment(s21_decimal *value_1, s21_decimal *value_2) {
     if (value_1->scale > value_2->scale) {
         unsigned scale_diff = value_1->scale - value_2->scale;
         for (unsigned i = 0; res == OK && i < scale_diff; i++)
-            res = decimalMultiplyBy10(value_2); // Умножаем value_2 на 10 scale_diff раз
+            res = decimal_multiply_by10(value_2); // Умножаем value_2 на 10 scale_diff раз
     } else if (value_2->scale > value_1->scale) {
         unsigned scale_diff = value_2->scale - value_1->scale;
         for (unsigned i = 0; res == OK && i < scale_diff; i++)
-            res = decimalMultiplyBy10(value_1); // Умножаем value_1 на 10 scale_diff раз
+            res = decimal_multiply_by10(value_1); // Умножаем value_1 на 10 scale_diff раз
     }
 
     return res;
