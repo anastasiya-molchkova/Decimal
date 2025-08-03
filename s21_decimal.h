@@ -106,15 +106,16 @@ void bigdec_get_correct_offset(unsigned bit_index, unsigned* byte_index, unsigne
 int bigdec_get_bit(big_decimal value, unsigned bit_index);
 void bigdec_set_bit(big_decimal *value, unsigned bit_index, unsigned bit_value);
 int bigdec_shift_left(big_decimal *value, unsigned shift);
-void bigdec_add_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
-int bigdec_multiply_by_10(big_decimal *value);
-int bigdec_alignment(big_decimal *value_1, big_decimal *value_2);
 res_code bigdec_shift_right(big_decimal *value, const unsigned shift);
-int bigdec_comparison_mantissa(big_decimal, big_decimal);                               //сравнение -1:первое меньше, 0:равны, 1:первое больше
-int decimal_to_bigdec(s21_decimal dec, big_decimal *big_dec);
-int bigdec_sub_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result); //вычитание мантисс
-int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result); //деление мантисс
-res_code bigdec_div_by_10(big_decimal* value);                                          // деление на 10 нацело
+void bigdec_add_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result); //Сложение мантисс
+int bigdec_sub_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);  //вычитание мантисс
+int bigdec_multiply_by_10(big_decimal *value);
+int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);  //деление мантисс
+res_code bigdec_div_by_10(big_decimal* value);                                           // деление на 10 нацело
+int bigdec_alignment(big_decimal *value_1, big_decimal *value_2);
+int bigdec_comparison_mantissa(big_decimal, big_decimal);                                //сравнение -1:первое меньше, 0:равны, 1:первое больше
+int decimal_to_bigdec(s21_decimal dec, big_decimal *big_dec);                            //Конвертация s21_decimal to big_decimal
+int bigdec_to_decimal(big_decimal big_dec, s21_decimal *dec);                            //Конвертация big_decimal to s21_decimal
 
 // временные функции для печати
 void printBinary(unsigned int x);
