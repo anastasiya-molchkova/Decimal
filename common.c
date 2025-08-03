@@ -67,7 +67,7 @@ int decimal_shift_left(s21_decimal *value, unsigned shift) {
         }
         // Если в overflow есть значение для bits[3], возвращаем ошибку переполнения
         if (overflow != 0) {
-            res = OUT_OF_RANGE; 
+            res = IS_TOO_LARGE; 
         }
     }
 
@@ -91,19 +91,17 @@ int add_decimal_mantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *
 
     if (memo > 0) {
         // Если остался перенос в bits[3], значит переполнение
-        res = OUT_OF_RANGE;
-        printf("add_decimal_mantissa: overflow occurred, returning OUT_OF_RANGE\n");
+        res = IS_TOO_LARGE;
     }
 
     return res;
 }
 
-int decimal_multiply_by10(s21_decimal *value) {
+int decimal_multiply_by_10(s21_decimal *value) {
     int res = OK;
     
     if (value->scale >= max_scale) {
-        res = OUT_OF_RANGE;
-        printf("s21_decimal_multiply_by10: scale overflow, returned OUT_OF_RANGE\n");
+        res = IS_TOO_LARGE;
     }
     
     s21_decimal dec1 = *value; 
@@ -124,13 +122,13 @@ int decimal_alignment(s21_decimal *value_1, s21_decimal *value_2) {
     if (value_1->scale > value_2->scale) {
         unsigned scale_diff = value_1->scale - value_2->scale;
         for (unsigned i = 0; res == OK && i < scale_diff; i++) {
-            res = decimal_multiply_by10(value_2); // Умножаем value_2 на 10 scale_diff раз
+            res = decimal_multiply_by_10(value_2); // Умножаем value_2 на 10 scale_diff раз
             value_2->scale++;
         }
     } else if (value_2->scale > value_1->scale) {
         unsigned scale_diff = value_2->scale - value_1->scale;
         for (unsigned i = 0; res == OK && i < scale_diff; i++) {
-            res = decimal_multiply_by10(value_1); // Умножаем value_1 на 10 scale_diff раз
+            res = decimal_multiply_by_10(value_1); // Умножаем value_1 на 10 scale_diff раз
             value_1->scale++;
         }
     }

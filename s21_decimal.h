@@ -95,7 +95,7 @@ int get_bit(s21_decimal value, int bit_index);                                  
 void set_bit(s21_decimal *value, int bit_index, int bit_value);                          // Установка значения бита по индексу
 int decimal_shift_left(s21_decimal *value, unsigned shift);                              // Смещение битов влево на Shift
 int add_decimal_mantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *result); // Сложение мантисс двух чисел
-int decimal_multiply_by10(s21_decimal *value);                                           // Умножение decimal на 10
+int decimal_multiply_by_10(s21_decimal *value);                                           // Умножение decimal на 10
 int div_by_10(const s21_decimal value_1, s21_decimal *quotient, unsigned *remainder);    // Деление decimal на 10 с остатком
 int decimal_aligment(s21_decimal *value_1, s21_decimal *value_2);                        // Выравнивание scale двух decimal чисел
 int div_mantissa(const s21_decimal value_1, s21_decimal value_2, s21_decimal* quotient, s21_decimal* remainder); // Деление мантисс двух decimal чисел
