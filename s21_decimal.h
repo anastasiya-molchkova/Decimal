@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>   // для конвертации из float в decimal
 #include <limits.h>   // для граничных значений типов (при преобразованиях)
+#include <math.h>     // для степеней
 
 // константы
 #define INTS_IN_DECIMAL 4

@@ -349,9 +349,9 @@ for(int i=0; i < 5; i++) {
 
 
 // ##################################################################### //
-// ----------------------------- bigdec_Allignment -------------------- //
+// ----------------------------- bigdec_alignment -------------------- //
 // ##################################################################### //
-#test bigdec_Allignment_test1
+#test bigdec_alignment_test1
 big_decimal value1 = {0};
 big_decimal value2 = {0};
 
@@ -366,7 +366,7 @@ ck_assert_int_eq(value1.bits[0], 1);
 ck_assert_int_eq(value2.bits[0], 100000); // 1 * 10^5
 
 
-#test bigdec_Allignment_test2
+#test bigdec_alignment_test2
 big_decimal value1 = {0};
 big_decimal value2 = {0};
 
