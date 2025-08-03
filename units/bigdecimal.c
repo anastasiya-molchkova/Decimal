@@ -99,13 +99,13 @@ int bigdec_alignment(big_decimal *value_1, big_decimal *value_2) {
     if (value_1->scale > value_2->scale) {
         unsigned scale_diff = value_1->scale - value_2->scale;
         for (unsigned i = 0; res == OK && i < scale_diff; i++) {
-            res = bigdec_multiply_by10(value_2); // Умножаем value_2 на 10 scale_diff раз
+            res = bigdec_multiply_by_10(value_2); // Умножаем value_2 на 10 scale_diff раз
             value_2->scale++;
         }
     } else if (value_2->scale > value_1->scale) {
         unsigned scale_diff = value_2->scale - value_1->scale;
         for (unsigned i = 0; res == OK && i < scale_diff; i++) {
-            res = bigdec_multiply_by10(value_1); // Умножаем value_1 на 10 scale_diff раз
+            res = bigdec_multiply_by_10(value_1); // Умножаем value_1 на 10 scale_diff раз
             value_1->scale++;
         }
     }
