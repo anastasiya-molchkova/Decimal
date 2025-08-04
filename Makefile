@@ -4,6 +4,7 @@ GCOV_FLAGS = -fprofile-arcs -ftest-coverage
 UNAME := $(shell uname -s)
 LDFLAGS = -lcheck -lm -lpthread
 MEMTEST_EXEC = leaks -atExit --
+#CHECK_FLAG := $(shell pkg-config --cflags --libs check)
 ifeq ($(UNAME), Linux)
     LDFLAGS += -lsubunit
 	MEMTEST_EXEC = valgrind
@@ -32,6 +33,11 @@ $(TEST_EXEC): $(TEST_SRC) s21_decimal.a
 $(OBJ_DIR)/%.o: %.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -c $< -o $@
+
+# test:
+# 	@checkmk test.check > test.c
+# 	$(CC) $(CFLAGS) test.c sum_func.c -o result $(CHECK_FLAG)
+# 	@./result
 
 test: all $(TEST_EXEC)
 	./$(TEST_EXEC)

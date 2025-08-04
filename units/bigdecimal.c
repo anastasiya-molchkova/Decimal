@@ -1,7 +1,5 @@
 #include "../s21_decimal.h"
 
-big_decimal ten = { {10, 0, 0, 0, 0, 0, 0} };
-
 // Проверка на ноль
 s21_bool bigdec_is_zero(big_decimal const value) {
     int res = TRUE;
@@ -78,7 +76,7 @@ void bigdec_add_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *
     bigdec_set_bit(result, i, memo);
 }
 
-res_code bigdec_multiply_by_10(big_decimal *value) {
+res_code bigdec_multiply_by_10(big_decimal* value) {
     res_code res = OK;                           
     
     big_decimal dec1 = *value; 
@@ -146,7 +144,7 @@ int bigdec_comparison_mantissa(big_decimal value_1, big_decimal value_2) {
     return comp_res;
 }
 
-int decimal_to_bigdec(s21_decimal dec, big_decimal *big_dec) {
+res_code decimal_to_bigdec(s21_decimal dec, big_decimal *big_dec) {
     big_dec->mantissa[0] = dec.low;
     big_dec->mantissa[1] = dec.middle;
     big_dec->mantissa[2] = dec.high;
@@ -229,7 +227,8 @@ res_code bigdec_div_by_10(big_decimal* value){
     unsigned ost = value_1.bits[0] | value_1.bits[1] | value_1.bits[2] | value_1.bits[3] | value_1.bits[4] | value_1.bits[5] | value_1.bits[6] ;
     unsigned znach_1, flag = 0;
     int shift;
-    
+    big_decimal ten = { {10, 0, 0, 0, 0, 0, 0} };
+
     for(unsigned i=0; i<bits_in_big_mantissa; i++){
         if(bigdec_get_bit(value_1, i) ) znach_1 = i;
     }
@@ -260,29 +259,29 @@ res_code bigdec_div_by_10(big_decimal* value){
     return OK;
 }
 
-int bigdec_znach(big_decimal value) {
-    unsigned znach = 0;
+int max_nonzero_bit(big_decimal value) {
+    unsigned max_bit = 0;
     
-    for(unsigned i=0; i<bits_in_big_mantissa; i++){
-        if(bigdec_get_bit(value, i) ) znach = i;
-    }
-    return znach;
+    for(unsigned i = 0; i < bits_in_big_mantissa; i++)
+        if (bigdec_get_bit(value, i)) max_bit = i;
+
+    return max_bit;
 }
 
-int bigdec_to_decimal(big_decimal big_dec, s21_decimal *dec) {
+res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
     res_code res;
-
+    const big_decimal ten = { {10, 0, 0, 0, 0, 0, 0} };
     while(big_dec.scale>max_scale){ 
-        if(bigdec_znach(big_dec)<95) bigdec_div_mantissa(big_dec, ten, &big_dec);
+        if(max_nonzero_bit(big_dec)<95) bigdec_div_mantissa(big_dec, ten, &big_dec);
         else bigdec_div_by_10(&big_dec);
         big_dec.scale --;
     }
 
-    if(big_dec.scale==0 && bigdec_znach(big_dec)>95) res = IS_TOO_LARGE;
+    if(big_dec.scale==0 && max_nonzero_bit(big_dec)>95) res = IS_TOO_LARGE;
     if(big_dec.scale>max_scale && big_dec.mantissa[0]<10) res = IS_TOO_SMALL; 
     //if(big_dec.scale<=28 && big_dec_znach(big_dec)>95) //то банковское округление если влезет
 
-    if(big_dec.scale<29 && bigdec_znach(big_dec)<96) { //!!!!
+    if(big_dec.scale<29 && max_nonzero_bit(big_dec)<96) { //!!!!
         dec->low = big_dec.mantissa[0];
         dec->middle = big_dec.mantissa[1];
         dec->high = big_dec.mantissa[2];
