@@ -3,11 +3,9 @@
 // Проверка на ноль
 s21_bool bigdec_is_zero(big_decimal const value) {
     int res = TRUE;
-    for (unsigned i = 0; i < INTS_IN_BIGDECIMAL - 1; i++)
-        if (value.bits[i] != 0) {
+    for (unsigned i = 0; (res == TRUE) && (i < INTS_IN_BIGDECIMAL-1); i++)
+        if (value.bits[i] != 0)
             res = FALSE; // не ноль
-            break;
-        }
     return res; 
 }
 
@@ -59,11 +57,19 @@ res_code bigdec_shift_left(big_decimal *value, const unsigned shift) {
     return res;
 }
 
+void make_zero_bigdec(big_decimal* bd)
+{
+    for (unsigned i = 0; i < INTS_IN_BIGDECIMAL; i++)
+        bd->bits[i] = 0;
+}
+
 // Сложение мантисс двух чисел
 void bigdec_add_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result) {
-    
+
+    make_zero_bigdec(result);
     unsigned memo = 0;
     unsigned i = 0;
+
     for (i = 0; i < ints_in_big_mantissa * bits_in_int; i++) {        // 7 * 32 = 224
         int sum = bigdec_get_bit(value_1, i) + bigdec_get_bit(value_2, i) + memo;
         if (sum > 1)
@@ -73,42 +79,37 @@ void bigdec_add_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *
         sum %= 2;      // 1 + 1 = 2 % 2 = 0
         bigdec_set_bit(result, i, sum);
     }
+
     bigdec_set_bit(result, i, memo);
 }
 
 res_code bigdec_multiply_by_10(big_decimal* value) {
-    res_code res = OK;                           
-    
     big_decimal dec1 = *value; 
     big_decimal dec2 = *value; 
+    res_code res = bigdec_shift_left(&dec1, 3);   // умножение на 8
     if (res == OK)
-        res = bigdec_shift_left(&dec1, 3);            // умножение на 8
-    if (res == OK) 
-        res = bigdec_shift_left(&dec2, 1);            // умножение на 2
-    if (res == OK) 
-        bigdec_add_mantissa(dec1, dec2, value); // Сложение "двинутых" мантисс 8 + 2 = 10
-
+    {
+         bigdec_shift_left(&dec2, 1);             // умножение на 2
+         bigdec_add_mantissa(dec1, dec2, value);  // cложение "cдвинутых" мантисс 8 + 2 = 10
+    }
     return res;
 }
 
-int bigdec_alignment(big_decimal *value_1, big_decimal *value_2) {
-    int res = OK;
-
+void bigdec_alignment(big_decimal* value_1, big_decimal* value_2) {
+    unsigned scale_diff = 0;
     if (value_1->scale > value_2->scale) {
-        unsigned scale_diff = value_1->scale - value_2->scale;
-        for (unsigned i = 0; res == OK && i < scale_diff; i++) {
-            res = bigdec_multiply_by_10(value_2); // Умножаем value_2 на 10 scale_diff раз
+        scale_diff = value_1->scale - value_2->scale;
+        for (unsigned i = 0; i < scale_diff; i++) {
+            bigdec_multiply_by_10(value_2);         // Умножаем value_2 на 10 scale_diff раз
             value_2->scale++;
         }
     } else if (value_2->scale > value_1->scale) {
-        unsigned scale_diff = value_2->scale - value_1->scale;
-        for (unsigned i = 0; res == OK && i < scale_diff; i++) {
-            res = bigdec_multiply_by_10(value_1); // Умножаем value_1 на 10 scale_diff раз
+        scale_diff = value_2->scale - value_1->scale;
+        for (unsigned i = 0; i < scale_diff; i++) {
+            bigdec_multiply_by_10(value_1);         // Умножаем value_1 на 10 scale_diff раз
             value_1->scale++;
         }
     }
-
-    return res;
 }
 
 // Смещение битов вправо на shift
@@ -132,14 +133,25 @@ res_code bigdec_shift_right(big_decimal *value, const unsigned shift) {
 }
 
 //-1 - первое меньше, 0 - равны, 1 - первое больше
-int bigdec_comparison_mantissa(big_decimal value_1, big_decimal value_2) {
-    int comp_res = 0;
-    for(int i = bits_in_big_mantissa - 1; (i >= 0) && (comp_res == 0); i--)
+int bigdec_comparison(big_decimal value_1, big_decimal value_2) {
+    const int equal = 0;
+    const int v1_less = -1;
+    const int v2_less = 1;
+    int comp_res = equal;
+
+    if (value_1.is_negative && !value_2.is_negative) comp_res = v1_less;
+    else if (!value_1.is_negative && value_2.is_negative) comp_res = v2_less;
+    else // одного знака
     {
-        if (bigdec_get_bit(value_1, i) < bigdec_get_bit(value_2, i))
-            comp_res = -1;
-        else if (bigdec_get_bit(value_1, i) > bigdec_get_bit(value_2, i))
-            comp_res = 1;
+        s21_bool both_negative = (value_1.is_negative && value_2.is_negative);
+        s21_bool both_positive = !both_negative;
+        for(int i = bits_in_big_mantissa - 1; (i >= 0) && (comp_res == equal); i--)
+        {
+            if (bigdec_get_bit(value_1, i) < bigdec_get_bit(value_2, i))
+                comp_res = (both_positive)? v1_less : v2_less;
+            else if (bigdec_get_bit(value_1, i) > bigdec_get_bit(value_2, i))
+                comp_res = (both_positive)? v2_less : v1_less;
+        }
     }
     return comp_res;
 }
@@ -196,7 +208,7 @@ int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
     while (ost!=0 && flag==0 )
     {   bigdec_shift_left(result, 1);
 
-        if(bigdec_comparison_mantissa(value_1, value_2)!=-1) {
+        if(bigdec_comparison(value_1, value_2)!=-1) {
             
             bigdec_sub_mantissa(value_1, value_2, &ostatok);
             ost = ostatok.bits[0] | ostatok.bits[1] | ostatok.bits[2] | ostatok.bits[3] | ostatok.bits[4] | ostatok.bits[5] | ostatok.bits[6] ;
@@ -238,7 +250,7 @@ res_code bigdec_div_by_10(big_decimal* value){
 
     while (ost!=0 && flag==0 )
     {   bigdec_shift_left(&result, 1);
-        if(bigdec_comparison_mantissa(value_1, ten)!=-1) {
+        if(bigdec_comparison(value_1, ten)!=-1) {
             
             bigdec_sub_mantissa(value_1, ten, &ostatok);
             ost = ostatok.bits[0] | ostatok.bits[1] | ostatok.bits[2] | ostatok.bits[3] | ostatok.bits[4] | ostatok.bits[5] | ostatok.bits[6] ;
