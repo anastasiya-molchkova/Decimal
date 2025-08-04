@@ -71,19 +71,19 @@ void bigdec_add_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *
     bigdec_set_bit(result, i, memo);
 }
 
-res_code bigdec_multiply_by_10(big_decimal *value) {
-    res_code res = OK;                           
+void bigdec_multiply_by_10(big_decimal *value) {
+    //res_code res = OK;                           
     
     big_decimal dec1 = *value; 
     big_decimal dec2 = *value; 
-    if (res == OK)
-        res = bigdec_shift_left(&dec1, 3);            // умножение на 8
-    if (res == OK) 
-        res = bigdec_shift_left(&dec2, 1);            // умножение на 2
-    if (res == OK) 
-        bigdec_add_mantissa(dec1, dec2, value); // Сложение "двинутых" мантисс 8 + 2 = 10
+    //if (res == OK)
+    bigdec_shift_left(&dec1, 3);            // умножение на 8
+    //if (res == OK) 
+    bigdec_shift_left(&dec2, 1);            // умножение на 2
+    //if (res == OK) 
+    bigdec_add_mantissa(dec1, dec2, value); // Сложение "двинутых" мантисс 8 + 2 = 10
 
-    return res;
+    //return res;
 }
 
 // приведение мантсисс двух чисел к одной степени
@@ -93,13 +93,13 @@ res_code bigdec_alignment(big_decimal *value_1, big_decimal *value_2) {
     if (value_1->scale > value_2->scale) {
         unsigned scale_diff = value_1->scale - value_2->scale;
         for (unsigned i = 0; res == OK && i < scale_diff; i++)
-            res = bigdec_multiply_by_10(value_2); // Умножаем value_2 на 10 scale_diff раз
+            bigdec_multiply_by_10(value_2); // Умножаем value_2 на 10 scale_diff раз
         value_2->scale = value_1->scale;
     }
     if (value_2->scale > value_1->scale) {
         unsigned scale_diff = value_2->scale - value_1->scale;
         for (unsigned i = 0; res == OK && i < scale_diff; i++)
-            res = bigdec_multiply_by_10(value_1); // Умножаем value_1 на 10 scale_diff раз
+            bigdec_multiply_by_10(value_1); // Умножаем value_1 на 10 scale_diff раз
         value_1->scale = value_2->scale;
     }
 

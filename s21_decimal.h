@@ -115,7 +115,7 @@ int bigdec_get_bit(big_decimal value, unsigned bit_index);
 void bigdec_set_bit(big_decimal *value, unsigned bit_index, unsigned bit_value);
 res_code bigdec_shift_left(big_decimal *value, const unsigned shift);
 void bigdec_add_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
-res_code bigdec_multiply_by_10(big_decimal *value);             // Умножение на 10
+void bigdec_multiply_by_10(big_decimal *value);             // Умножение на 10
 res_code bigdec_alignment(big_decimal *value_1, big_decimal *value_2);     // Выравнивание scale двух big_decimal чисел
 int decimal_to_bigdec(s21_decimal dec, big_decimal *big_dec);
 int bigdec_to_decimal(big_decimal big_dec, s21_decimal *dec);
@@ -124,5 +124,7 @@ res_code bigdec_shift_right(big_decimal *value, const unsigned shift);
 int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
 int bigdec_sub_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result); //вычитание мантисс
 res_code bigdec_div_by_10(big_decimal* value);             // деление на 10 без нацело
+void bigdec_mul_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result);
 
 #endif
+
