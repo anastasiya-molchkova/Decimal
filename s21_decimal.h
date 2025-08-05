@@ -98,6 +98,7 @@ res_code decimal_multiply_by_10(s21_decimal* value);                            
 res_code div_by_10(const s21_decimal value_1, s21_decimal *quotient, unsigned *remainder);  // Деление decimal на 10 с остатком
 int decimal_aligment(s21_decimal *value_1, s21_decimal *value_2);                           // Выравнивание scale двух decimal чисел
 int div_mantissa(const s21_decimal value_1, s21_decimal value_2, s21_decimal* quotient, s21_decimal* remainder); // Деление мантисс двух decimal чисел
+s21_decimal s21_mod(s21_decimal value);                                                     //возвращает модуль s21_decimal
 
 // Функции для работы с big_decimal
 s21_bool bigdec_is_zero(big_decimal const value);                                       // Проверка на ноль

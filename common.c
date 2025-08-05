@@ -134,6 +134,11 @@ int decimal_alignment(s21_decimal *value_1, s21_decimal *value_2) {
     return res;
 }
 
+s21_decimal s21_mod(s21_decimal value) {
+    s21_decimal res = value;
+    res.is_negative = 0;
+    return res;
+}
 
 // деление на 10 в столбик с остатком
 // value_1 - делимое, quotient - частное, remainder - остаток
@@ -150,7 +155,7 @@ res_code div_by_10(const s21_decimal value_1, s21_decimal *quotient, unsigned *r
 
     if (is_zero(value_1)) {
         res = OK;
-    } else if (s21_is_less(value_1, ten)) {
+    } else if (s21_is_less(s21_mod(value_1), ten)) {
         //проверка что число 0 < x < 10
         if (value_1.scale == 28) {
             res = IS_TOO_SMALL;    // деление на 10 невозможно. Число слишком маленькое
