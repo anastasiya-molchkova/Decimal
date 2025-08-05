@@ -97,18 +97,23 @@ res_code bigdec_multiply_by_10(big_decimal* value) {
 
 void bigdec_alignment(big_decimal* value_1, big_decimal* value_2) {
     unsigned scale_diff = 0;
+    unsigned scale = 0;
     if (value_1->scale > value_2->scale) {
         scale_diff = value_1->scale - value_2->scale;
-        for (unsigned i = 0; i < scale_diff; i++) {
+        scale = value_2->scale;
+        for (unsigned i = 1; i <= scale_diff; i++) {
             bigdec_multiply_by_10(value_2);         // Умножаем value_2 на 10 scale_diff раз
-            value_2->scale++;
+            scale++;
         }
+        value_2->scale = scale;
     } else if (value_2->scale > value_1->scale) {
         scale_diff = value_2->scale - value_1->scale;
-        for (unsigned i = 0; i < scale_diff; i++) {
+        scale = value_1->scale;
+        for (unsigned i = 1; i <= scale_diff; i++) {
             bigdec_multiply_by_10(value_1);         // Умножаем value_1 на 10 scale_diff раз
-            value_1->scale++;
+            scale++;
         }
+        value_1->scale = scale;
     }
 }
 

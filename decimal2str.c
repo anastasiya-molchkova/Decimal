@@ -1,6 +1,5 @@
 #include "s21_decimal.h"
 
-
 int multiply_by_10(s21_decimal *value) {
     int res = OK;
 
