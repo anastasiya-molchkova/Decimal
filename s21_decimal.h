@@ -126,3 +126,4 @@ void print_s21_decimal(const s21_decimal value);
 int string_to_decimal(const char* str, s21_decimal* result);
 
 #endif
+

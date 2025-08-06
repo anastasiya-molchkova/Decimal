@@ -41,9 +41,12 @@ void bigdec_set_bit(big_decimal *value, unsigned bit_index, unsigned bit_value) 
 }
 
 // Смещение битов влево на Shift
-res_code bigdec_shift_left(big_decimal *value, const unsigned shift) {
+res_code bigdec_shift_left(big_decimal *value, unsigned shift) {
     res_code res = OK;
-    if (shift > 0) {
+    int z = shift;
+    while(z > 0) {
+        shift = z > 31 ? 31 : z;  
+            
         int overflow = 0;
         for (unsigned i = 0; i < ints_in_big_mantissa; i++) {
             unsigned memo = value->bits[i];
@@ -53,6 +56,7 @@ res_code bigdec_shift_left(big_decimal *value, const unsigned shift) {
         // Если в overflow есть значение для bits[7], возвращаем ошибку переполнения
         if (overflow)
             res = OUT_OF_RANGE; 
+        z = z - shift;    
     }
     return res;
 }
@@ -226,10 +230,12 @@ int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
         if(shift>0 && ost==0)
             bigdec_shift_left(result, shift);
 
-        shift--;
+        
 
         if(shift>=0 && ost!=0){bigdec_shift_right(&value_2, 1);} 
         if(shift<0 && ost!=0) {bigdec_shift_left(&ostatok, 1); result->scale++;}
+
+        shift--;
 
         flag = bigdec_get_bit(*result, bits_in_big_mantissa-1);
         value_1 = ostatok;
