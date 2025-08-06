@@ -1,0 +1,344 @@
+#include "../s21_decimal.h"
+#include <stdio.h>
+#include <math.h>
+
+
+// ##################################################################### //
+// -------------------------- float to decimal-------------------------- //
+// ##################################################################### //
+
+//float numb 0.0003429853520 = +3.429854E-04
+#test float_to_decimal_1
+    float flt = 0.0003429853520f;         // 3.429854E-04
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 3429854);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 10);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+//float numb 5.1234567812345E+20 = +5.123457E+20
+#test float_to_decimal_2
+    float flt = 5.1234567812345E+20;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 1255817216);
+    ck_assert_uint_eq(dec.middle, 3325662112);
+    ck_assert_uint_eq(dec.high, 27);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+//float numb 17179869189.0 = +1.717987E+10
+#test float_to_decimal_3
+    float flt = 17179869189.0f;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 816);
+    ck_assert_uint_eq(dec.middle, 4);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+//float numb 17179869184.0 = +1.717987E+10
+#test float_to_decimal_4
+    float flt = 17179869184.0f;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 816);
+    ck_assert_uint_eq(dec.middle, 4);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+//float numb 8589934592.0 = +8.589935E+09
+#test float_to_decimal_5
+    float flt = 8589934592.0;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 408);
+    ck_assert_uint_eq(dec.middle, 2);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+//float numb 8589934593.0 = +8.589935E+09
+#test float_to_decimal_6
+    float flt = 8589934593.0;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 408);
+    ck_assert_uint_eq(dec.middle, 2);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+//float numb -4294967296.0 = -4.294967296E+09
+#test float_to_decimal_7
+    float flt = -4294967296.0;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 4294967000);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+//float numb -4.294967296E+09 = -4.294967296E+09
+#test float_to_decimal_8
+    float flt = -4.294967296E+09;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 4294967000);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+//float numb -1.7179869184E+10 = -1.717987E+10
+#test float_to_decimal_9
+    float flt = -1.7179869184E+10;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 816);
+    ck_assert_uint_eq(dec.middle, 4);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+//float numb 123456780000.0 = +1.234568E+11
+#test float_to_decimal_10
+    float flt = 123456780000.0;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 3197715712);
+    ck_assert_uint_eq(dec.middle, 28);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+//float numb -1234560780.0 = -1.234561E+09
+#test float_to_decimal_11
+    float flt = -1234560780.0;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 1234561000);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+//float numb 2.147483648E+09 = +2.147483648E+09
+#test float_to_decimal_12
+    float flt = 2.147483648E+09;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 2147484000);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+//float numb -3.9876545E-22 = -3.9876545E-22
+#test float_to_decimal_13
+    float flt = -3.9876545E-22;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 3987655);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 28);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+//float numb -9.1234123E-22 = -9.1234124E-22
+#test float_to_decimal_14
+    float flt = -9.1234123E-22;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 9123412);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 28);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+// 0.0
+#test float_to_decimal_15
+    float flt = 0.0;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 0);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// 123.456f
+#test float_to_decimal_16
+    float flt = 123.456f;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 1234560);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 4);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// 2.718281828f
+#test float_to_decimal_17
+    float flt = 2.718281828f;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 2718282);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 6);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// 3.141592653f
+#test float_to_decimal_18
+    float flt = 3.141592653f;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 3141593);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 6);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// 123456789123456789.12345f
+#test float_to_decimal_19
+    float flt = 123456789123456789.12345f;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 890978304);
+    ck_assert_uint_eq(dec.middle, 28744526);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// 79228152514264337593543950336.123456789123456789f
+#test float_to_decimal_20
+    float flt = 79228152514264337593543950336.123456789123456789f;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 1841299456);
+    ck_assert_uint_eq(dec.middle, 2578573407);
+    ck_assert_uint_eq(dec.high, 4294966617);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// 2^100 1267650600228229401496703205376
+//#test float_to_decimal_21
+//    float flt = 1267650600228229401496703205376.0f;
+//    s21_decimal dec = {{0, 0, 0, 0}};
+//    res_code res = s21_from_float_to_decimal(flt, &dec);
+//    ck_assert_int_eq(res, CONVERTATION_ERR);
+//    ck_assert_uint_eq(dec.low, 0);
+//    ck_assert_uint_eq(dec.middle, 0);
+//    ck_assert_uint_eq(dec.high, 0);
+//    ck_assert_uint_eq(dec.scale, 0);
+//    ck_assert_uint_eq(dec.is_negative, 0);
+
+// 0.0000000000123456789123f
+#test float_to_decimal_22
+    float flt = 0.0000000000123456789123f;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 1234568);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 17);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// 0.5
+#test float_to_decimal_23
+    float flt = 0.5;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 5000000);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 7);
+    ck_assert_uint_eq(dec.is_negative, 0); 
+
+// -0.1
+#test float_to_decimal_24
+    float flt = -0.1;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 1000000);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 7);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+// nan
+#test float_to_decimal_25
+    float flt = 0.0/0.00;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_uint_eq(dec.low, 0);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// -nan
+#test float_to_decimal_26
+    float flt = NAN;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(-1*flt, &dec);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_uint_eq(dec.low, 0);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// -inf
+#test float_to_decimal_27
+    float flt = -5.1/0.0;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_uint_eq(dec.low, 0);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// inf
+#test float_to_decimal_28
+    float flt = 81.12/0.0;
+    s21_decimal dec = {{0, 0, 0, 0}};
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_uint_eq(dec.low, 0);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
