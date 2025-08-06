@@ -86,11 +86,13 @@ void bigdec_add_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *
 res_code bigdec_multiply_by_10(big_decimal* value) {
     big_decimal dec1 = *value; 
     big_decimal dec2 = *value; 
+    s21_bool is_negative = value->is_negative;
     res_code res = bigdec_shift_left(&dec1, 3);   // умножение на 8
     if (res == OK)
     {
          bigdec_shift_left(&dec2, 1);             // умножение на 2
          bigdec_add_mantissa(dec1, dec2, value);  // cложение "cдвинутых" мантисс 8 + 2 = 10
+        value->is_negative = is_negative;     
     }
     return res;
 }

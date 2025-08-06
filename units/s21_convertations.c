@@ -102,7 +102,7 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
         unsigned significand = significand_from_float(src, precision, &exp);
     
         exp -= precision;
-        dst->low = significand;
+        dst->low = (unsigned)significand;             // 7-значное число, точно влезет в low
 
         while (exp > 0 && res == OK)
         // -exp == scale > 0 поэтому нужно уменьшить экспоненту до 0, умножая мантиссу на 10 
