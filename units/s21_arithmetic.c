@@ -3,10 +3,35 @@
 // Арифметические операторы
 
 // Сложение двух чисел
-int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result);  
+int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
+    big_decimal bd_res = {0};
+
+    make_zero_decimal(result);
+    
+    if (value_1.is_negative && !value_2.is_negative) s21_sub(value_2, value_1, result);
+    else if (!value_1.is_negative && value_2.is_negative) s21_sub(value_1, value_2, result);
+    else { // одного знака
+        
+        big_decimal bd_val1 = {0};
+        big_decimal bd_val2 = {0};
+        decimal_to_bigdec(value_1, &bd_val1);
+        decimal_to_bigdec(value_2, &bd_val2);
+        bigdec_alignment(&bd_val1, &bd_val2);
+        
+    
+        bigdec_add_mantissa(bd_val1, bd_val2, &bd_res);
+        bd_res.scale = bd_val1.scale;
+        bd_res.is_negative = bd_val1.is_negative;
+
+    }
+    return bigdec_to_decimal(bd_res, result);
+
+}   
 
 // Вычитание двух чисел
-int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result);  
+int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result){
+    return 0;
+} 
 
 // Умножение двух чисел
 int s21_mul(s21_decimal value_1, s21_decimal value_2, s21_decimal *result);  

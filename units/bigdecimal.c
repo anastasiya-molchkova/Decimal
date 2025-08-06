@@ -301,7 +301,6 @@ res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
 
     if(max_nonzero_bit(big_dec) - big_dec.scale == 95) {
         bigdec_round(&big_dec);
-        res = OK;
     }
 
     if(big_dec.scale==0 && max_nonzero_bit(big_dec)>95) res = IS_TOO_LARGE;
@@ -332,7 +331,7 @@ res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
 
 //умножение мантисс big_decimal
 void bigdec_mul_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result) {
-    big_decimal val, res = {0};
+    big_decimal val = {0}, res = {0};
     for(unsigned i=0; i<bits_in_big_mantissa; i++){        
         if(bigdec_get_bit(value_2, i) ) {
             val= value_1;
