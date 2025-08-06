@@ -97,6 +97,7 @@ res_code bigdec_multiply_by_10(big_decimal* value) {
 
 void bigdec_alignment(big_decimal* value_1, big_decimal* value_2) {
     unsigned scale_diff = 0;
+    unsigned scale = 0;
     if (value_1->scale > value_2->scale) {
         scale_diff = value_1->scale - value_2->scale;
         unsigned scale = value_2->scale;
