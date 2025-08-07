@@ -4,13 +4,13 @@
 
 // Сложение двух чисел
 int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
-    printf("add");
+
     big_decimal bd_res = {0};
     
     make_zero_decimal(result);
     
-    if (value_1.is_negative && !value_2.is_negative) s21_sub(value_2, value_1, result);
-    else if (!value_1.is_negative && value_2.is_negative) s21_sub(value_1, value_2, result);
+    if (value_1.is_negative && !value_2.is_negative) {value_1.is_negative=0; return s21_sub(value_2, value_1, result);}
+    else if (!value_1.is_negative && value_2.is_negative) {value_2.is_negative = 0; return s21_sub(value_1, value_2, result);}
     else { // одного знака
         
         big_decimal bd_val1 = {0};
@@ -23,8 +23,9 @@ int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
         bigdec_add_mantissa(bd_val1, bd_val2, &bd_res);
         bd_res.scale = bd_val1.scale;
         bd_res.is_negative = bd_val1.is_negative;
-
+        
     }
+
     return bigdec_to_decimal(bd_res, result);
 
 }   
@@ -35,8 +36,8 @@ int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result){
 
     make_zero_decimal(result);
 
-    if (value_1.is_negative && !value_2.is_negative) {value_2.is_negative = 1; s21_add(value_1, value_2, result); }
-    else if (!value_1.is_negative && value_2.is_negative) {value_2.is_negative = 0; s21_add(value_1, value_2, result); }
+    if (value_1.is_negative && !value_2.is_negative) {value_2.is_negative = 1;  return s21_add(value_1, value_2, result); }
+    else if (!value_1.is_negative && value_2.is_negative) {value_2.is_negative = 0; return s21_add(value_1, value_2, result); }
     else { // одного знака
         big_decimal bd_val1 = {0};
         big_decimal bd_val2 = {0};
@@ -45,15 +46,15 @@ int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result){
         bigdec_alignment(&bd_val1, &bd_val2);
 
         if(bigdec_comparison(bd_val1, bd_val2)<0) {
-            bd_res.is_negative = value_2.is_negative;
             bigdec_sub_mantissa(bd_val2, bd_val1, &bd_res);
+            bd_res.is_negative = 1;
         } else {
-            bd_res.is_negative = value_1.is_negative;
             bigdec_sub_mantissa(bd_val1, bd_val2, &bd_res);
+            bd_res.is_negative = 0;
         }
         bd_res.scale = bd_val1.scale;
     }
-
+        
     return bigdec_to_decimal(bd_res, result);
 } 
 
