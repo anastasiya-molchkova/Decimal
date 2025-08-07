@@ -209,6 +209,9 @@ int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
     unsigned znach_1, znach_2, flag = 0;
     int shift;
 
+    value_1.is_negative = 0;
+    value_2.is_negative = 0;
+
     for(unsigned i=0; i<bits_in_big_mantissa; i++){
         if(bigdec_get_bit(value_1, i) ) znach_1 = i;
     }
@@ -230,30 +233,28 @@ int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
             bigdec_set_bit(result, 0, 0);
         }
 
-        if(shift>0 && ost==0)
+        if(shift>=0 && ost==0)
             bigdec_shift_left(result, shift);
 
 
         shift--;
         if(shift>0 && ost!=0){bigdec_shift_right(&value_2, 1);} 
-        if(shift<=0 && ost!=0) { //bigdec_multiply_by_10(&ostatok)
-            bigdec_shift_left(&ostatok, 1); result->scale++;}
-
-        // printf ("%d\n", shift);
-        // printf ("val_1\n");
-        // printBigDecimalBinary(value_1, "");
-        // printf ("ost\n");
-        // printBigDecimalBinary(ostatok, "");
-        // printf ("res\n");
-        // printBigDecimalBinary(*result, "");
+        if(shift<=0 && ost!=0) { bigdec_shift_left(&ostatok, 1); result->scale++;}
 
         flag = bigdec_get_bit(*result, bits_in_big_mantissa-1);
         value_1 = ostatok;
 
+        // printf("%d\nval1\n", shift);
+        // printf("%d\nval1\n", ost);
+        // printBigDecimalBinary(value_1, "");
+        // printf("res\n");
+        // printBigDecimalBinary(*result, "");
 
     }
+
+
     unsigned scale = result->scale;
-    for(int i = 0; i<scale; i++){
+    for(unsigned i = 0; i<scale; i++){
         bigdec_multiply_by_10(result);
     }
     bigdec_shift_right(result, scale);  
@@ -322,11 +323,12 @@ res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
     // }
 
 
-    while((big_dec.scale>max_scale || big_dec.mantissa[0]+big_dec.mantissa[1]+big_dec.mantissa[2]+big_dec.mantissa[3]+big_dec.mantissa[4]+big_dec.mantissa[5]+big_dec.mantissa[6]<10) && res ==-1){ 
-            if(max_nonzero_bit(big_dec)<95) bigdec_div_mantissa(big_dec, ten, &big_dec);
-            else {bigdec_div_by_10(&big_dec); big_dec.scale --;};
-            if(max_nonzero_bit(big_dec)>95 && big_dec.scale==0) res = IS_TOO_LARGE;
-            if(max_nonzero_bit(big_dec)==0 && big_dec.scale> max_scale) res = IS_TOO_SMALL;
+    while(big_dec.scale>max_scale && res ==-1){ 
+        //printf("fff");    
+        if(max_nonzero_bit(big_dec)<95) bigdec_div_mantissa(big_dec, ten, &big_dec);
+        else {bigdec_div_by_10(&big_dec); big_dec.scale --;};
+        if(max_nonzero_bit(big_dec)>95 && big_dec.scale==0) res = IS_TOO_LARGE;
+        if(max_nonzero_bit(big_dec)==0 && big_dec.scale> max_scale) res = IS_TOO_SMALL;
             
     }
     
