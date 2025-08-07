@@ -235,14 +235,22 @@ int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
 
         
 
-        if(shift>=0 && ost!=0){bigdec_shift_right(&value_2, 1);} 
-        if(shift<0 && ost!=0) {bigdec_shift_left(&ostatok, 1); result->scale++;}
+        
+        
 
         shift--;
+        if(shift>=0 && ost!=0){bigdec_shift_right(&value_2, 1);} 
+        if(shift<0 && ost!=0) {bigdec_shift_left(&ostatok, 1); result->scale++;}
 
         flag = bigdec_get_bit(*result, bits_in_big_mantissa-1);
         value_1 = ostatok;
     }
+    unsigned scale = result->scale;
+    for(int i = 0; i<result->scale; i++){
+        bigdec_multiply_by_10(result);
+    }
+    bigdec_shift_right(result, scale);  
+    result->scale = scale;
 
     return 0;
 }
@@ -296,22 +304,19 @@ int max_nonzero_bit(big_decimal value) {
 }
 
 res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
-    res_code res;
+    res_code res = -1;
     const big_decimal ten = { {10, 0, 0, 0, 0, 0, 0} };
 
     if(max_nonzero_bit(big_dec) - big_dec.scale == 95) {
         bigdec_round(&big_dec);
     }
 
-    if(big_dec.scale==0 && max_nonzero_bit(big_dec)>95) res = IS_TOO_LARGE;
+    if(max_nonzero_bit(big_dec) - big_dec.scale >95) res = IS_TOO_LARGE;
     if(big_dec.scale -max_nonzero_bit(big_dec) > max_scale) res = IS_TOO_SMALL;
-
-
-
     while(big_dec.scale>max_scale){ 
-        if(max_nonzero_bit(big_dec)<95) bigdec_div_mantissa(big_dec, ten, &big_dec);
-        else {bigdec_div_by_10(&big_dec); big_dec.scale --;}
-        
+            if(max_nonzero_bit(big_dec)<95) bigdec_div_mantissa(big_dec, ten, &big_dec);
+            else {bigdec_div_by_10(&big_dec); big_dec.scale --;}
+            
     }
 
 
