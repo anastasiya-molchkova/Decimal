@@ -4,9 +4,8 @@
 
 // Сложение двух чисел
 int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
-    big_decimal bd_res = {0};
-
     make_zero_decimal(result);
+    big_decimal bd_res = {0};
     
     if (value_1.is_negative && !value_2.is_negative) s21_sub(value_2, value_1, result);
     else if (!value_1.is_negative && value_2.is_negative) s21_sub(value_1, value_2, result);
@@ -27,37 +26,46 @@ int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
 
 } 
 
-
 // Вычитание двух чисел
 int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
-    if (value_1.is_negative && !value_2.is_negative)
-        //первое число отрицательное второе положительное
-        //нужна подфункция которая будет при вычитании большего из меньшего менять знак
-        result->bits[0] = value_2.bits[0] - value_1.bits[0];
-    else if (!value_1.is_negative && value_2.is_negative) 
-        result->bits[0] = value_1.bits[0] - value_2.bits[0];
-    else if (value_1.is_negative && value_2.is_negative) { 
-        // оба отрицательные
-        if (value_1.bits[0] >= value_2.bits[0])
-            //первое число больше либо равно второму -7 - (-5) = -2
-            // что если в результате -0. Убирать минус?
-            result->bits[0] = value_1.bits[0] - value_2.bits[0];
-        else {
-            //второе число больше. -5 - (-7) = 2
-            result->bits[0] = value_2.bits[0] - value_1.bits[0];
-            result->is_negative = (result->bits[0] != 0) ? 1 : 0;
+    make_zero_decimal(result);
+    big_decimal bd_val1 = {0};
+    big_decimal bd_val2 = {0};
+    big_decimal bd_res = {0};
+    
+    decimal_to_bigdec(value_1, &bd_val1);
+    decimal_to_bigdec(value_2, &bd_val2);
+    
+    if (value_1.is_negative && !value_2.is_negative) {
+        //первое отрицательное -7-5 = -12, -5-7 = -12
+        bigdec_add_mantissa(bd_val1, bd_val2, &bd_res);
+        bd_res.is_negative = 1;
+    } else if (!value_1.is_negative && value_2.is_negative) {
+        //второе отрицательное. Просто сложить
+        bigdec_add_mantissa(bd_val1, bd_val2, &bd_res);
+    } else if (!value_1.is_negative && !value_2.is_negative) {
+        //оба положительные
+        if (s21_is_less(value_1, value_2)) {
+            //первое число меньше второго.
+            bigdec_sub_mantissa(bd_val2, bd_val1, &bd_res);
+            bd_res.is_negative = 1;
+        } else {
+            bigdec_sub_mantissa(bd_val1, bd_val2, &bd_res);
+            bd_res.is_negative = 0;
         }
-    } else { // оба положительные
-        if (value_1.bits[0] >= value_2.bits[0])
-            //первое число больше либо равно второму
-            result->bits[0] = value_1.bits[0] - value_2.bits[0];
-        else {
-            //второе число больше
-            result->bits[0] = value_2.bits[0] - value_1.bits[0];
-            result->is_negative = (result->bits[0] != 0) ? 1 : 0;
+    } else if (value_1.is_negative && value_2.is_negative) {
+        //оба отрицательные
+        if (s21_is_less(value_1, value_2)) {
+            //первое число меньше второго. Вычитаем первое из второго
+            bigdec_sub_mantissa(bd_val2, bd_val1, &bd_res);
+            bd_res.is_negative = 0;//знак положительный. т.к. - на - дает плюс. и второе число было больше
+        } else {
+            bigdec_sub_mantissa(bd_val1, bd_val2, &bd_res);
+            bd_res.is_negative = 1;
         }
     }
-    return OK;
+
+    return bigdec_to_decimal(bd_res, result);
 }
 
 // Умножение двух чисел
