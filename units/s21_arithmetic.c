@@ -55,7 +55,7 @@ int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
         }
     } else if (value_1.is_negative && value_2.is_negative) {
         //оба отрицательные
-        if (s21_is_less(value_1, value_2)) { // -5 - -7 = 2
+        if (s21_is_less(s21_mod(value_1), s21_mod(value_2))) { // -5 - -7 = 2
             //первое число меньше второго. Вычитаем первое из второго
             bigdec_sub_mantissa(bd_val2, bd_val1, &bd_res);
             bd_res.is_negative = 0;//знак положительный. 
