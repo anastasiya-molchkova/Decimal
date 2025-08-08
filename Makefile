@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
-GCOV_FLAGS = -fprofile-arcs -ftest-coverage
+GCOV_FLAGS = -Wno-coverage-invalid-line-number -fprofile-arcs -ftest-coverage
 UNAME := $(shell uname -s)
 LDFLAGS = -lcheck -lm -lpthread
 MEMTEST_EXEC = leaks -atExit --
@@ -60,6 +60,7 @@ test: all $(TEST_EXEC)
 
 clean:
 	@rm -rf $(UNIT_TEST_DIR)/$(TESTS_C) $(TEST_EXEC) $(GCOV_DIR)
+	# @rm -rf $(GCOV_DIR)
 	@rm -rf $(OBJ_DIR) s21_decimal.a
 
 cpptest:
