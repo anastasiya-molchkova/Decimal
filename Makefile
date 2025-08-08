@@ -10,7 +10,7 @@ ifeq ($(UNAME), Linux)
 	MEMTEST_EXEC = valgrind
 endif
 
-SRC = common.c $(wildcard units/*.c)
+SRC = common.c decimal2str.c $(wildcard units/*.c)
 
 UNIT_TEST_DIR = unit_tests
 TESTS_CHECK = $(wildcard $(UNIT_TEST_DIR)/*.check)
