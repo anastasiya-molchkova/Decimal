@@ -4,13 +4,19 @@
 
 // Сложение двух чисел
 int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
-
     big_decimal bd_res = {0};
+    res_code res = OK;
     
     make_zero_decimal(result);
     
-    if (value_1.is_negative && !value_2.is_negative) {value_1.is_negative=0; return s21_sub(value_2, value_1, result);}
-    else if (!value_1.is_negative && value_2.is_negative) {value_2.is_negative = 0; return s21_sub(value_1, value_2, result);}
+    if (value_1.is_negative && !value_2.is_negative) {
+        value_1.is_negative = 0; 
+        res = s21_sub(value_2, value_1, result);
+    }
+    else if (!value_1.is_negative && value_2.is_negative) {
+        value_2.is_negative = 0; 
+        res = s21_sub(value_1, value_2, result);
+    }
     else { // одного знака
         
         big_decimal bd_val1 = {0};
@@ -23,21 +29,28 @@ int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
         bigdec_add_mantissa(bd_val1, bd_val2, &bd_res);
         bd_res.scale = bd_val1.scale;
         bd_res.is_negative = bd_val1.is_negative;
-        
+        res = bigdec_to_decimal(bd_res, result);
     }
 
-    return bigdec_to_decimal(bd_res, result);
+    return res;
 
 }   
 
 // Вычитание двух чисел
 int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result){
     big_decimal bd_res = {0};
+    res_code res = OK;
 
     make_zero_decimal(result);
 
-    if (value_1.is_negative && !value_2.is_negative) {value_2.is_negative = 1;  return s21_add(value_1, value_2, result); }
-    else if (!value_1.is_negative && value_2.is_negative) {value_2.is_negative = 0; return s21_add(value_1, value_2, result); }
+    if (value_1.is_negative && !value_2.is_negative) {
+        value_2.is_negative = 1;
+        res = s21_add(value_1, value_2, result);
+    }
+    else if (!value_1.is_negative && value_2.is_negative) {
+        value_2.is_negative = 0;
+        res = s21_add(value_1, value_2, result);
+    }
     else { // одного знака
         big_decimal bd_val1 = {0};
         big_decimal bd_val2 = {0};
@@ -53,9 +66,10 @@ int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result){
             bd_res.is_negative = 0;
         }
         bd_res.scale = bd_val1.scale;
+        res = bigdec_to_decimal(bd_res, result);
     }
         
-    return bigdec_to_decimal(bd_res, result);
+    return res;
 } 
 
 // Умножение двух чисел

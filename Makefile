@@ -4,7 +4,6 @@ GCOV_FLAGS = -Wno-coverage-invalid-line-number -fprofile-arcs -ftest-coverage
 UNAME := $(shell uname -s)
 LDFLAGS = -lcheck -lm -lpthread
 MEMTEST_EXEC = leaks -atExit --
-#CHECK_FLAG := $(shell pkg-config --cflags --libs check)
 ifeq ($(UNAME), Linux)
     LDFLAGS += -lsubunit
 	MEMTEST_EXEC = valgrind
@@ -24,9 +23,9 @@ GCOV_DIR = gcov_report
 all: clean s21_decimal.a
 
 s21_decimal.a: $(OBJ)
-# #	@echo "*\c";
+#	@echo "*\c";
 	ar rcs $@ $^
-# #	@echo "*\c";
+#	@echo "*\c";
 	ranlib $@
 
 $(TEST_EXEC): 
@@ -43,15 +42,15 @@ gcov_report: clean
 	./$(GCOV_DIR)/$(TEST_EXEC)
 	lcov -t "$(TEST_EXEC)" -o $(GCOV_DIR)/coverage.info -c -d . --exclude "*.check"
 	genhtml -o $(GCOV_DIR)/report $(GCOV_DIR)/coverage.info
-#	@echo "=============================================="
-#	@echo "Отчёт покрытия успешно сгенерирован!"
-#	@echo "Откройте в браузере:"
-#	@echo "file://$(CURDIR)/$(GCOV_DIR)/report/index.html"
-#	@echo "=============================================="
+	@echo "=============================================="
+	@echo "Отчёт покрытия успешно сгенерирован!"
+	@echo "Откройте в браузере:"
+	@echo "file://$(CURDIR)/$(GCOV_DIR)/report/index.html"
+	@echo "=============================================="
 
 $(OBJ_DIR)/%.o: %.c
 	mkdir -p $(@D)
-# #	@echo "*\c";
+#	@echo "*\c";
 	$(CC) $(CFLAGS) -c $< -o $@
 
 test: all $(TEST_EXEC)
