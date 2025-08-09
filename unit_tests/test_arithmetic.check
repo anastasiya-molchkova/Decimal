@@ -131,3 +131,235 @@ ck_assert_int_eq(result.bits[0], 1);
 // ##################################################################### //
 // ----------------------------- s21_sub ------------------------------- //
 // ##################################################################### //
+
+#test s21_sub_test1
+    // 1 - 1 = 0
+s21_decimal value_1 = {{1, 0, 0, 0}};           // 1
+s21_decimal value_2 = {{1, 0, 0, 0}};           // 1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.bits[0], 0);
+
+#test s21_sub_test2
+    // 1 - 0 = 1
+s21_decimal value_1 = {{1, 0, 0, 0}};           // 1
+s21_decimal value_2 = {{0, 0, 0, 0}};           // 0
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.bits[0], 1);
+	
+#test s21_sub_test3
+    // 0 - 1 = -1
+s21_decimal value_1 = {{0, 0, 0, 0}};           // 0
+s21_decimal value_2 = {{1, 0, 0, 0}};           // 1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 1);
+ck_assert_int_eq(result.bits[0], 1);
+
+#test s21_sub_test4
+    // 1 - -1 = 2
+s21_decimal value_1 = {{1, 0, 0, 0}};           // 1
+s21_decimal value_2 = {{1, 0, 0, 0x80000000}};           // -1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 0);
+ck_assert_int_eq(result.bits[0], 2);
+
+#test s21_sub_test5
+    // -1 - 1 = -2
+s21_decimal value_1 = {{1, 0, 0, 0x80000000}};           // -1
+s21_decimal value_2 = {{1, 0, 0, 0}};           // 1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 1);
+ck_assert_int_eq(result.bits[0], 2);
+
+#test s21_sub_test6
+    // -1 - -1 = 0
+s21_decimal value_1 = {{1, 0, 0, 0x80000000}};           // -1
+s21_decimal value_2 = {{1, 0, 0, 0x80000000}};           // -1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 0);
+ck_assert_int_eq(result.bits[0], 0);
+
+#test s21_sub_test7
+    // 1 - -0 = 1
+s21_decimal value_1 = {{1, 0, 0, 0}};           // 1
+s21_decimal value_2 = {{0, 0, 0, 0x80000000}};           // -0
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 0);
+ck_assert_int_eq(result.bits[0], 1);
+
+#test s21_sub_test8
+    // -1 - 0 = -1
+s21_decimal value_1 = {{1, 0, 0, 0x80000000}};           // -1
+s21_decimal value_2 = {{0, 0, 0, 0}};           // 0
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 1);
+ck_assert_int_eq(result.bits[0], 1);
+
+#test s21_sub_test9
+    // 0 - -1 = 1
+s21_decimal value_1 = {{0, 0, 0, 0}};           // 0
+s21_decimal value_2 = {{1, 0, 0, 0x80000000}};           // -1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 0);
+ck_assert_int_eq(result.bits[0], 1);
+
+#test s21_sub_test10
+    // 0 - 1 = -1
+s21_decimal value_1 = {{0, 0, 0, 0}};           // 0
+s21_decimal value_2 = {{1, 0, 0, 0}};           // 1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 1);
+ck_assert_int_eq(result.bits[0], 1);
+
+#test s21_sub_test11
+    // 5 - 7 = -2
+s21_decimal value_1 = {{5, 0, 0, 0}};           // 5
+s21_decimal value_2 = {{7, 0, 0, 0}};           // 7
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 1);
+ck_assert_int_eq(result.bits[0], 2);
+
+#test s21_sub_test12
+    // 7 - 5 = 2
+s21_decimal value_1 = {{7, 0, 0, 0}};           // 7
+s21_decimal value_2 = {{5, 0, 0, 0}};           // 5
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 0);
+ck_assert_int_eq(result.bits[0], 2);
+
+#test s21_sub_test13
+    // -5 - 7 = -12
+s21_decimal value_1 = {{5, 0, 0, 0x80000000}};           // -5
+s21_decimal value_2 = {{7, 0, 0, 0}};           // 7
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 1);
+ck_assert_int_eq(result.bits[0], 12);
+
+#test s21_sub_test14
+    // -7 - 5 = -12
+s21_decimal value_1 = {{7, 0, 0, 0x80000000}};           // -7
+s21_decimal value_2 = {{5, 0, 0, 0}};           // 5
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 1);
+ck_assert_int_eq(result.bits[0], 12);
+
+#test s21_sub_test15
+    // 5 - -7 = 12
+s21_decimal value_1 = {{5, 0, 0, 0}};           // 5
+s21_decimal value_2 = {{7, 0, 0, 0x80000000}};           // -7
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 0);
+ck_assert_int_eq(result.bits[0], 12);
+
+#test s21_sub_test16
+    // 7 - -5 = 12
+s21_decimal value_1 = {{7, 0, 0, 0}};           // 7
+s21_decimal value_2 = {{5, 0, 0, 0x80000000}};           // -5
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 0);
+ck_assert_int_eq(result.bits[0], 12);
+
+#test s21_sub_test17
+    // -5 - -7 = 2
+s21_decimal value_1 = {{5, 0, 0, 0x80000000}};           // 5
+s21_decimal value_2 = {{7, 0, 0, 0x80000000}};           // -7
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 0);
+ck_assert_int_eq(result.bits[0], 2);
+
+#test s21_sub_test18
+    // -7 - -5 = -2
+s21_decimal value_1 = {{7, 0, 0, 0x80000000}};           // -7
+s21_decimal value_2 = {{5, 0, 0, 0x80000000}};           // -5
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.is_negative, 1);
+ck_assert_int_eq(result.bits[0], 2);
+
+#test s21_sub_test19
+    // 0,5 - 1 = -0,5
+s21_decimal value_1 = {{5, 0, 0, 0x00010000}};           // 0.5
+s21_decimal value_2 = {{1, 0, 0, 0}};           // 1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.bits[3], 0x80010000);
+ck_assert_int_eq(result.bits[0], 5);
+
+#test s21_sub_test20
+    // 1 - 0,5 = 0,5
+s21_decimal value_1 = {{1, 0, 0, 0}};           // 1
+s21_decimal value_2 = {{5, 0, 0, 0x00010000}};           // 0.5
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.bits[3], 0x00010000);
+ck_assert_int_eq(result.bits[0], 5);
+
+#test s21_sub_test21
+    // 0,000001 - 1 = -0,999999
+s21_decimal value_1 = {{1, 0, 0, 0x00060000}};           // 0,000001
+s21_decimal value_2 = {{1, 0, 0, 0}};           // 1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.bits[3], 0x80060000);
+ck_assert_int_eq(result.bits[0], 999999);
+
+#test s21_sub_test22
+    // 1 - 0,000001 = 0,999999
+s21_decimal value_1 = {{1, 0, 0, 0}};           // 1
+s21_decimal value_2 = {{1, 0, 0, 0x00060000}};           // 0,000001 
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.bits[3], 0x00060000);
+ck_assert_int_eq(result.bits[0], 999999);
+
+#test s21_sub_test23
+    // 0,000001 - -1 = 1,000001
+s21_decimal value_1 = {{1, 0, 0, 0x00060000}};           // 0,000001
+s21_decimal value_2 = {{1, 0, 0, 0x80000000}};           // -1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.bits[3], 0x00060000);
+ck_assert_int_eq(result.bits[0], 1000001);
+
+#test s21_sub_test24
+    // 1 - -0,000001 = 1,000001
+s21_decimal value_1 = {{1, 0, 0, 0}};           // 1
+s21_decimal value_2 = {{1, 0, 0, 0x80060000}};           // -0,000001 
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.bits[3], 0x00060000);
+ck_assert_int_eq(result.bits[0], 1000001);
+
+#test s21_sub_test25
+    // -0,000001 - -1 = 0,999999
+s21_decimal value_1 = {{1, 0, 0, 0x80060000}};           // -0,000001
+s21_decimal value_2 = {{1, 0, 0, 0x80000000}};           // -1
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.bits[3], 0x00060000);
+ck_assert_int_eq(result.bits[0], 999999);
+
+#test s21_sub_test26
+    // -1 - -0,000001 = -0,999999
+s21_decimal value_1 = {{1, 0, 0, 0x80000000}};           // -1
+s21_decimal value_2 = {{1, 0, 0, 0x80060000}};           // -0,000001 
+s21_decimal result = {0};
+ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+ck_assert_int_eq(result.bits[3], 0x80060000);
+ck_assert_int_eq(result.bits[0], 999999);
