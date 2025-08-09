@@ -24,16 +24,16 @@ GCOV_DIR = gcov_report
 all: clean s21_decimal.a
 
 s21_decimal.a: $(OBJ)
-	@echo "*\c";
-	@ar rcs $@ $^
-	@echo "*\c";
-	@ranlib $@
+# #	@echo "*\c";
+	ar rcs $@ $^
+# #	@echo "*\c";
+	ranlib $@
 
 $(TEST_EXEC): 
-	@echo "*\c";
-	@checkmk $(TESTS_CHECK) > $(UNIT_TEST_DIR)/$(TESTS_C)
-	@echo "*\c";
-	@$(CC) $(CFLAGS) $(UNIT_TEST_DIR)/$(TESTS_C) -o $@ s21_decimal.a $(LDFLAGS)
+#	@echo "*\c";
+	checkmk $(TESTS_CHECK) > $(UNIT_TEST_DIR)/$(TESTS_C)
+#	@echo "*\c";
+	$(CC) $(CFLAGS) $(UNIT_TEST_DIR)/$(TESTS_C) -o $@ s21_decimal.a $(LDFLAGS)
 
 gcov_report: CFLAGS += $(GCOV_FLAGS)
 gcov_report: clean
@@ -43,25 +43,24 @@ gcov_report: clean
 	./$(GCOV_DIR)/$(TEST_EXEC)
 	lcov -t "$(TEST_EXEC)" -o $(GCOV_DIR)/coverage.info -c -d . --exclude "*.check"
 	genhtml -o $(GCOV_DIR)/report $(GCOV_DIR)/coverage.info
-	@echo "=============================================="
-	@echo "Отчёт покрытия успешно сгенерирован!"
-	@echo "Откройте в браузере:"
-	@echo "file://$(CURDIR)/$(GCOV_DIR)/report/index.html"
-	@echo "=============================================="
+#	@echo "=============================================="
+#	@echo "Отчёт покрытия успешно сгенерирован!"
+#	@echo "Откройте в браузере:"
+#	@echo "file://$(CURDIR)/$(GCOV_DIR)/report/index.html"
+#	@echo "=============================================="
 
 $(OBJ_DIR)/%.o: %.c
-	@mkdir -p $(@D)
-	@echo "*\c";
-	@$(CC) $(CFLAGS) -c $< -o $@
+	mkdir -p $(@D)
+# #	@echo "*\c";
+	$(CC) $(CFLAGS) -c $< -o $@
 
 test: all $(TEST_EXEC)
-	@echo "*";
-	@./$(TEST_EXEC)
+#	@echo "*";
+	./$(TEST_EXEC)
 
 clean:
-	@rm -rf $(UNIT_TEST_DIR)/$(TESTS_C) $(TEST_EXEC) $(GCOV_DIR)
-	# @rm -rf $(GCOV_DIR)
-	@rm -rf $(OBJ_DIR) s21_decimal.a
+	rm -rf $(UNIT_TEST_DIR)/$(TESTS_C) $(TEST_EXEC) $(GCOV_DIR)
+	rm -rf $(OBJ_DIR) s21_decimal.a
 
 cpptest:
 	cppcheck --enable=all --suppress=missingIncludeSystem *.h
