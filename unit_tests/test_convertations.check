@@ -5,7 +5,7 @@
 //float numb 0.0003429853520 = +3.429854E-04
 #test float_to_decimal_1
     float flt = 0.0003429853520f;         // 3.429854E-04
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 3429854);
@@ -17,7 +17,7 @@
 //float numb 5.1234567812345E+20 = +5.123457E+20
 #test float_to_decimal_2
     float flt = 5.1234567812345E+20;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 1255817216);
@@ -29,7 +29,7 @@
 //float numb 17179869189.0 = +1.717987E+10
 #test float_to_decimal_3
     float flt = 17179869189.0f;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 816);
@@ -41,7 +41,7 @@
 //float numb 17179869184.0 = +1.717987E+10
 #test float_to_decimal_4
     float flt = 17179869184.0f;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 816);
@@ -53,7 +53,7 @@
 //float numb 8589934592.0 = +8.589935E+09
 #test float_to_decimal_5
     float flt = 8589934592.0;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 408);
@@ -65,7 +65,7 @@
 //float numb 8589934593.0 = +8.589935E+09
 #test float_to_decimal_6
     float flt = 8589934593.0;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 408);
@@ -77,7 +77,7 @@
 //float numb -4294967296.0 = -4.294967296E+09
 #test float_to_decimal_7
     float flt = -4294967296.0;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 4294967000);
@@ -89,7 +89,7 @@
 //float numb -4.294967296E+09 = -4.294967296E+09
 #test float_to_decimal_8
     float flt = -4.294967296E+09;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 4294967000);
@@ -101,7 +101,7 @@
 //float numb -1.7179869184E+10 = -1.717987E+10
 #test float_to_decimal_9
     float flt = -1.7179869184E+10;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 816);
@@ -113,7 +113,7 @@
 //float numb 123456780000.0 = +1.234568E+11
 #test float_to_decimal_10
     float flt = 123456780000.0;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 3197715712);
@@ -125,7 +125,7 @@
 //float numb -1234560780.0 = -1.234561E+09
 #test float_to_decimal_11
     float flt = -1234560780.0;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 1234561000);
@@ -137,7 +137,7 @@
 //float numb 2.147483648E+09 = +2.147483648E+09
 #test float_to_decimal_12
     float flt = 2.147483648E+09;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 2147484000);
@@ -149,7 +149,7 @@
 //float numb -3.9876545E-22 = -3.9876545E-22
 #test float_to_decimal_13
     float flt = -3.9876545E-22;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 3987655);
@@ -161,7 +161,7 @@
 //float numb -9.1234123E-22 = -9.1234124E-22
 #test float_to_decimal_14
     float flt = -9.1234123E-22;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 9123412);
@@ -173,7 +173,7 @@
 // 0.0
 #test float_to_decimal_15
     float flt = 0.0;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 0);
@@ -185,7 +185,7 @@
 // 123.456f
 #test float_to_decimal_16
     float flt = 123.456f;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 1234560);
@@ -197,7 +197,7 @@
 // 2.718281828f
 #test float_to_decimal_17
     float flt = 2.718281828f;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 2718282);
@@ -209,7 +209,7 @@
 // 3.141592653f
 #test float_to_decimal_18
     float flt = 3.141592653f;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 3141593);
@@ -221,7 +221,7 @@
 // 123456789123456789.12345f
 #test float_to_decimal_19
     float flt = 123456789123456789.12345f;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 890978304);
@@ -233,7 +233,7 @@
 // 79228152514264337593543950336.123456789123456789f
 #test float_to_decimal_20
     float flt = 79228152514264337593543950336.123456789123456789f;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 1841299456);
@@ -243,21 +243,21 @@
     ck_assert_uint_eq(dec.is_negative, 0);
 
 // 2^100 1267650600228229401496703205376
-//#test float_to_decimal_21
-//    float flt = 1267650600228229401496703205376.0f;
-//    s21_decimal dec = {{0, 0, 0, 0}};
-//    res_code res = s21_from_float_to_decimal(flt, &dec);
-//    ck_assert_int_eq(res, CONVERTATION_ERR);
-//    ck_assert_uint_eq(dec.low, 0);
-//    ck_assert_uint_eq(dec.middle, 0);
-//    ck_assert_uint_eq(dec.high, 0);
-//    ck_assert_uint_eq(dec.scale, 0);
-//    ck_assert_uint_eq(dec.is_negative, 0);
+#test float_to_decimal_21
+    float flt = 1267650600228229401496703205376.0f;
+    s21_decimal dec;
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_uint_eq(dec.low, 0);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
 
 // 0.0000000000123456789123f
 #test float_to_decimal_22
     float flt = 0.0000000000123456789123f;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 1234568);
@@ -269,7 +269,7 @@
 // 0.5
 #test float_to_decimal_23
     float flt = 0.5;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 5000000);
@@ -281,7 +281,7 @@
 // -0.1
 #test float_to_decimal_24
     float flt = -0.1;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
     ck_assert_uint_eq(dec.low, 1000000);
@@ -293,7 +293,7 @@
 // nan
 #test float_to_decimal_25
     float flt = 0.0/0.00;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, CONVERTATION_ERR);
     ck_assert_uint_eq(dec.low, 0);
@@ -305,7 +305,7 @@
 // -nan
 #test float_to_decimal_26
     float flt = NAN;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(-1*flt, &dec);
     ck_assert_int_eq(res, CONVERTATION_ERR);
     ck_assert_uint_eq(dec.low, 0);
@@ -317,7 +317,7 @@
 // -inf
 #test float_to_decimal_27
     float flt = -5.1/0.0;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, CONVERTATION_ERR);
     ck_assert_uint_eq(dec.low, 0);
@@ -329,7 +329,7 @@
 // inf
 #test float_to_decimal_28
     float flt = 81.12/0.0;
-    s21_decimal dec = {{0, 0, 0, 0}};
+    s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, CONVERTATION_ERR);
     ck_assert_uint_eq(dec.low, 0);
@@ -337,3 +337,471 @@
     ck_assert_uint_eq(dec.high, 0);
     ck_assert_uint_eq(dec.scale, 0);
     ck_assert_uint_eq(dec.is_negative, 0);
+
+// ##################################################################### //
+// -------------------------- int to decimal---------------------------- //
+// ##################################################################### //
+
+// 0 (zero)
+#test int_to_decimal_1
+    int n = 0;
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(n, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 0);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// 15
+#test int_to_decimal_2
+    int n = 15;
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(n, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 15);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+    
+// -30
+#test int_to_decimal_3
+    int n = -30;
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(n, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 30);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+// min int
+#test int_to_decimal_4
+    int n = -2147483648;
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(n, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 2147483648);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+// max int
+#test int_to_decimal_5
+    int n = 2147483647;
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(n, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 2147483647);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+#test int_to_decimal_6
+    int n = -7483648;
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(n, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 7483648);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+#test int_to_decimal_7
+    int n = 21474837;
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(n, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 21474837);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// big
+#test int_to_decimal_8
+    int n = 2147483621;
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(n, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 2147483621);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// big negative
+#test int_to_decimal_9
+    int n = -2145483533;
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(n, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 2145483533);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+#test int_to_decimal_10
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(-214748365, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 214748365);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+#test int_to_decimal_11
+    //int n = -2147483649;
+    s21_decimal dec;
+    res_code res = s21_from_int_to_decimal(-214748364, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 214748364);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+// ##################################################################### //
+// -------------------------- decimal to int---------------------------- //
+// ##################################################################### //
+
+// 0 (zero)
+#test decimal_to_int_1
+    int n;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, 0);
+
+// simple
+#test decimal_to_int_2
+    int n;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 537;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, 537);
+
+// negative
+#test decimal_to_int_3
+    int n;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 7637;
+    dec.is_negative = TRUE;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, -7637);
+
+// int max
+#test decimal_to_int_4
+    int n;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 2147483647;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, 2147483647);
+
+// int min
+#test decimal_to_int_5
+    int n;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 2147483648;
+    dec.is_negative = TRUE;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, -2147483648);
+
+// too big
+#test decimal_to_int_6
+    int n;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 2147483648;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_int_eq(n, 0);
+
+// too small
+#test decimal_to_int_7
+    int n;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 2147483649;
+    dec.is_negative = TRUE;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_int_eq(n, 0);
+
+// with scale
+#test decimal_to_int_8
+    int n;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 432536;
+    dec.scale = 2;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, 4325);
+
+// too big, but with scale
+#test decimal_to_int_9
+    int n;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 2147483649;
+    dec.scale = 1;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, 214748364);
+
+// negative and with scale
+#test decimal_to_int_10
+    int n;
+    s21_decimal dec = {{2147483649, 0, 0, 0}};
+    dec.scale = 4;
+    dec.is_negative = TRUE;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, -214748);
+
+// negative and with scale
+#test decimal_to_int_11
+    int n;
+    s21_decimal dec = {{129999999, 0, 0, 0}};
+    dec.scale = 7;
+    dec.is_negative = TRUE;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, -12);
+
+// middle bit
+#test decimal_to_int_12
+    int n;
+    s21_decimal dec = {{79732, 5, 0, 0}};  // 21474916212
+    dec.is_negative = TRUE;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_int_eq(n, 0);
+
+// high bit
+#test decimal_to_int_13
+    int n;
+    s21_decimal dec = {{99, 0, 3, 0}};    // 55340232221128654947
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_int_eq(n, 0);
+
+// high and middle bits
+#test decimal_to_int_14
+    int n;
+    s21_decimal dec = {{0, 1, 1, 0}};
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_int_eq(n, 0);
+
+// middle bit and scale
+#test decimal_to_int_15
+    int n;
+    s21_decimal dec = {{2, 1, 0, 0}};     // 4294967298
+    dec.scale = 1;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, 429496729);
+
+// high bit and scale
+#test decimal_to_int_16
+    int n;
+    s21_decimal dec = {{0, 0, 5, 0}};      // 92233720368547758080
+    dec.scale = 13;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, 9223372);
+
+// middle and high bits with big scale
+#test decimal_to_int_17
+    int n;
+    s21_decimal dec = {{36, 427, 53, 0}};      // 977677437740557271076
+    dec.scale = 19;
+    //printf("\n dec decimal: ");
+    //print_s21_decimal(dec);
+    //printf("\n dec decimal as ints: ");
+    //printDecimalAsInts(dec);
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, OK);
+    ck_assert_int_eq(n, 97);
+
+// middle and high bits with not enought scale
+#test decimal_to_int_18
+    int n;
+    s21_decimal dec = {{36, 427, 53, 0}};      // 977677437740557271076
+    dec.scale = 11;
+    res_code res = s21_from_decimal_to_int(dec, &n);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_int_eq(n, 0);
+
+// ##################################################################### //
+// -------------------------- decimal to float-------------------------- //
+// ##################################################################### //
+
+// 0 (zero)
+#test decimal_to_float_1
+    float flt;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 0);
+
+// simple int
+#test decimal_to_float_2
+    float flt;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 37;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 37);
+
+// max int
+#test decimal_to_float_3
+    float flt;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 2147483647;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 2147483647);
+
+// big low
+#test decimal_to_float_4
+    float flt;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 2897483651;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 2897483651);
+
+// min int
+#test decimal_to_float_5
+    float flt;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 2147483648;
+    dec.is_negative = TRUE;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -2147483648);
+
+// big negative, but still int
+#test decimal_to_float_6
+    float flt;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 4147483612;
+    dec.is_negative = TRUE;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -4147483612);
+
+// negative with small scale
+#test decimal_to_float_7
+    float flt;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 4147483612;
+    dec.is_negative = TRUE;
+    dec.scale = 2;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -41474836.12);
+
+// negative with scale
+#test decimal_to_float_8
+    float flt;
+    s21_decimal dec;
+    make_zero_decimal(&dec);
+    dec.low = 4147483612;
+    dec.is_negative = TRUE;
+    dec.scale = 6;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -4147.483612);
+
+// high bit and scale
+#test decimal_to_float_9
+    s21_decimal dec = {{0, 0, 5, 0}};      // 92233720368547758080
+    float flt;
+    dec.scale = 5;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 922337203685477.58080);
+
+// all bits with scale
+#test decimal_to_float_10
+    s21_decimal dec = {{2324, 1345, 93724, 0}};    // 1728902641570130746673428
+    float flt;
+    dec.scale = 4;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 172890264157013074667.3428);
+
+// all bits with scale
+#test decimal_to_float_11
+    s21_decimal dec = {{23124, 4959223, 230808843, 0}};    // 4257671656791308027136334420
+    float flt;
+    dec.scale = 20;
+    dec.is_negative = TRUE;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -42576716.56791308027136334420);
+
+// all bits with scale
+#test decimal_to_float_12
+    s21_decimal dec = {{42154, 564, 35474, 0}};     // 654379799273194995623082
+    float flt;
+    dec.scale = 15;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 654379799.273194995623082);
+
+// max possible with scale
+#test decimal_to_float_13
+    s21_decimal dec = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0}};    // 79228162514264337593543950335
+    float flt;
+    dec.scale = 22;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 7922816.2514264337593543950335);
+
+// max possible with scale
+#test decimal_to_float_14
+    s21_decimal dec = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0}};    // 79228162514264337593543950335
+    float flt;
+    dec.scale = 10;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 7922816251426433759.3543950335);
+
+// max possible with 1 scale
+#test decimal_to_float_15
+    s21_decimal dec = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0}};    // 79228162514264337593543950335
+    float flt;
+    dec.scale = 1;
+    dec.is_negative = TRUE;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -7922816251426433759354395033.5);
