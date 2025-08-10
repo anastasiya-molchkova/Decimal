@@ -98,7 +98,7 @@ int s21_div(s21_decimal value_1, s21_decimal value_2, s21_decimal *result){
 
     
     if(is_zero(value_2)) res = DIV_BY_ZERO;
-    else if(is_zero(value_1)) {res = OK; result->is_negative = value_1.is_negative ^ value_2.is_negative  ?  1 : 0 }
+    else if(is_zero(value_1)) {res = OK; result->is_negative = value_1.is_negative ^ value_2.is_negative  ?  1 : 0 ;}
     else {
         big_decimal bd_val1 = {0};
         big_decimal bd_val2 = {0};
