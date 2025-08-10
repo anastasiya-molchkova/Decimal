@@ -296,7 +296,7 @@ int max_nonzero_bit(big_decimal value) {
 res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
     make_zero_decimal(dec);
     res_code res = -1;
-    const big_decimal ten = { {10, 0, 0, 0, 0, 0, 0} };
+    const big_decimal ten = { {10, 0, 0, 0, 0, 0, 0, 0} };
     big_decimal res_ = {0};
     unsigned scale_, ost;
 
@@ -313,7 +313,7 @@ res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
                 big_dec.scale = scale_ + res_.scale;
                 for(unsigned i = 0; i< ints_in_big_mantissa; i--) { big_dec.bits[i]=res_.bits[i]; res_.bits[i]=0;}
             }
-            else {bigdec_div_by_10(&big_dec, &ost); big_dec.scale --;};
+            else {bigdec_div_by_10(&big_dec, &ost); big_dec.scale--;};
         }
     } 
 

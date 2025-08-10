@@ -84,7 +84,7 @@ int s21_mul(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
     decimal_to_bigdec(value_2, &bd_val2); 
 
     bigdec_mul_mantissa(bd_val1, bd_val2, &bd_res);
-    bd_res.is_negative = value_1.is_negative ^ value_2.is_negative  ?  1 : 0 ;
+    bd_res.is_negative = value_1.is_negative ^ value_2.is_negative ;
     bd_res.scale = value_1.scale + value_2.scale;
 
     return bigdec_to_decimal(bd_res, result);
@@ -98,7 +98,7 @@ int s21_div(s21_decimal value_1, s21_decimal value_2, s21_decimal *result){
 
     
     if(is_zero(value_2)) res = DIV_BY_ZERO;
-    else if(is_zero(value_1)) {res = OK; result->is_negative = value_1.is_negative ^ value_2.is_negative  ?  1 : 0 ;}
+    else if(is_zero(value_1)) {res = OK; result->is_negative = value_1.is_negative ^ value_2.is_negative;}
     else {
         big_decimal bd_val1 = {0};
         big_decimal bd_val2 = {0};
@@ -109,7 +109,7 @@ int s21_div(s21_decimal value_1, s21_decimal value_2, s21_decimal *result){
 
         bigdec_div_mantissa(bd_val1, bd_val2, &bd_res);
 
-        bd_res.is_negative = value_1.is_negative ^ value_2.is_negative  ?  1 : 0 ;
+        bd_res.is_negative = value_1.is_negative ^ value_2.is_negative;
         bd_res.scale = value_1.scale - value_2.scale + bd_res.scale;
 
         res = bigdec_to_decimal(bd_res, result);
