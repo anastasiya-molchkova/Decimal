@@ -287,7 +287,7 @@ res_code bigdec_div_by_10(big_decimal* value, unsigned *remainder){
 int max_nonzero_bit(big_decimal value) {
     unsigned max_bit = 0;
     
-    for(unsigned i = 0; i < bits_in_big_mantissa; i++)
+    for(unsigned i = bits_in_big_mantissa-1; i > 0 && !max_bit; i--)
         if (bigdec_get_bit(value, i)) max_bit = i;
 
     return max_bit;

@@ -121,11 +121,11 @@ void bigdec_round(big_decimal *value);
 void bigdec_make_zero(big_decimal* value);
 int max_nonzero_bit(big_decimal value);
 
-// временные функции для печати
-void printBinary(unsigned int x);
-void printDecimalBinary(s21_decimal num);
-void printDecimalAsInts(s21_decimal num); 
-void printBigDecimalBinary(big_decimal num, const char *ints);
+// функции для печати
+void printBinary(const unsigned int x);
+void printDecimalBinary(const s21_decimal num);
+void printDecimalAsInts(const s21_decimal num); 
+void printBigDecimalBinary(const big_decimal num, const char *ints);
 void print_s21_decimal(const s21_decimal value);
 int string_to_decimal(const char* str, s21_decimal* result);
 
