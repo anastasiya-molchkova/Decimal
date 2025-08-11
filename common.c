@@ -1,8 +1,8 @@
 #include "s21_decimal.h"
 
 // Проверка на ноль
-int is_zero(const s21_decimal value) {
-    return !(value.bits[0] || value.bits[1] || value.bits[2]);
+s21_bool is_zero(const s21_decimal value) {
+    return !(value.low || value.middle || value.high);
 }
 
 // вспомогательная функция для get и set bit

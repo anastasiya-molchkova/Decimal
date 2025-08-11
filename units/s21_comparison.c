@@ -2,6 +2,8 @@
 
 // Проверка на равенство
 int s21_is_equal(s21_decimal value_1, s21_decimal value_2) {
+    if (is_zero(value_1)) value_1.is_negative = FALSE;
+    if (is_zero(value_2)) value_2.is_negative = FALSE;
     big_decimal bc_value_1 = {0};
     big_decimal bc_value_2 = {0};
     decimal_to_bigdec(value_1, &bc_value_1);
@@ -12,6 +14,8 @@ int s21_is_equal(s21_decimal value_1, s21_decimal value_2) {
 
 // Проверка на меньше
 int s21_is_less(s21_decimal value_1, s21_decimal value_2) {
+    if (is_zero(value_1)) value_1.is_negative = FALSE;
+    if (is_zero(value_2)) value_2.is_negative = FALSE;  
     big_decimal bc_value_1 = {0};
     big_decimal bc_value_2 = {0};
     decimal_to_bigdec(value_1, &bc_value_1);
