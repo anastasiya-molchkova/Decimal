@@ -56,7 +56,7 @@ int round_by_type(int (*round_type)(s21_decimal, s21_decimal*), s21_decimal valu
         }
         if (round_type == s21_round && s21_is_greater(frac_part, zero_dec))
         {
-            s21_decimal half = {{0, 0, 0, 5}};           // 0.5
+            s21_decimal half = {{5, 0, 0, 0}};           // 0.5
             half.scale = 1;
 
             // frac_part < 0.5 => оставляем как есть
