@@ -1,8 +1,8 @@
 #include "s21_decimal.h"
 
 // Проверка на ноль
-int is_zero(const s21_decimal value) {
-    return !(value.bits[0] || value.bits[1] || value.bits[2]);
+s21_bool is_zero(const s21_decimal value) {
+    return !(value.low || value.middle || value.high);
 }
 
 // вспомогательная функция для get и set bit
@@ -225,7 +225,7 @@ void print_italic_1()
 }
 
 // выводит на экран  число типа unsigned int в двоичной записи    -> *((unsigned*)&num)
-void printBinary(unsigned num) {
+void printBinary(const unsigned num) {
     for (int i = bits_in_int - 1; i >= 0; i--) {
         if (((num >> i) & 1) == 0) {
              printf("0");
@@ -239,7 +239,7 @@ void printBinary(unsigned num) {
 }
 
 // выводит на экран decimal число в двоичной записи
-void printDecimalBinary(s21_decimal num) {
+void printDecimalBinary(const s21_decimal num) {
     for(int i = ints_in_mantissa; i >= 0; i--) {
         printf("[%d] ", i);
         printBinary(num.bits[i]);
@@ -247,14 +247,14 @@ void printDecimalBinary(s21_decimal num) {
 }
 
 // выводит на экран decimal  как инты
-void printDecimalAsInts(s21_decimal num) {
+void printDecimalAsInts(const s21_decimal num) {
     if (num.is_negative) putc('-', stdout);
     for(int i = ints_in_mantissa-1; i >= 0; i--)
         printf("%u ", num.bits[i]);
     printf("scale = %u\n", num.scale);
 }
 
-void printBigDecimalBinary(big_decimal num, const char *ints) {
+void printBigDecimalBinary(const big_decimal num, const char *ints) {
     for(int i = INTS_IN_BIGDECIMAL - 1; i >= 0; i--) {
         if (strlen(ints) && strchr(ints, '0' + i) == NULL) continue; // Пропускаем индексы, не указанные в строке
         printf("[%d] ", i);

@@ -89,7 +89,7 @@ int s21_negate(s21_decimal value, s21_decimal *result);
 
 // Функции для работы с s21_decimal
 void make_zero_decimal(s21_decimal* value);
-int is_zero(const s21_decimal value);                                                       // Проверка на ноль
+s21_bool is_zero(const s21_decimal value);                                                       // Проверка на ноль
 int get_bit(s21_decimal value, int bit_index);                                              // Получение значения бита по индексу
 void set_bit(s21_decimal *value, int bit_index, int bit_value);                             // Установка значения бита по индексу
 int decimal_shift_left(s21_decimal *value, unsigned shift);                                 // Смещение битов влево на Shift
@@ -121,11 +121,11 @@ void bigdec_round(big_decimal *value);
 void bigdec_make_zero(big_decimal* value);
 int max_nonzero_bit(big_decimal value);
 
-// временные функции для печати
-void printBinary(unsigned int x);
-void printDecimalBinary(s21_decimal num);
-void printDecimalAsInts(s21_decimal num); 
-void printBigDecimalBinary(big_decimal num, const char *ints);
+// функции для печати
+void printBinary(const unsigned int x);
+void printDecimalBinary(const s21_decimal num);
+void printDecimalAsInts(const s21_decimal num); 
+void printBigDecimalBinary(const big_decimal num, const char *ints);
 void print_s21_decimal(const s21_decimal value);
 int string_to_decimal(const char* str, s21_decimal* result);
 

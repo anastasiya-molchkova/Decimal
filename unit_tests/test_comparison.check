@@ -620,3 +620,63 @@ ck_assert_int_eq(s21_is_less(decimal1, decimal2), 0);
     // -79228162514264337593543950335
     s21_decimal decimal2 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x80000000}};
     ck_assert_int_eq(s21_is_not_equal(decimal1, decimal2), 1);
+
+#test zero_values_1
+    s21_decimal decimal1 = {{132, 237, 323, 2371}};
+    decimal1.is_negative = TRUE;
+    s21_decimal decimal2 = {{0, 0, 0, 0}};
+    decimal2.is_negative = TRUE;
+    ck_assert_int_eq(s21_is_less(decimal1, decimal2), 1);
+
+#test zero_values_2
+    s21_decimal decimal1 = {{132, 237, 323, 2371}};
+    s21_decimal decimal2 = {{0, 0, 0, 0}};
+    decimal2.is_negative = TRUE;
+    ck_assert_int_eq(s21_is_less(decimal1, decimal2), 0);
+
+#test zero_values_3
+    s21_decimal decimal1 = {{132, 237, 323, 2371}};
+    s21_decimal decimal2 = {{0, 0, 0, 0}};
+    ck_assert_int_eq(s21_is_less(decimal1, decimal2), 0);
+
+#test zero_values_4
+    s21_decimal decimal1 = {{132, 237, 323, 2371}};
+    s21_decimal decimal2 = {{0, 0, 0, 0}};
+    ck_assert_int_eq(s21_is_greater(decimal1, decimal2), 1);
+
+#test zero_values_5
+    s21_decimal decimal2 = {{132, 237, 323, 2371}};
+    s21_decimal decimal1 = {{0, 0, 0, 0}};
+    ck_assert_int_eq(s21_is_greater(decimal1, decimal2), 0);
+
+#test zero_values_6
+    s21_decimal decimal1 = {{0, 0, 0, 0}};
+    s21_decimal decimal2 = {{0, 0, 0, 0}};
+    decimal2.is_negative = TRUE;
+    ck_assert_int_eq(s21_is_greater(decimal1, decimal2), 0);
+
+#test zero_values_7
+    s21_decimal decimal1 = {{0, 0, 0, 0}};
+    s21_decimal decimal2 = {{0, 0, 0, 0}};
+    decimal2.is_negative = TRUE;
+    ck_assert_int_eq(s21_is_equal(decimal1, decimal2), 1);
+
+#test zero_values_8
+    s21_decimal decimal1 = {{0, 0, 0, 0}};
+    s21_decimal decimal2 = {{0, 0, 0, 0}};
+    decimal2.is_negative = TRUE;
+    ck_assert_int_eq(s21_is_greater_or_equal(decimal1, decimal2), 1);
+
+#test zero_values_9
+    s21_decimal decimal1 = {{0, 0, 0, 0}};
+    s21_decimal decimal2 = {{0, 0, 0, 0}};
+    decimal2.is_negative = TRUE;
+    ck_assert_int_eq(s21_is_less_or_equal(decimal1, decimal2), 1);
+
+#test zero_values_10
+    s21_decimal decimal1 = {{0, 0, 0, 0}};
+    s21_decimal decimal2 = {{0, 0, 0, 0}};
+    decimal1.is_negative = TRUE;
+    ck_assert_int_eq(s21_is_less_or_equal(decimal1, decimal2), 1);
+
+

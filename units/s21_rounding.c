@@ -1,7 +1,7 @@
 #include "../s21_decimal.h"
 
 const s21_decimal zero_dec = {{0, 0, 0, 0}};  // 0
-const s21_decimal one = {{0, 0, 0, 1}};       // 1
+const s21_decimal one = {{1, 0, 0, 0}};       // 1
 
 // Отбрасывание дробной части
 int s21_truncate(s21_decimal value, s21_decimal *result)
@@ -34,14 +34,13 @@ int s21_truncate(s21_decimal value, s21_decimal *result)
 int round_by_type(int (*round_type)(s21_decimal, s21_decimal*), s21_decimal value, s21_decimal* result)
 {
     res_code res = OK;
-    if (!result) res = CALCULATION_ERR;
+    if (result == NULL) res = CALCULATION_ERR;
     s21_decimal int_dec = zero_dec;                     // целая часть положительного числа
 
     if (res == OK && !is_zero(value))
     {
         s21_bool minus = value.is_negative;
         value.is_negative = 0;
-        s21_decimal int_dec = zero_dec;                     // целая часть положительного числа
 
         // получение обрезанной целой части и дробной части
         res = s21_truncate(value, &int_dec);
@@ -57,7 +56,7 @@ int round_by_type(int (*round_type)(s21_decimal, s21_decimal*), s21_decimal valu
         }
         if (round_type == s21_round && s21_is_greater(frac_part, zero_dec))
         {
-            s21_decimal half = {{0, 0, 0, 5}};           // 0.5
+            s21_decimal half = {{5, 0, 0, 0}};           // 0.5
             half.scale = 1;
 
             // frac_part < 0.5 => оставляем как есть
@@ -65,9 +64,8 @@ int round_by_type(int (*round_type)(s21_decimal, s21_decimal*), s21_decimal valu
             // frac_part > 0.5 или нечётное число и frac_part = 0.5 (банковское округление)
                 res = s21_add(int_dec, one, &int_dec);
         }
-
         if (minus && res == OK)                            // знак минус, если он был и всё ок
-            result->is_negative = TRUE;
+            int_dec.is_negative = TRUE;
     }
     if (res == OK) *result = int_dec;
     return res;

@@ -338,6 +338,19 @@
     ck_assert_uint_eq(dec.scale, 0);
     ck_assert_uint_eq(dec.is_negative, 0);
 
+// big negative exponent
+#test float_to_decimal_29
+    float flt = 0.000000000000000000000078652464646f;       // 7.865247E-23
+    //printf("\n\n   %.6E\n\n", flt);
+    s21_decimal dec;
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 78652470);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 28);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
 // ##################################################################### //
 // -------------------------- int to decimal---------------------------- //
 // ##################################################################### //
