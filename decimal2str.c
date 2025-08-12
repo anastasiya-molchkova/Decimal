@@ -36,6 +36,8 @@ void print_s21_decimal(const s21_decimal value) {
         }
     }
 
+    if (value.scale >= len)
+        len = value.scale + 1;
     // Печатаем число в правильном порядке
     if (value.is_negative) printf("-");
     for (int i = len - 1; i >= 0; --i) {
