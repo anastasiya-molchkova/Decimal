@@ -58,10 +58,9 @@ int round_by_type(int (*round_type)(s21_decimal, s21_decimal*), s21_decimal valu
         {
             s21_decimal half = {{5, 0, 0, 0}};           // 0.5
             half.scale = 1;
-
             // frac_part < 0.5 => оставляем как есть
-            if (s21_is_greater(frac_part, half) || (s21_is_equal(frac_part, half) && get_bit(int_dec, 0)))
-            // frac_part > 0.5 или нечётное число и frac_part = 0.5 (банковское округление)
+            // frac_part >= 0.5 => прибавляем 1 (здесь нет банковского округления!)
+            if (s21_is_greater_or_equal(frac_part, half))
                 res = s21_add(int_dec, one, &int_dec);
         }
         if (minus && res == OK)                            // знак минус, если он был и всё ок

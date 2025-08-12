@@ -36,8 +36,13 @@ void print_s21_decimal(const s21_decimal value) {
         }
     }
 
+    if (value.scale >= len)
+        len = value.scale + 1;
     // Печатаем число в правильном порядке
+    if (value.is_negative) printf("-");
     for (int i = len - 1; i >= 0; --i) {
+        if (i == value.scale - 1)
+            putchar('.');
         putchar(result[i] + '0');
     }
     putchar('\n');
@@ -68,17 +73,35 @@ int add_digit(s21_decimal* dec, unsigned int digit) {
 int string_to_decimal(const char* str, s21_decimal* result) {
   result->bits[0] = result->bits[1] = result->bits[2] = result->bits[3] = 0;
 
+  if (strchr(str, '.') != NULL) {
+    result->scale = strlen(strchr(str, '.')) - 1;
+  }
+  if (strchr(str, '-') != NULL) {
+    result->is_negative = 1;
+  }
+
   for (const char* p = str; *p != '\0'; p++) {
     char ch = *p;
-    if (ch < '0' || ch > '9') {
-      return 0;  // ошибка: не цифра
-    }
+    if (ch == '.' || ch == '-') {
+        continue;
+    } else {    
+        if (ch < '0' || ch > '9') {
+        return 0;  // ошибка: не цифра и не точка
+        }
 
-    multiply_by_10(result);
-    if (!add_digit(result, ch - '0')) {
-      return 0;  // переполнение
+        multiply_by_10(result);
+        if (!add_digit(result, ch - '0')) {
+        return 0;  // переполнение
+        }
     }
   }
 
   return 1;  // успешно
+}
+
+void print_decimal_to_hex(s21_decimal value_1) {
+    printf("    // ");
+    print_s21_decimal(value_1);
+    printf("s21_decimal value_1 = {{0x%08X, 0x%08X, 0x%08X, 0x%08X}};\n", 
+        value_1.bits[0], value_1.bits[1], value_1.bits[2], value_1.bits[3]);
 }

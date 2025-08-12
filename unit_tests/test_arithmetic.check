@@ -128,6 +128,24 @@ ck_assert_int_eq(s21_add(value_1, value_2, &result), OK);
 ck_assert_int_eq(result.is_negative, 1);
 ck_assert_int_eq(result.bits[0], 1);
 
+#test s21_add_test12
+    // 7.9228162514264337593543950335
+    s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x001C0000}};
+    // 7.922816251426433759354395032
+    s21_decimal value_2 = {{0x99999998, 0x99999999, 0x19999999, 0x001B0000}};
+    // 15.845632502852867518708790066
+    s21_decimal value_exp = {{0x33333332, 0x33333333, 0x33333333, 0x001B0000}};
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_add(value_1, value_2, &result), OK);
+    ck_assert_int_eq(s21_is_equal(result, value_exp), 1);
+
+#test s21_add_test13
+    // -79228162514264337593543950335
+    s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x80000000}};
+    // -79228162514264337593543950335
+    s21_decimal value_2 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x80000000}};
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_add(value_1, value_2, &result), IS_TOO_SMALL);
 
 
 // ##################################################################### //
@@ -367,6 +385,8 @@ ck_assert_int_eq(result.bits[3], 0x80060000);
 ck_assert_int_eq(result.bits[0], 999999);
 
 
+#test s21_sub_test27
+
 
 
 // ##################################################################### //
@@ -488,12 +508,12 @@ ck_assert_int_eq(result.bits[0], 999999);
 
 
 #test s21_mul_test13
-    // scale суммарно больше 28 — ошибка
+    // scale суммарно больше 28 — просто ноль
     // 1e-15 * 1e-15 → scale = 30
     s21_decimal value_1 = {{1, 0, 0, (15 << 16)}}; // 1 × 10^-15
     s21_decimal value_2 = {{1, 0, 0, (15 << 16)}}; // 1 × 10^-15
     s21_decimal result = {0};
-    ck_assert_int_eq(s21_mul(value_1, value_2, &result), IS_TOO_SMALL); // Переполнение по scale
+    ck_assert_int_eq(s21_mul(value_1, value_2, &result), 0); 
     
 #test s21_mul_test14
     // scale > 28, но результат нормализуется с потерей точности

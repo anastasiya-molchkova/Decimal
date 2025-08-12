@@ -201,10 +201,10 @@ int s21_from_decimal_to_float(s21_decimal src, float *dst)
             unsigned scale = src.scale;
             while (scale--) big_float /= 10;
             *dst = (float)big_float;
-            if (src.is_negative) 
-                *dst *= -1;
         }
     }
+    if (src.is_negative && res == OK)
+        *dst *= -1;
 
     return (res == OK)?OK:CONVERTATION_ERR;
 }

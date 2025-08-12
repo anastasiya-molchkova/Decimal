@@ -779,7 +779,7 @@
     ck_assert_uint_eq(round_result.scale, 0);
     ck_assert_uint_eq(round_result.is_negative, 1);
 
-// banking rounding
+// previous banking rounding
 #test round_23
     s21_decimal dec = {{3650000, 0, 0, 0}};
     s21_decimal round_result;
@@ -787,13 +787,13 @@
     dec.scale = 5;
     res_code res = s21_round(dec, &round_result);
     ck_assert_int_eq(res, OK);
-    ck_assert_uint_eq(round_result.low, 36);
+    ck_assert_uint_eq(round_result.low, 37);
     ck_assert_uint_eq(round_result.middle, 0);
     ck_assert_uint_eq(round_result.high, 0);
     ck_assert_uint_eq(round_result.scale, 0);
     ck_assert_uint_eq(round_result.is_negative, 1);
 
-// banking rounding
+// previous banking rounding
 #test round_24
     s21_decimal dec = {{3750000, 0, 0, 0}};
     s21_decimal round_result;
@@ -807,3 +807,27 @@
     ck_assert_uint_eq(round_result.scale, 0);
     ck_assert_uint_eq(round_result.is_negative, 1);
 
+// previous banking rounding
+#test round_25
+    s21_decimal dec = {{105, 0, 0, 0}};
+    s21_decimal round_result;
+    dec.scale = 1;
+    res_code res = s21_round(dec, &round_result);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(round_result.low, 11);
+    ck_assert_uint_eq(round_result.middle, 0);
+    ck_assert_uint_eq(round_result.high, 0);
+    ck_assert_uint_eq(round_result.scale, 0);
+    ck_assert_uint_eq(round_result.is_negative, 0);
+
+// previous banking rounding
+#test round_26
+    s21_decimal dec = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0}}, round_result;       // 79228162514264337593543950335
+    dec.scale = 1;
+    res_code res = s21_round(dec, &round_result);                                    // 7922816251426433759354395034
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(round_result.low, 2576980378);
+    ck_assert_uint_eq(round_result.middle, 2576980377);
+    ck_assert_uint_eq(round_result.high, 429496729);
+    ck_assert_uint_eq(round_result.scale, 0);
+    ck_assert_uint_eq(round_result.is_negative, 0);
