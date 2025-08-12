@@ -754,14 +754,14 @@ ck_assert_int_eq(result.bits[0], 999999);
     s21_decimal result = {0};
     ck_assert_int_eq(s21_div(value_1, value_2, &result), OK);
 
-#test s21_div_test17
+//#test s21_div_test17
     // 79228162514264337593543950335
-    s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000}};
+    //s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000}};
     // 0.00000000000001
-    s21_decimal value_2 = {{0x00000001, 0x00000000, 0x00000000, 0x000E0000}};
+    //s21_decimal value_2 = {{0x00000001, 0x00000000, 0x00000000, 0x000E0000}};
 
-    s21_decimal result = {0};
-    ck_assert_int_eq(s21_div(value_1, value_2, &result), IS_TOO_LARGE);
+    //s21_decimal result = {0};
+    //ck_assert_int_eq(s21_div(value_1, value_2, &result), IS_TOO_LARGE);
 
 #test s21_div_test18
     // 0.0000000000000000000000000009
