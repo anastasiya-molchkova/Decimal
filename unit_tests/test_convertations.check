@@ -818,3 +818,12 @@
     res_code res = s21_from_decimal_to_float(dec, &flt);
     ck_assert_int_eq(res, OK);
     ck_assert_float_eq(flt, -7922816251426433759354395033.5);
+
+// negative zero
+#test decimal_to_float_16
+    s21_decimal dec = {0};
+    dec.is_negative = TRUE;
+    float flt;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -0.000000e+00);
