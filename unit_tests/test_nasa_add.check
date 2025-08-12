@@ -1,0 +1,51 @@
+// #test nasa_test_add23
+//     // 79228162514264337593543950335
+//     s21_decimal decimal1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
+//     // 1.0000000000000000000000000001
+//     s21_decimal decimal2 = {{0x10000001, 0x3E250261, 0x204FCE5E, 0x1C0000}};
+//     // overflow
+//     int check = IS_TOO_LARGE;
+
+//     test_add_fail(decimal1, decimal2, check);
+
+// #test nasa_test_add22
+//     // 79228162514264337593543950335
+//     s21_decimal decimal1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
+//     // -1.9999999999999999999999999000
+//     s21_decimal decimal2 = {{0x1FFFFC18, 0x7C4A04C2, 0x409F9CBC, 0x801C0000}};
+//     // 79228162514264337593543950333
+//     s21_decimal check = {{0xFFFFFFFD, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
+
+//     test_add(decimal1, decimal2, check);
+
+#test nasa_test_add89
+    // -79228162514264337593543950335
+    s21_decimal decimal1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x80000000}};
+    // 6148914691236517205
+    s21_decimal decimal2 = {{0x55555555, 0x55555555, 0x0, 0x0}};
+    // -79228162508115422902307433130
+    s21_decimal check = {{0xAAAAAAAA, 0xAAAAAAAA, 0xFFFFFFFF, 0x80000000}};
+
+    test_add(decimal1, decimal2, check);
+
+// #test nasa_test_add17
+//     // 79228162514264337593543950335
+//     s21_decimal decimal1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
+//     // 0.4999999999999999999999999999
+//     s21_decimal decimal2 = {{0x87FFFFFF, 0x1F128130, 0x1027E72F, 0x1C0000}};
+//     // 79228162514264337593543950335
+//     s21_decimal check = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
+
+//     test_add(decimal1, decimal2, check);
+
+
+
+// #test nasa_test_add1661
+//     // -26409387498605864508043122005
+//     s21_decimal decimal1 = {{0x55555555, 0x0, 0x55555555, 0x80000000}};
+//     // 7.9228162514264337593543950335
+//     s21_decimal decimal2 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x1C0000}};
+//     // -26409387498605864508043121997
+//     s21_decimal check = {{0x5555554D, 0x0, 0x55555555, 0x80000000}};
+
+//     test_add(decimal1, decimal2, check);
