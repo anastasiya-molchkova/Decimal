@@ -1,11 +1,13 @@
 #include "../s21_decimal.h"
 
+static const big_decimal one = { {1, 0, 0, 0, 0, 0, 0, 0} };
+
 // Проверка на ноль
 s21_bool bigdec_is_zero(big_decimal const value) {
     int res = TRUE;
-    for (unsigned i = 0; (res == TRUE) && (i < INTS_IN_BIGDECIMAL-1); i++)
-        if (value.bits[i] != 0)
-            res = FALSE; // не ноль
+    for (unsigned i = 0; (res == TRUE) && (i < ints_in_big_mantissa); i++)
+        if (value.bits[i])
+            res = FALSE;    // не ноль
     return res; 
 }
 
@@ -28,6 +30,12 @@ int bigdec_get_bit(big_decimal value, unsigned bit_index) {
     return res;
 }
 
+// Проверка числа на нечётность (проверяем нулевой бит, если 1 - нечётное)
+s21_bool is_odd(big_decimal bd)
+{
+    return bigdec_get_bit(bd, 0);
+}
+
 // Установка значения бита по индексу
 void bigdec_set_bit(big_decimal *value, unsigned bit_index, unsigned bit_value) {
     unsigned byte_index = 0;
@@ -38,6 +46,15 @@ void bigdec_set_bit(big_decimal *value, unsigned bit_index, unsigned bit_value) 
         value->bits[byte_index] |= (1 << bit_offset);  // Установка бита в 1 через побитовое ИЛИ
     else
         value->bits[byte_index] &= ~(1 << bit_offset); // Установка бита в 0 через побитовое И
+}
+
+unsigned max_nonzero_bit(big_decimal value) {
+    unsigned max_bit = 0;
+    
+    for(unsigned i = bits_in_big_mantissa-1; i > 0 && !max_bit; i--)
+        if (bigdec_get_bit(value, i)) max_bit = i;
+
+    return max_bit;
 }
 
 // Смещение битов влево на Shift
@@ -188,7 +205,6 @@ res_code decimal_to_bigdec(s21_decimal dec, big_decimal *big_dec) {
 //вычитание мантисс
 int bigdec_sub_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result) {
     unsigned znach=0;
-    big_decimal one = { {1, 0, 0, 0, 0, 0, 0, 0} };
     big_decimal vich_1 = {0};
     for(unsigned i=0; i<bits_in_big_mantissa; i++){
         if(bigdec_get_bit(value_1, i) ) znach = i;
@@ -300,20 +316,10 @@ res_code bigdec_div_by_10(big_decimal* value, unsigned *remainder){
     return OK;
 }
 
-int max_nonzero_bit(big_decimal value) {
-    unsigned max_bit = 0;
-    
-    for(unsigned i = 0; i < bits_in_big_mantissa; i++)
-        if (bigdec_get_bit(value, i)) max_bit = i;
-
-    return max_bit;
-}
-
 res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
     make_zero_decimal(dec);
     res_code res = -1;
     unsigned ost, is_negat;
-    big_decimal one = { {1, 0, 0, 0, 0, 0, 0, 0} };
 
     is_negat = big_dec.is_negative;
     big_dec.is_negative = 0;
@@ -337,10 +343,11 @@ res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
             bigdec_div_by_10(&big_dec, &ost); 
             //printf("\nost %d div \n", ost);
             //printBigDecimalBinary(big_dec, "");
-            if(max_nonzero_bit(big_dec)<=95){
+            if(max_nonzero_bit(big_dec) <= bits_in_mantissa){
                 big_decimal a = big_dec;
                 unsigned scale = big_dec.scale;
-                if((bigdec_get_bit(a, 0)&& ost>=5) || (!bigdec_get_bit(a, 0) && ost >5)) bigdec_add_mantissa(a, one, &big_dec); 
+                if(ost > 5 || (is_odd(a) && (ost == 5))) 
+                    bigdec_add_mantissa(a, one, &big_dec); 
                 big_dec.scale=scale;
             }
             // printf("round");
@@ -375,19 +382,16 @@ void bigdec_mul_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *
     }
 }
 
-void bigdec_round(big_decimal *value) {
-    big_decimal one = { {1, 0, 0, 0, 0, 0, 0,0} };
-    unsigned ost;
-    big_decimal a = *value;
-    bigdec_div_by_10(value, &ost);
+void bigdec_round(big_decimal *dec) {
+    unsigned remainder = 0;
+    big_decimal init_dec = *dec;
 
-    if((bigdec_get_bit(*value, 0)&& ost>=5) || (!bigdec_get_bit(*value, 0) && ost >5)) bigdec_add_mantissa(a, one, value);
-
+    bigdec_div_by_10(dec, &remainder);
+    if (remainder > 5 || (is_odd(*dec) && (remainder == 5))) 
+        bigdec_add_mantissa(init_dec, one, dec);
 }
 
 void bigdec_make_zero(big_decimal* value){
-    {
     for (unsigned i = 0; i <= ints_in_big_mantissa; i++ )
         value->bits[i] = 0;
-}
 }

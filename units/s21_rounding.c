@@ -12,7 +12,7 @@ int s21_truncate(s21_decimal value, s21_decimal *result)
     else
     {
         make_zero_decimal(result);
-        result->is_negative = value.is_negative;                        // scale оставляем 0
+        result->is_negative = value.is_negative;                      // scale оставляем 0
         for (unsigned i = 0; i < ints_in_mantissa; i++)
             result->bits[i] = value.bits[i];
         int scale = (int)value.scale;
@@ -20,7 +20,7 @@ int s21_truncate(s21_decimal value, s21_decimal *result)
         while (scale && truncation_res == OK)
         {
             unsigned remainder = 0;
-            truncation_res = div_by_10(*result, result, &remainder);  // деление на 10 нацело (остаток игнорируем)
+            truncation_res = div_by_10(*result, result, &remainder); // деление на 10 нацело (остаток игнорируем)
             --scale;
         }
         result->scale = 0;                                           // на всякий случай
@@ -63,7 +63,7 @@ int round_by_type(int (*round_type)(s21_decimal, s21_decimal*), s21_decimal valu
             if (s21_is_greater_or_equal(frac_part, half))
                 res = s21_add(int_dec, one, &int_dec);
         }
-        if (minus && res == OK)                            // знак минус, если он был и всё ок
+        if (minus && res == OK)                          // знак минус, если он был и всё ок
             int_dec.is_negative = TRUE;
     }
     if (res == OK) *result = int_dec;
