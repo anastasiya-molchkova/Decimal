@@ -86,6 +86,32 @@ unsigned significand_from_float(const float src, const unsigned precision, int* 
     return significand;
 }
 
+// Проверка экспоненты в записи числа в научной нотации на предельно допустимый scale 28
+s21_bool is_too_small(const int exp)
+{
+    s21_bool too_small = FALSE;
+    if (exp < 0)
+    {
+        unsigned exp_to_scale = (unsigned)(-exp);
+        if (exp_to_scale > max_scale)
+            too_small = TRUE;
+    }
+    return too_small;
+}
+
+// приведение экспоненты < -28 к 28 за счёт уменьшения significand
+unsigned significand_to_mantissa(unsigned significand, int* exp)
+{
+    while (is_too_small(*exp))  // -exp > 28
+    {
+        unsigned remainder = significand % 10;
+        significand /= 10;
+        if (remainder >= 5) significand++;
+        ++(*exp);
+    }
+    return significand;
+}
+
 // Преобразование из float в s21_decimal
 int s21_from_float_to_decimal(float src, s21_decimal *dst)
 {
@@ -104,10 +130,15 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
         const int precision = 6;
         int exp = 0;
         unsigned significand = significand_from_float(src, precision, &exp);
-    
-        exp -= precision;
-        dst->low = significand;             // 7-значное число, точно влезет в low
 
+        if (is_too_small(exp))
+            res = IS_TOO_SMALL;
+        else
+        {
+            exp -= precision;
+            dst->low = significand;         // 7-значное число, точно влезет в low
+        }
+    
         while (exp > 0 && res == OK)
         // -exp == scale > 0 поэтому нужно уменьшить экспоненту до 0, умножая мантиссу на 10 
         {
@@ -115,22 +146,13 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
             exp--;
             dst->scale = 0;
         }
-
         if (exp < 0 && res == OK)          // while выше не выполнялся
         {
-            while ((-exp > (int)max_scale) && (res == OK))   // -exp > 28
-            {
-                res = decimal_multiply_by_10(dst);
-                exp++;
-                dst->scale = 0;
-            }
-            if (res == OK)
-                dst->scale = (unsigned)(-exp);
+            dst->low = significand_to_mantissa(significand, &exp);
+            dst->scale = (unsigned)(-exp);
         }
-
         if (res != OK) make_zero_decimal(dst);
     }
-
     return (res == OK)?OK:CONVERTATION_ERR;
 }
 

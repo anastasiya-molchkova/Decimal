@@ -146,7 +146,7 @@
     ck_assert_uint_eq(dec.scale, 0);
     ck_assert_uint_eq(dec.is_negative, 0);
 
-//float numb -3.9876545E-22 = -3.9876545E-22
+//float numb -3.9876545E-22 = -3.987655E-22
 #test float_to_decimal_13
     float flt = -3.9876545E-22;
     s21_decimal dec;
@@ -345,7 +345,67 @@
     s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
     ck_assert_int_eq(res, OK);
-    ck_assert_uint_eq(dec.low, 78652470);
+    ck_assert_uint_eq(dec.low, 786525);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 28);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// big negative exponent
+#test float_to_decimal_30
+    float flt = 1.234568e-29;
+    s21_decimal dec;
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_uint_eq(dec.low, 0);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// big negative exponent
+#test float_to_decimal_31
+    float flt = 9.000000e-29;
+    s21_decimal dec;
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, CONVERTATION_ERR);
+    ck_assert_uint_eq(dec.low, 0);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 0);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// big negative exponent
+#test float_to_decimal_32
+    float flt = -1.234568e-24;
+    s21_decimal dec;
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 12346);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 28);
+    ck_assert_uint_eq(dec.is_negative, 1);
+
+// big negative exponent
+#test float_to_decimal_33
+    float flt = 1.999999e-26;
+    s21_decimal dec;
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 200);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 28);
+    ck_assert_uint_eq(dec.is_negative, 0);
+
+// big negative exponent
+#test float_to_decimal_34
+    float flt = 1.999999e-28;
+    s21_decimal dec;
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    ck_assert_uint_eq(dec.low, 2);
     ck_assert_uint_eq(dec.middle, 0);
     ck_assert_uint_eq(dec.high, 0);
     ck_assert_uint_eq(dec.scale, 28);
