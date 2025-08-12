@@ -47,13 +47,6 @@ void print_s21_decimal(const s21_decimal value) {
     }
     putchar('\n');
 }
-/*
-Как это работает:
-    Алгоритм имитирует умножение числа на 2 и прибавление очередного бита (двойчно-десятичное представление).
-    Число хранится в char result[] в десятичной форме, в обратном порядке (младшая цифра в result[0]).
-    При обработке каждого бита: все цифры умножаются на 2, и добавляется текущий бит в младший разряд.
-    Этот метод прост и работает быстро для 96-битных чисел.
-*/
 
 // Добавление одной цифры к decimal.  unsigned long long = 64 bit
 int add_digit(s21_decimal* dec, unsigned int digit) {
@@ -100,8 +93,6 @@ int string_to_decimal(const char* str, s21_decimal* result) {
 }
 
 void print_decimal_to_hex(s21_decimal value_1) {
-    printf("    // ");
-    print_s21_decimal(value_1);
-    printf("s21_decimal value_1 = {{0x%08X, 0x%08X, 0x%08X, 0x%08X}};\n", 
+    printf("{{0x%08X, 0x%08X, 0x%08X, 0x%08X}};\n", 
         value_1.bits[0], value_1.bits[1], value_1.bits[2], value_1.bits[3]);
 }

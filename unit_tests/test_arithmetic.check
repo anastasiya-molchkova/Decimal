@@ -386,8 +386,27 @@ ck_assert_int_eq(result.bits[0], 999999);
 
 
 #test s21_sub_test27
+    // -7.9228162514264337593543950335
+    s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x801C0000}};
+    // 0.00000000000004
+    s21_decimal value_2 = {{0x00000004, 0x00000000, 0x00000000, 0x000E0000}};
+    // -7.922816251426473759354395034
+    s21_decimal value_exp = {{0xD364199A, 0x9999BDFA, 0x19999999, 0x801B0000}};
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+    ck_assert_int_eq(s21_is_equal(result, value_exp), 1);
 
 
+#test s21_sub_test28
+    // -7.9228162514264337593543950335
+    s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x801C0000}};
+    // 7.922816251426433759354395032
+    s21_decimal value_2 = {{0x99999998, 0x99999999, 0x19999999, 0x001B0000}};
+    // -15.845632502852867518708790066
+    s21_decimal value_exp = {{0x33333332, 0x33333333, 0x33333333, 0x801B0000}};
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_sub(value_1, value_2, &result), OK);
+    ck_assert_int_eq(s21_is_equal(result, value_exp), 1);
 
 // ##################################################################### //
 // ----------------------------- s21_mul ------------------------------- //
@@ -535,22 +554,41 @@ ck_assert_int_eq(result.bits[0], 999999);
     // Проверяем, что округлилось в большую сторону
     ck_assert_msg(result.bits[0] != 0, "Обычное округление не сработало");
 
-//поправить на максимальное число + 0.5 для проверки банк. округления
-// #test s21_mul_test16
-//     // Банковское округление: 2.5 * 1 → 2 (так как .5 и чётное целое)
-//     s21_decimal value_1 = {{25, 0, 0, (1 << 16)}}; // 2.5
-//     s21_decimal value_2 = {{1, 0, 0, 0}};
-//     s21_decimal result = {0};
-//     ck_assert_int_eq(s21_mul(value_1, value_2, &result), OK);
-//     ck_assert_int_eq(result.bits[0], 2);
+#test s21_mul_test16
+    // 7.9228162514264337593543950335
+    s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x001C0000}};
+    // 0.1
+    s21_decimal value_2 = {{0x00000001, 0x00000000, 0x00000000, 0x00010000}};
+    // 0.7922816251426433759354395034
+    s21_decimal value_exp = {{0x9999999A, 0x99999999, 0x19999999, 0x001C0000}};
 
-// #test s21_mul_test17
-//     // Банковское округление: 3.5 * 1 → 4 (так как .5 и нечётное → вверх)
-//     s21_decimal value_1 = {{35, 0, 0, (1 << 16)}}; // 3.5
-//     s21_decimal value_2 = {{1, 0, 0, 0}};
-//     s21_decimal result = {0};
-//     ck_assert_int_eq(s21_mul(value_1, value_2, &result), OK);
-//     ck_assert_int_eq(result.bits[0], 4);
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_mul(value_1, value_2, &result), OK);
+    ck_assert_int_eq(s21_is_equal(result, value_exp), 1);
+
+#test s21_mul_test17
+    // 0.000000000000004
+    s21_decimal value_1 = {{0x00000004, 0x00000000, 0x00000000, 0x000F0000}};
+    // 0.00000000000004
+    s21_decimal value_2 = {{0x00000004, 0x00000000, 0x00000000, 0x000E0000}};
+    // 0.0000000000000000000000000002
+    s21_decimal value_exp = {{0x00000002, 0x00000000, 0x00000000, 0x001C0000}};
+
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_mul(value_1, value_2, &result), OK);
+    ck_assert_int_eq(s21_is_equal(result, value_exp), 1);
+
+#test s21_mul_test18
+    // -7.9228162514264337593543950335
+    s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x801C0000}};
+    // 0.00000000000004
+    s21_decimal value_2 = {{0x00000004, 0x00000000, 0x00000000, 0x000E0000}};
+    // -0.0000000000003169126500570574
+    s21_decimal value_exp = {{0xC35095CE, 0x000B424D, 0x00000000, 0x801C0000}};
+
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_mul(value_1, value_2, &result), OK);
+    ck_assert_int_eq(s21_is_equal(result, value_exp), 1);
 
 // ##################################################################### //
 // ----------------------------- s21_div ------------------------------- //
@@ -642,31 +680,15 @@ ck_assert_int_eq(result.bits[0], 999999);
     ck_assert_int_eq(result.bits[0], 25);
     ck_assert_int_eq(result.scale, 2);
 
-// #test s21_div_test10
-//     // 1 / 3 → проверка обычного округления (0.333...)
-//     s21_decimal value_1 = {{1, 0, 0, 0}};
-//     s21_decimal value_2 = {{3, 0, 0, 0}};
-//     s21_decimal result = {0};
-//     ck_assert_int_eq(s21_div(value_1, value_2, &result), OK);
-//     ck_assert_int_le((result.scale), 28);
+#test s21_div_test10
+    // 1 / 3 → проверка обычного округления (0.333...)
+    s21_decimal value_1 = {{1, 0, 0, 0}};
+    s21_decimal value_2 = {{3, 0, 0, 0}};
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_div(value_1, value_2, &result), OK);
+    ck_assert_int_le((result.scale), 28);
 
-// #test s21_div_test11
-//     // Банковское округление: 5 / 2 = 2.5 → 2 (так как чётное)
-//     s21_decimal value_1 = {{5, 0, 0, 0}};
-//     s21_decimal value_2 = {{2, 0, 0, 0}};
-//     s21_decimal result = {0};
-//     ck_assert_int_eq(s21_div(value_1, value_2, &result), OK);
-//     ck_assert_int_eq(result.bits[0], 2);
-
-// #test s21_div_test12
-//     // Банковское округление: 7 / 2 = 3.5 → 4 (нечётное)
-//     s21_decimal value_1 = {{7, 0, 0, 0}};
-//     s21_decimal value_2 = {{2, 0, 0, 0}};
-//     s21_decimal result = {0};
-//     ck_assert_int_eq(s21_div(value_1, value_2, &result), OK);
-//     ck_assert_int_eq(result.bits[0], 4);
-
-#test s21_div_test13
+#test s21_div_test11
     // 0.0001 / 0.01 = 0.01 (scale=2) — проверка вычитания scale
     s21_decimal value_1 = {{1, 0, 0, (4 << 16)}};
     s21_decimal value_2 = {{1, 0, 0, (2 << 16)}};
@@ -675,7 +697,7 @@ ck_assert_int_eq(result.bits[0], 999999);
     ck_assert_int_eq(result.bits[0], 1);
     ck_assert_int_eq(result.scale, 2);
 
-#test s21_div_test14
+#test s21_div_test12
     // scale при делении на очень маленькое число
     // 1 / 0.0000000000000000000000000001
     s21_decimal value_1 = {{1, 0, 0, 0}};
@@ -686,3 +708,68 @@ ck_assert_int_eq(result.bits[0], 999999);
     ck_assert_int_eq(result.bits[2], 0b00100000010011111100111001011110);
     ck_assert_int_eq(result.bits[1], 0b00111110001001010000001001100001);
     ck_assert_int_eq(result.bits[0], 0b00010000000000000000000000000000);
+
+#test s21_div_test13
+    // -7.9228162514264337593543950335
+    s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x801C0000}};
+    // 0.00000000000004
+    s21_decimal value_2 = {{0x00000004, 0x00000000, 0x00000000, 0x000E0000}};
+    // -198070406285660.84398385987584
+    s21_decimal value_exp = {{0x00000000, 0x00000000, 0x40000000, 0x800E0000}};
+
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_div(value_1, value_2, &result), OK);
+    ck_assert_int_eq(s21_is_equal(result, value_exp), 1);
+
+#test s21_div_test14
+    // -0.00879
+    s21_decimal value_1 = {{0x0000036F, 0x00000000, 0x00000000, 0x80050000}};
+    // 0.123456
+    s21_decimal value_2 = {{0x0001E240, 0x00000000, 0x00000000, 0x00060000}};
+    // -0.0711994556765163297045101089
+    s21_decimal value_exp = {{0x10FA3A21, 0x431B186B, 0x024CF2B6, 0x801C0000}};
+
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_div(value_1, value_2, &result), OK);
+    ck_assert_int_eq(s21_is_equal(result, value_exp), 1);
+
+#test s21_div_test15
+    // 7.9228162514264337593543950335
+    s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x001C0000}};
+    // 10
+    s21_decimal value_2 = {{0x0000000A, 0x00000000, 0x00000000, 0x00000000}};
+    // 0.7922816251426433759354395034
+    s21_decimal value_exp = {{0x9999999A, 0x99999999, 0x19999999, 0x001C0000}};
+
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_div(value_1, value_2, &result), OK);
+    ck_assert_int_eq(s21_is_equal(result, value_exp), 1);
+
+#test s21_div_test16
+    // 0.7922816251426433759354395033
+    s21_decimal value_1 = {{0x99999999, 0x99999999, 0x19999999, 0x001C0000}};
+    // 79228162514264337593543950335
+    s21_decimal value_2 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000}};
+
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_div(value_1, value_2, &result), OK);
+
+#test s21_div_test17
+    // 79228162514264337593543950335
+    s21_decimal value_1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000}};
+    // 0.00000000000001
+    s21_decimal value_2 = {{0x00000001, 0x00000000, 0x00000000, 0x000E0000}};
+
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_div(value_1, value_2, &result), IS_TOO_LARGE);
+
+#test s21_div_test18
+    // 0.0000000000000000000000000009
+    s21_decimal value_1 = {{0x00000009, 0x00000000, 0x00000000, 0x001C0000}};
+    // 99
+    s21_decimal value_2 = {{0x00000063, 0x00000000, 0x00000000, 0x00000000}};
+
+    s21_decimal result = {0};
+    ck_assert_int_eq(s21_div(value_1, value_2, &result), OK);
+
+
