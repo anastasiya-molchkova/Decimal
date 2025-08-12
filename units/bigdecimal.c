@@ -207,43 +207,63 @@ int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
     bigdec_make_zero(result);
     value_1.is_negative = 0;
     value_2.is_negative = 0;
-    big_decimal ostatok = value_1;;
+    big_decimal ostatok = value_1;
+    big_decimal result_ = {0}, res = {0};
     unsigned ost = value_1.bits[0] | value_1.bits[1] | value_1.bits[2] | value_1.bits[3] | value_1.bits[4] | value_1.bits[5] | value_1.bits[6] ;
-    unsigned flag = 0;
+    unsigned flag = 95;
     int shift, scale = 0;
 
-    while (ost!=0 && flag==0 )
+    while (ost!=0 && flag<96 )
     {  
+
         shift = max_nonzero_bit(value_1) - max_nonzero_bit(value_2);
         if(shift>0) bigdec_shift_left(&value_2, shift);
+        bigdec_make_zero(&res);
         
-        while(shift>=0 && ost>0){
-            bigdec_shift_left(result, 1);
+        while(shift>=0 && ost!=0){
+            
+            
+
+            bigdec_shift_left(&res, 1);
             if(bigdec_comparison(value_1, value_2)!=-1) {
                 
                 bigdec_sub_mantissa(value_1, value_2, &ostatok);
                 ost = ostatok.bits[0] | ostatok.bits[1] | ostatok.bits[2] | ostatok.bits[3] | ostatok.bits[4] | ostatok.bits[5] | ostatok.bits[6] ;
-                bigdec_set_bit(result, 0, 1);
+                bigdec_set_bit(&res, 0, 1);
             } else { 
-                bigdec_set_bit(result, 0, 0);
+                bigdec_set_bit(&res, 0, 0);
             }
             
-            if(shift>=0 && ost==0) bigdec_shift_left(result, shift);
+            if(shift>0 && ost==0) {bigdec_shift_left(&res, shift); shift = 0; }
             shift--;
             if(shift>=0 && ost!=0){bigdec_shift_right(&value_2, 1);}
             value_1 = ostatok;
+
         }    
 
-        if(shift<0 && ost!=0) { bigdec_multiply_by_10(&ostatok); scale++;bigdec_multiply_by_10(result);}
+        if(shift<0 && ost!=0) { 
+            bigdec_multiply_by_10(&ostatok);
+            value_1 = ostatok;
+            scale++;
+            bigdec_multiply_by_10(&result_);
+            bigdec_add_mantissa(result_, res, result);
+            result_ = *result;
+        }
 
-        flag = bigdec_get_bit(*result, bits_in_big_mantissa-1);
-        value_1 = ostatok;
+        if(shift<0 && ost==0) { 
+            bigdec_multiply_by_10(&result_);
+            bigdec_add_mantissa(result_, res, result);
+        }
+
+        flag = max_nonzero_bit(*result);
+        //value_1 = ostatok;
 
     } 
     result->scale = scale;
 
     return 0;
 }
+
 
 res_code bigdec_div_by_10(big_decimal* value, unsigned *remainder){
     big_decimal result = {0};
@@ -313,7 +333,7 @@ res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
                 big_dec.scale = scale_ + res_.scale;
                 for(unsigned i = 0; i< ints_in_big_mantissa; i--) { big_dec.bits[i]=res_.bits[i]; res_.bits[i]=0;}
             }
-            else {bigdec_div_by_10(&big_dec, &ost); big_dec.scale--;}
+            else {bigdec_div_by_10(&big_dec, &ost); big_dec.scale--;};
         }
     } 
 
@@ -345,7 +365,7 @@ void bigdec_mul_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *
 }
 
 void bigdec_round(big_decimal *value) {
-    big_decimal one = { {1, 0, 0, 0, 0, 0, 0} };
+    big_decimal one = { {1, 0, 0, 0, 0, 0, 0,0} };
     unsigned ost;
     big_decimal a = *value;
     bigdec_div_by_10(value, &ost);
