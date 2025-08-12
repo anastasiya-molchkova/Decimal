@@ -31,7 +31,7 @@ typedef union {
     };
 } s21_decimal;
 
-static const s21_decimal max_decimal = {{0x0, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF}};
+static const s21_decimal max_decimal = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
 
 typedef union {
     unsigned bits[INTS_IN_BIGDECIMAL];
@@ -119,7 +119,6 @@ res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec);              
 void bigdec_mul_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result); //умножение мантисс
 void bigdec_round(big_decimal *value);
 void bigdec_make_zero(big_decimal* value);
-int max_nonzero_bit(big_decimal value);
 
 // функции для печати
 void printBinary(const unsigned int x);
