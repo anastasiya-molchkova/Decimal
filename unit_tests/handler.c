@@ -159,3 +159,44 @@ void test_is_not_equal(s21_decimal decimal1, s21_decimal decimal2, int check) {
 
     ck_assert_int_eq(code, check);
 }
+
+void test_round(s21_decimal decimal, s21_decimal decimal_check) {
+    s21_decimal result;
+
+    int code = s21_round(decimal, &result);
+
+    ck_assert_int_eq(code, OK);
+    ck_assert_int_eq(s21_is_equal(result, decimal_check), 1);
+    ck_assert_int_eq(decimal_check.is_negative, result.is_negative);
+}
+
+void test_floor(s21_decimal decimal, s21_decimal decimal_check) {
+    s21_decimal result;
+
+    int code = s21_floor(decimal, &result);
+
+    ck_assert_int_eq(code, OK);
+    ck_assert_int_eq(s21_is_equal(result, decimal_check), 1);
+    ck_assert_int_eq(decimal_check.is_negative, result.is_negative);
+}
+
+
+void test_negate(s21_decimal decimal, s21_decimal decimal_check) {
+    s21_decimal result;
+
+    int code = s21_negate(decimal, &result);
+
+    ck_assert_int_eq(code, OK);
+    ck_assert_int_eq(s21_is_equal(result, decimal_check), 1);
+    ck_assert_int_eq(decimal_check.is_negative, result.is_negative);
+}
+
+void test_truncate(s21_decimal decimal, s21_decimal decimal_check) {
+    s21_decimal result;
+
+    int code = s21_truncate(decimal, &result);
+
+    ck_assert_int_eq(code, OK);
+    ck_assert_int_eq(s21_is_equal(result, decimal_check), 1);
+    ck_assert_int_eq(decimal_check.is_negative, result.is_negative);
+}
