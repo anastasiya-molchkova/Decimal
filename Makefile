@@ -1,6 +1,8 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
-GCOV_FLAGS = -Wno-coverage-invalid-line-number -fprofile-arcs -ftest-coverage
+# GCOV_FLAGS = -Wno-coverage-invalid-line-number -fprofile-arcs -ftest-coverage
+GCOV_FLAGS = -fprofile-arcs -ftest-coverage
+# GCOV_FLAGS = -Werror -fprofile-arcs -ftest-coverage
 UNAME := $(shell uname -s)
 LDFLAGS = -lcheck -lm -lpthread
 MEMTEST_EXEC = leaks -atExit --
@@ -41,6 +43,7 @@ gcov_report: clean
 	$(CC) $(CFLAGS) $(GCOV_FLAGS) $(UNIT_TEST_DIR)/$(TESTS_C) $(SRC) -o $(GCOV_DIR)/$(TEST_EXEC) $(LDFLAGS)
 	./$(GCOV_DIR)/$(TEST_EXEC)
 	lcov -t "$(UNIT_TEST_DIR)/$(TEST_EXEC)" -o $(GCOV_DIR)/coverage.info -c -d . --exclude "*.check"
+	lcov --remove $(GCOV_DIR)/coverage.info "*/unit_tests/*" -o $(GCOV_DIR)/coverage.info
 	genhtml -o $(GCOV_DIR)/report $(GCOV_DIR)/coverage.info
 	@echo "=============================================="
 	@echo "Отчёт покрытия успешно сгенерирован!"
@@ -67,8 +70,8 @@ cpptest:
 
 clang:
 	@cp ../materials/linters/.clang-format .
-	clang-format -n *.h *.c c_sharp/*.c sprintf/*.c string_func/*.c
-	clang-format -i *.h *.c c_sharp/*.c sprintf/*.c string_func/*.c
+	clang-format -n *.h *.c units/*.c
+	clang-format -i *.h *.c units/*.c
 
 memtest: all
 	$(CC) $(CFLAGS) memtest.c s21_decimal.a -o memtest
