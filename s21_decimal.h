@@ -126,6 +126,7 @@ void printDecimalBinary(const s21_decimal num);
 void printDecimalAsInts(const s21_decimal num); 
 void printBigDecimalBinary(const big_decimal num, const char *ints);
 void print_s21_decimal(const s21_decimal value);
+void print_s21_bigdecimal(const big_decimal value);
 int string_to_decimal(const char* str, s21_decimal* result);
 void print_decimal_to_hex(s21_decimal value_1);
 

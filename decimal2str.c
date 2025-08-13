@@ -48,6 +48,38 @@ void print_s21_decimal(const s21_decimal value) {
     putchar('\n');
 }
 
+void print_s21_bigdecimal(const big_decimal value) {
+    char result[300] = {0}; 
+    int len = 1; // начинаем с 0
+
+    for (int i = 6; i >= 0; --i) {
+        for (int j = 31; j >= 0; --j) {
+            int carry = (value.bits[i] >> j) & 1;
+
+            for (int k = 0; k < len; ++k) {
+                int val = result[k] * 2 + carry;
+                result[k] = val % 10;
+                carry = val / 10;
+            }
+
+            if (carry) {
+                result[len++] = carry;
+            }
+        }
+    }
+
+    if (value.scale >= len)
+        len = value.scale + 1;
+    // Печатаем число в правильном порядке
+    if (value.is_negative) printf("-");
+    for (int i = len - 1; i >= 0; --i) {
+        if (i == value.scale - 1)
+            putchar('.');
+        putchar(result[i] + '0');
+    }
+    putchar('\n');
+}
+
 // Добавление одной цифры к decimal.  unsigned long long = 64 bit
 int add_digit(s21_decimal* dec, unsigned int digit) {
   unsigned long long sum = (unsigned long long)dec->bits[0] + digit;
