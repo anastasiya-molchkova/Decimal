@@ -226,10 +226,10 @@ int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
     big_decimal ostatok = value_1;
     big_decimal result_ = {0}, res = {0};
     unsigned ost = value_1.bits[0] | value_1.bits[1] | value_1.bits[2] | value_1.bits[3] | value_1.bits[4] | value_1.bits[5] | value_1.bits[6] ;
-    unsigned flag = 95;
+    unsigned flag = 0;
     int shift, scale = 0;
 
-    while (ost!=0 && flag<96 )
+    while (ost!=0 && flag<188 )
     {  
 
         shift = max_nonzero_bit(value_1) - max_nonzero_bit(value_2);
@@ -271,7 +271,7 @@ int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
         }
 
         flag = max_nonzero_bit(*result);
-        if(flag>=96) scale--;
+        if(flag>=188) scale--;
         //value_1 = ostatok;
 
     } 
