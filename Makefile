@@ -1,8 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
-# GCOV_FLAGS = -Wno-coverage-invalid-line-number -fprofile-arcs -ftest-coverage
 GCOV_FLAGS = -fprofile-arcs -ftest-coverage
-# GCOV_FLAGS = -Werror -fprofile-arcs -ftest-coverage
 UNAME := $(shell uname -s)
 LDFLAGS = -lcheck -lm -lpthread
 MEMTEST_EXEC = leaks -atExit --
