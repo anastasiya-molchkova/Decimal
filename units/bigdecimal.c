@@ -229,13 +229,16 @@ int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
     unsigned flag = 0;
     int shift, scale = 0;
 
-    while (ost!=0 && flag<188 )
+    while (ost!=0 && flag<192 )
     {  
-
+        // printf("scale %d \n", scale);
+        // printBigDecimalBinary(*result, "");
         shift = max_nonzero_bit(value_1) - max_nonzero_bit(value_2);
         if(shift>0) bigdec_shift_left(&value_2, shift);
         bigdec_make_zero(&res);
-        
+
+        // printf("scale %d shift %d \n", scale, shift);
+        // printBigDecimalBinary(*result, "");
         while(shift>=0 && ost!=0){
             
 
@@ -271,8 +274,11 @@ int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
         }
 
         flag = max_nonzero_bit(*result);
-        if(flag>=188) scale--;
+        if(flag>=192) scale--;
         //value_1 = ostatok;
+
+        // printf("scale %d shift %d \n", scale, shift);
+        // printBigDecimalBinary(*result, "");
 
     } 
     result->scale = scale;
@@ -319,20 +325,26 @@ res_code bigdec_div_by_10(big_decimal* value, unsigned *remainder){
 res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
     make_zero_decimal(dec);
     res_code res = -1;
-    unsigned ost, is_negat;
+    unsigned ost = 0, is_negat; 
+    long double ost_ = 0;
 
     is_negat = big_dec.is_negative;
     big_dec.is_negative = 0;
-    // printf("vhod/n");
-    // printBigDecimalBinary(big_dec, "");
+
+    printf("vhod/n");
+    printBigDecimalBinary(big_dec, "");
+    print_s21_bigdecimal(big_dec);
     while((big_dec.scale>max_scale || max_nonzero_bit(big_dec)>95) && res == -1 ){   
-        
+        // printf("\n");
+        // printBigDecimalBinary(big_dec, "");
 
         //if(big_dec.scale==1 && max_nonzero_bit(big_dec)>95) {bigdec_round(&big_dec); }
-
-        if(max_nonzero_bit(big_dec)>95 && big_dec.scale==0 && is_negat==0) {res = IS_TOO_LARGE; dec->is_negative = is_negat;}
+        if(max_nonzero_bit(big_dec)<4 && big_dec.scale>max_scale && big_dec.mantissa[0]<5) {res = IS_TOO_SMALL; dec->is_negative = is_negat;}
+        //else if(max_nonzero_bit(big_dec)==0 && big_dec.scale==max_scale ) {res = IS_TOO_SMALL; dec->is_negative = is_negat;}
+       
+        else if(max_nonzero_bit(big_dec)>95 && big_dec.scale==0 && is_negat==0) {res = IS_TOO_LARGE; dec->is_negative = is_negat;}
         else if(max_nonzero_bit(big_dec)>95 && big_dec.scale==0 && is_negat==1) {res = IS_TOO_SMALL; dec->is_negative = is_negat;}
-        else {
+        else { 
             // if(max_nonzero_bit(big_dec)<96) {
             //     bigdec_div_mantissa(big_dec, ten, &res_);
             //     scale_ = big_dec.scale-1;
@@ -340,19 +352,32 @@ res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
             //     for(unsigned i = 0; i< ints_in_big_mantissa; i--) { big_dec.bits[i]=res_.bits[i]; res_.bits[i]=0;}
             // }
             // else {bigdec_div_by_10(&big_dec, &ost); big_dec.scale--;};
+            //ost_ = ost;
             bigdec_div_by_10(&big_dec, &ost); 
-            //printf("\nost %d div \n", ost);
-            //printBigDecimalBinary(big_dec, "");
-            if(max_nonzero_bit(big_dec) <= bits_in_mantissa){
+
+            if(ost_>0) {
+                if((ost_-(int)ost_)/10 <0.5) ost_ = 0.4; 
+                else if((ost_-(int)ost_)/10 >0.5) ost_ = 0.6;}
+
+            ost_ = ost_/10 + ost;
+            printf("\nost_ %Lf ost %d div  \n", ost_, ost);
+            printBigDecimalBinary(big_dec, "");
+            print_s21_bigdecimal(big_dec);
+            if(max_nonzero_bit(big_dec) < bits_in_mantissa && big_dec.scale<=max_scale){
                 big_decimal a = big_dec;
                 unsigned scale = big_dec.scale;
-                if(ost > 5 || (is_odd(a) && (ost == 5))) 
-                    bigdec_add_mantissa(a, one, &big_dec); 
+                if(ost_ > 5 || (is_odd(a) && (ost_ == 5))) {
+                     bigdec_add_mantissa(a, one, &big_dec); }
                 big_dec.scale=scale;
+                // printf("round\n");
+                // printBigDecimalBinary(big_dec, "");
+
             }
-            // printf("round");
+            if(max_nonzero_bit(big_dec)==0 && big_dec.scale==max_scale ) {res = IS_TOO_SMALL; dec->is_negative = is_negat;}
+            // printf("round\n");
             // printBigDecimalBinary(big_dec, "");
         }
+        
     } 
 
     if(big_dec.scale<29 && max_nonzero_bit(big_dec)<96 && res == -1) { //!!!!
