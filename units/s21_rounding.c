@@ -36,10 +36,10 @@ int round_by_type(int (*round_type)(s21_decimal, s21_decimal*), s21_decimal valu
     res_code res = OK;
     if (result == NULL) res = CALCULATION_ERR;
     s21_decimal int_dec = zero_dec;                     // целая часть положительного числа
+    s21_bool minus = value.is_negative;
 
     if (res == OK && !is_zero(value))
     {
-        s21_bool minus = value.is_negative;
         value.is_negative = 0;
 
         // получение обрезанной целой части и дробной части
@@ -62,11 +62,14 @@ int round_by_type(int (*round_type)(s21_decimal, s21_decimal*), s21_decimal valu
             // frac_part >= 0.5 => прибавляем 1 (здесь нет банковского округления!)
             if (s21_is_greater_or_equal(frac_part, half))
                 res = s21_add(int_dec, one, &int_dec);
-        }
-        if (minus && res == OK)                          // знак минус, если он был и всё ок
-            int_dec.is_negative = TRUE;
+        }           
     }
-    if (res == OK) *result = int_dec;
+    if (res == OK)
+    {
+        if (minus) int_dec.is_negative = TRUE;
+        *result = int_dec;
+    }
+     
     return res;
 }
 
