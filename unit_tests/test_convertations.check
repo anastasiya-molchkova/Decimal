@@ -340,7 +340,7 @@
 
 // big negative exponent
 #test float_to_decimal_29
-    float flt = 0.000000000000000000000078652464646f;       // 7.865247E-23
+    float flt = 0.000000000000000000000078652464646f;       // 7.86525E-23
     //printf("\n\n   %.6E\n\n", flt);
     s21_decimal dec;
     res_code res = s21_from_float_to_decimal(flt, &dec);
@@ -410,6 +410,48 @@
     ck_assert_uint_eq(dec.high, 0);
     ck_assert_uint_eq(dec.scale, 28);
     ck_assert_uint_eq(dec.is_negative, 0);
+
+#test float_to_decimal_nasa_793
+    // 1.79480092E-26
+    float flt = 1.79480092E-26;
+    s21_decimal dec;
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    // 0.0000000000000000000000000179
+    ck_assert_uint_eq(dec.low, 179);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 28);
+    ck_assert_uint_eq(dec.is_negative, 0);
+    //s21_decimal decimal_check = {{0xB3, 0x0, 0x0, 0x1C0000}};
+
+#test float_to_decimal_nasa_1057
+    // 2.98218484E-23
+    float flt = 2.98218484E-23;   // 2.98218E-23
+    s21_decimal dec;
+    res_code res = s21_from_float_to_decimal(flt, &dec);
+    ck_assert_int_eq(res, OK);
+    // 0.0000000000000000000000298218
+    ck_assert_uint_eq(dec.low, 298218);
+    ck_assert_uint_eq(dec.middle, 0);
+    ck_assert_uint_eq(dec.high, 0);
+    ck_assert_uint_eq(dec.scale, 28);
+    ck_assert_uint_eq(dec.is_negative, 0);
+    //s21_decimal decimal_check = {{0x48CEA, 0x0, 0x0, 0x1C0000}};
+
+// #test float_to_decimal_nasa_75
+//     // 9.61645806E-28
+//     float flt = 9.61645806E-28;   // 9.616458E-28
+//     s21_decimal dec;
+//     res_code res = s21_from_float_to_decimal(flt, &dec);
+//     ck_assert_int_eq(res, OK);
+//     // 0.000000000000000000000000001
+//     ck_assert_uint_eq(dec.low, 1);
+//     ck_assert_uint_eq(dec.middle, 0);
+//     ck_assert_uint_eq(dec.high, 0);
+//     ck_assert_uint_eq(dec.scale, 27);
+//     ck_assert_uint_eq(dec.is_negative, 0);
+//     //s21_decimal decimal_check = {{0x1, 0x0, 0x0, 0x1B0000}};
 
 // ##################################################################### //
 // -------------------------- int to decimal---------------------------- //
@@ -887,3 +929,83 @@
     res_code res = s21_from_decimal_to_float(dec, &flt);
     ck_assert_int_eq(res, OK);
     ck_assert_float_eq(flt, -0.000000e+00);
+
+// #test decimal_to_float_nasa_1283
+//     // 1.0000001788139343261718750
+//     s21_decimal dec = {{0x8603D8DE, 0x2EE4C08A, 0x84595, 0x190000}};
+//     float flt;
+//     res_code res = s21_from_decimal_to_float(dec, &flt);
+//     ck_assert_int_eq(res, OK);
+//     ck_assert_float_eq(flt, 1.0000001788139343261718750f);    // 1.000000E+00
+
+// #test decimal_to_float_nasa_1284
+//     // -1.0000001788139343261718750
+//     s21_decimal dec = {{0x8603D8DE, 0x2EE4C08A, 0x84595, 0x80190000}};
+//     float flt;
+//     res_code res = s21_from_decimal_to_float(dec, &flt);
+//     ck_assert_int_eq(res, OK);
+//     ck_assert_float_eq(flt, -1.0000001788139343261718750);
+
+#test decimal_to_float_nasa_1291
+    // 27670117210075957249
+    s21_decimal dec = {{0x801, 0x80000100, 0x1, 0x0}};
+    float flt;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 27670117210075957249.0f);
+
+#test decimal_to_float_nasa_1292
+    // -27670117210075957249
+    s21_decimal dec = {{0x801, 0x80000100, 0x1, 0x80000000}};
+    float flt;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -27670117210075957249.0f);
+
+#test decimal_to_float_nasa_1295
+    // 27670117210075957248
+    s21_decimal dec = {{0x800, 0x80000100, 0x1, 0x0}};
+    float flt;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 27670117210075957248.0f);
+
+#test decimal_to_float_nasa_1296
+    // -27670117210075957248
+    s21_decimal dec = {{0x800, 0x80000100, 0x1, 0x80000000}};
+    float flt;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -27670117210075957248.0f);
+
+#test decimal_to_float_nasa_1349
+    // 79228160153081091760674832384
+    s21_decimal dec = {{0x0, 0xFFFFFC00, 0xFFFFFF7F, 0x0}};
+    float flt;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 79228160153081091760674832384.0f);
+
+#test decimal_to_float_nasa_1350
+    // -79228160153081091760674832384
+    s21_decimal dec = {{0x0, 0xFFFFFC00, 0xFFFFFF7F, 0x80000000}};
+    float flt;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -79228160153081091760674832384.0f);
+
+#test decimal_to_float_nasa_1351
+    // 79228160153081091760674832383
+    s21_decimal dec = {{0xFFFFFFFF, 0xFFFFFBFF, 0xFFFFFF7F, 0x0}};
+    float flt;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, 79228160153081091760674832383.0f);
+
+#test decimal_to_float_nasa_1352
+    // -79228160153081091760674832383
+    s21_decimal dec = {{0xFFFFFFFF, 0xFFFFFBFF, 0xFFFFFF7F, 0x80000000}};
+    float flt;
+    res_code res = s21_from_decimal_to_float(dec, &flt);
+    ck_assert_int_eq(res, OK);
+    ck_assert_float_eq(flt, -79228160153081091760674832383.0f);

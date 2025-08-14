@@ -99,19 +99,6 @@ s21_bool is_too_small(const int exp)
     return too_small;
 }
 
-// приведение экспоненты < -28 к 28 за счёт уменьшения significand
-unsigned significand_to_mantissa(unsigned significand, int* exp)
-{
-    while (is_too_small(*exp))  // -exp > 28
-    {
-        unsigned remainder = significand % 10;
-        significand /= 10;
-        if (remainder >= 5) significand++;
-        ++(*exp);
-    }
-    return significand;
-}
-
 // Преобразование из float в s21_decimal
 int s21_from_float_to_decimal(float src, s21_decimal *dst)
 {
@@ -127,7 +114,7 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
             src = -src;
         }
 
-        const int precision = 6;
+        int precision = 6;
         int exp = 0;
         unsigned significand = significand_from_float(src, precision, &exp);
 
@@ -135,7 +122,18 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
             res = IS_TOO_SMALL;
         else
         {
-            exp -= precision;
+            if (is_too_small(exp - precision))
+            {
+                exp -= precision;
+                // int prvs_exp = exp;
+                // int small_exp = exp - precision;
+                precision += (exp + max_scale);
+                significand = significand_from_float(src, precision, &exp);
+                // if (exp != prvs_exp)
+                //     exp = (int)(-max_scale+1);
+            }
+            else 
+                exp -= precision;
             dst->low = significand;         // 7-значное число, точно влезет в low
         }
     
@@ -147,10 +145,8 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
             dst->scale = 0;
         }
         if (exp < 0 && res == OK)          // while выше не выполнялся
-        {
-            dst->low = significand_to_mantissa(significand, &exp);
             dst->scale = (unsigned)(-exp);
-        }
+
         if (res != OK) make_zero_decimal(dst);
     }
     return (res == OK)?OK:CONVERTATION_ERR;
