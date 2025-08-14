@@ -64,6 +64,7 @@ unsigned significand_from_float(const float src, const unsigned precision, int* 
     // достаём экспоненту:
     const unsigned ind_E = strcspn(str_scntfc_not, "E");
     unsigned str_ind = ind_E + 2;                          //  индекс начала значения экспоненты
+    *exp = 0;
     while (str_scntfc_not[str_ind])
     {
         *exp *= 10;
@@ -81,7 +82,7 @@ unsigned significand_from_float(const float src, const unsigned precision, int* 
         significand *= 10;
         significand += (str_scntfc_not[str_ind] - '0');
     }
-
+    *exp -= precision;    // т.к. в exp учтена лишь первая цифра significand
     free(str_scntfc_not);
     return significand;
 }
@@ -91,11 +92,8 @@ s21_bool is_too_small(const int exp)
 {
     s21_bool too_small = FALSE;
     if (exp < 0)
-    {
-        unsigned exp_to_scale = (unsigned)(-exp);
-        if (exp_to_scale > max_scale)
+        if ((unsigned)(-exp) > max_scale)
             too_small = TRUE;
-    }
     return too_small;
 }
 
@@ -108,33 +106,26 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
 
     if (res == OK && !is_small_float(src))
     {
-        if (src < 0)
-        {
+        if (src < 0) {
             dst->is_negative = TRUE;
             src = -src;
         }
-
         int precision = 6;
         int exp = 0;
         unsigned significand = significand_from_float(src, precision, &exp);
 
-        if (is_too_small(exp))
+        if (is_too_small(exp+precision))
             res = IS_TOO_SMALL;
         else
         {
-            if (is_too_small(exp - precision))
+            if (is_too_small(exp))  // придётся обрезать significand до части, которая влезет в скейл
             {
-                exp -= precision;
-                // int prvs_exp = exp;
-                // int small_exp = exp - precision;
-                precision += (exp + max_scale);
+                precision += (exp + max_scale);  // уменьшаем точность до той, что влезет в скейл
                 significand = significand_from_float(src, precision, &exp);
-                // if (exp != prvs_exp)
-                //     exp = (int)(-max_scale+1);
             }
-            else 
-                exp -= precision;
-            dst->low = significand;         // 7-значное число, точно влезет в low
+            dst->low = significand;              // 7-значное число, точно влезет в low
+            if (exp < 0) 
+                dst->scale = (unsigned)(-exp);
         }
     
         while (exp > 0 && res == OK)
@@ -144,9 +135,6 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst)
             exp--;
             dst->scale = 0;
         }
-        if (exp < 0 && res == OK)          // while выше не выполнялся
-            dst->scale = (unsigned)(-exp);
-
         if (res != OK) make_zero_decimal(dst);
     }
     return (res == OK)?OK:CONVERTATION_ERR;
@@ -211,8 +199,8 @@ int s21_from_decimal_to_float(s21_decimal src, float *dst)
             long double tmp = big_float;
             if (is_one)
                 big_float += pow_of_2(i);
-            if (big_float < tmp)        // сомнительная, но проверка на переполнение
-                res = IS_TOO_LARGE;
+            // if (big_float < tmp)        // сомнительная, но проверка на переполнение
+            //     res = IS_TOO_LARGE;
         }
         if (res == OK)
         {

@@ -439,19 +439,19 @@
     ck_assert_uint_eq(dec.is_negative, 0);
     //s21_decimal decimal_check = {{0x48CEA, 0x0, 0x0, 0x1C0000}};
 
-// #test float_to_decimal_nasa_75
-//     // 9.61645806E-28
-//     float flt = 9.61645806E-28;   // 9.616458E-28
-//     s21_decimal dec;
-//     res_code res = s21_from_float_to_decimal(flt, &dec);
-//     ck_assert_int_eq(res, OK);
-//     // 0.000000000000000000000000001
-//     ck_assert_uint_eq(dec.low, 1);
-//     ck_assert_uint_eq(dec.middle, 0);
-//     ck_assert_uint_eq(dec.high, 0);
-//     ck_assert_uint_eq(dec.scale, 27);
-//     ck_assert_uint_eq(dec.is_negative, 0);
-//     //s21_decimal decimal_check = {{0x1, 0x0, 0x0, 0x1B0000}};
+ #test float_to_decimal_nasa_75
+     // 9.61645806E-28
+     float flt = 9.61645806E-28;   // 9.616458E-28
+     s21_decimal dec;
+     res_code res = s21_from_float_to_decimal(flt, &dec);
+     ck_assert_int_eq(res, OK);
+     // 0.000000000000000000000000001
+     ck_assert_uint_eq(dec.low, 1);
+     ck_assert_uint_eq(dec.middle, 0);
+     ck_assert_uint_eq(dec.high, 0);
+     ck_assert_uint_eq(dec.scale, 27);
+     ck_assert_uint_eq(dec.is_negative, 0);
+     //s21_decimal decimal_check = {{0x1, 0x0, 0x0, 0x1B0000}};
 
 // ##################################################################### //
 // -------------------------- int to decimal---------------------------- //
