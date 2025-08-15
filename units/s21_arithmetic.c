@@ -89,8 +89,7 @@ int s21_mul(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
     bigdec_mul_mantissa(bd_val1, bd_val2, &bd_res);
     bd_res.is_negative = value_1.is_negative ^ value_2.is_negative;
     bd_res.scale = value_1.scale + value_2.scale; 
-// printf("bd_res scale: %u\n", bd_res.scale);
-// print_s21_bigdecimal(bd_res);
+
     res = bigdec_to_decimal(bd_res, result);
     }
 
