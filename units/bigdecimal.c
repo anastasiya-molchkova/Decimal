@@ -225,145 +225,151 @@ int bigdec_sub_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *r
     return 0;
 }
 
-//деление мантисс
+unsigned remainder_after_sub(const big_decimal bd)
+{
+    unsigned res = bd.bits[0];
+    for (unsigned i = 1; i < ints_in_big_mantissa; i++)
+        res |= bd.bits[i];
+    return res;
+}
+
+// деление мантисс
 int bigdec_div_mantissa(big_decimal value_1, big_decimal value_2, big_decimal *result) {
     make_zero_bigdec(result);
     value_1.is_negative = 0;
     value_2.is_negative = 0;
-    big_decimal rem = value_1;
+    big_decimal bd_rem = value_1;
     big_decimal result_ = {0}, res = {0};
-    unsigned ost = value_1.bits[0] | value_1.bits[1] | value_1.bits[2] | value_1.bits[3] | value_1.bits[4] | value_1.bits[5] | value_1.bits[6] ;
-    unsigned flag = 0;
+    unsigned rem = remainder_after_sub(value_1);
+    unsigned max_1_bit = 0;
     int shift, scale = 0;
 
-    while (ost!=0 && flag<192 )
+    while (rem != 0 && max_1_bit < 2 * bits_in_mantissa)
     {  
         shift = max_nonzero_bit(value_1) - max_nonzero_bit(value_2);
-        if(shift>0) bigdec_shift_left(&value_2, shift);
+        if(shift > 0) bigdec_shift_left(&value_2, shift);
         make_zero_bigdec(&res);
 
-        while(shift>=0 && ost!=0){
+        while (shift >= 0 && rem != 0) {
             bigdec_shift_left(&res, 1);
-            if(bigdec_comparison(value_1, value_2)!=-1) {
-                bigdec_sub_mantissa(value_1, value_2, &rem);
-                ost = rem.bits[0] | rem.bits[1] | rem.bits[2] | rem.bits[3] | rem.bits[4] | rem.bits[5] | rem.bits[6] ;
+            if (bigdec_comparison(value_1, value_2) != -1) {
+                bigdec_sub_mantissa(value_1, value_2, &bd_rem);
+                rem = remainder_after_sub(bd_rem);
                 bigdec_set_bit(&res, 0, 1);
             } 
             else bigdec_set_bit(&res, 0, 0);
             
-            if(shift>0 && ost==0) {bigdec_shift_left(&res, shift); shift = 0; }
+            if (shift > 0 && rem == 0) {bigdec_shift_left(&res, shift); shift = 0;}
             shift--;
-            if(shift>=0 && ost!=0){bigdec_shift_right(&value_2, 1);}
-            value_1 = rem;
+            if (shift >= 0 && rem != 0) bigdec_shift_right(&value_2, 1);
+            value_1 = bd_rem;
         }    
 
-        if(shift<0 && ost!=0) { 
-            bigdec_multiply_by_10(&rem);
-            value_1 = rem;
+        if(shift < 0 && rem != 0) { 
+            bigdec_multiply_by_10(&bd_rem);
+            value_1 = bd_rem;
             scale++;
             bigdec_multiply_by_10(&result_);
             bigdec_add_mantissa(result_, res, result);
             result_ = *result;
         }
 
-        if(shift<0 && ost==0) { 
+        if(shift < 0 && rem == 0) { 
             bigdec_multiply_by_10(&result_);
             bigdec_add_mantissa(result_, res, result);
         }
 
-        flag = max_nonzero_bit(*result);
-        if(flag>=192) scale--;
+        max_1_bit = max_nonzero_bit(*result);
+        if (max_1_bit >= 2 * bits_in_mantissa) scale--;
     } 
     result->scale = scale;
 
     return 0;
 }
 
-//деление на 10 нацело с остатком
+// деление на 10 нацело с остатком
 void bigdec_div_by_10(big_decimal* value, unsigned *remainder){
     big_decimal result = {0};
     big_decimal bd_rem = *value;
-    big_decimal value_1 = *value;
-    unsigned rem = value_1.bits[0] | value_1.bits[1] | value_1.bits[2] | value_1.bits[3] | value_1.bits[4] | value_1.bits[5] | value_1.bits[6] ;
-    //unsigned flag = 0;
-    int shift;
+    big_decimal value_copy = *value;
+    unsigned rem = remainder_after_sub(value_copy);
+    int shift = max_nonzero_bit(value_copy) - ints_in_mantissa;
     big_decimal ten = { {10, 0, 0, 0, 0, 0, 0, 0} };
 
-    shift = max_nonzero_bit(value_1)-3;
     bigdec_shift_left(&ten, shift);
 
-    while (rem != 0 && shift>=0 ) {
+    while (rem != 0 && shift >= 0 ) {
         bigdec_shift_left(&result, 1);
-        if(bigdec_comparison(value_1, ten)!=-1) {
-            
-            bigdec_sub_mantissa(value_1, ten, &bd_rem);
-            rem = bd_rem.bits[0] | bd_rem.bits[1] | bd_rem.bits[2] | bd_rem.bits[3] | bd_rem.bits[4] | bd_rem.bits[5] | bd_rem.bits[6] ;
+        if (bigdec_comparison(value_copy, ten) >= 0) {
+            bigdec_sub_mantissa(value_copy, ten, &bd_rem);
+            rem = remainder_after_sub(bd_rem);
             bigdec_set_bit(&result, 0, 1);
-        } else { 
-            bigdec_set_bit(&result, 0, 0);
-        }
+        } else bigdec_set_bit(&result, 0, 0);
         
-        if(shift>0 && rem == 0){bigdec_shift_left(&result, shift); shift = 0;} 
+        if(shift > 0 && rem == 0) {
+            bigdec_shift_left(&result, shift); 
+            shift = 0;
+        } 
         shift--;
-        if(shift>=0 && rem != 0){bigdec_shift_right(&ten, 1); value_1 = bd_rem;} 
-        
+        if(shift >= 0 && rem != 0) {
+            bigdec_shift_right(&ten, 1); 
+            value_copy = bd_rem;
+        } 
     }
-    for(int i = 0; i<INTS_IN_BIGDECIMAL-1; i++) value->bits[i] = result.bits[i];
+    for(unsigned i = 0; i < ints_in_big_mantissa; i++) 
+        value->bits[i] = result.bits[i];
     value->scale--;
     *remainder = rem;
+}
+
+void set_dec_by_bigdec(const big_decimal big, s21_decimal* dec)
+{
+    dec->low = big.mantissa[0];
+    dec->middle = big.mantissa[1];
+    dec->high = big.mantissa[2];
+    dec->lower_word = big.lower_word;
+    dec->scale = big.scale;
+    dec->zero = big.zero;
 }
 
 res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
     make_zero_decimal(dec);
     res_code res = -1;
-    unsigned ost = 0; 
-    long double ost_ = 0;
-
-    unsigned is_negat = big_dec.is_negative;
+    unsigned rem = 0; 
+    long double frac_rem = 0;
+    unsigned minus = big_dec.is_negative;
     big_dec.is_negative = 0;
-
-    while((big_dec.scale>max_scale || max_nonzero_bit(big_dec)>95) && res == -1 ){   
-        if(max_nonzero_bit(big_dec)<4 && big_dec.scale>max_scale && big_dec.mantissa[0]<5) {res = IS_TOO_SMALL; dec->is_negative = is_negat;}
-
-        else if(max_nonzero_bit(big_dec)>95 && big_dec.scale==0 && is_negat==0) {res = IS_TOO_LARGE; dec->is_negative = is_negat;}
-        else if(max_nonzero_bit(big_dec)>95 && big_dec.scale==0 && is_negat==1) {res = IS_TOO_SMALL; dec->is_negative = is_negat;}
+    
+    unsigned max_1_bit = max_nonzero_bit(big_dec);
+    while((big_dec.scale>max_scale || max_1_bit > (bits_in_mantissa - 1)) && res == -1 ){   
+        if(max_1_bit < 4 && big_dec.scale>max_scale && (big_dec.mantissa[0] < 5)) {res = IS_TOO_SMALL; dec->is_negative = minus;}
+        else if(max_1_bit > (bits_in_mantissa - 1) && big_dec.scale == 0 && minus == 0) {res = IS_TOO_LARGE; dec->is_negative = minus;}
+        else if(max_1_bit > (bits_in_mantissa - 1) && big_dec.scale == 0 && minus == 1) {res = IS_TOO_SMALL; dec->is_negative = minus;}
         else { 
-            bigdec_div_by_10(&big_dec, &ost); 
+            bigdec_div_by_10(&big_dec, &rem); 
 
-            if(ost_>0) {
-                if((ost_-(int)ost_)/10 <0.5) ost_ = 0.4; 
-                else if((ost_-(int)ost_)/10 >0.5) ost_ = 0.6;}
-            ost_ = ost_/10 + ost;
-           
-            if(max_nonzero_bit(big_dec) < bits_in_mantissa && big_dec.scale<=max_scale){
-                big_decimal a = big_dec;
-                unsigned scale = big_dec.scale;
-                if(ost_ > 5 || (is_odd(a) && (ost_ == 5))) {
-                     bigdec_add_mantissa(a, one, &big_dec); }
-                big_dec.scale=scale;
+            if(frac_rem > 0) {
+                const float small_rem = 0.1;
+                const float big_rem = 0.9;
+                if ((frac_rem-(int)frac_rem)/10 < 0.5) frac_rem = small_rem; 
+                else if((frac_rem-(int)frac_rem)/10 > 0.5) frac_rem = big_rem;
             }
+            frac_rem = frac_rem/10 + rem;
+           
+            if(max_nonzero_bit(big_dec) < bits_in_mantissa && (big_dec.scale <= max_scale)){
+                unsigned scale = big_dec.scale;
+                if(frac_rem > 5 || (is_odd(big_dec) && (frac_rem == 5)))
+                     bigdec_add_mantissa(big_dec, one, &big_dec);
+                big_dec.scale = scale;
+            }
+            max_1_bit = max_nonzero_bit(big_dec);
         }
-        if(max_nonzero_bit(big_dec)==0 && big_dec.scale==max_scale && ost_>0 && !is_odd(big_dec)) {res = IS_TOO_SMALL; dec->is_negative = is_negat;}
+        if((max_1_bit == 0) && (big_dec.scale == max_scale) && (frac_rem > 0) && !is_odd(big_dec)) {res = IS_TOO_SMALL; dec->is_negative = minus;}
     }
-    if(big_dec.scale<29 && max_nonzero_bit(big_dec)<96 && res == -1) { //!!!!
-        dec->low = big_dec.mantissa[0];
-        dec->middle = big_dec.mantissa[1];
-        dec->high = big_dec.mantissa[2];
-        dec->lower_word = big_dec.lower_word;
-        dec->scale = big_dec.scale;
-        dec->zero = big_dec.zero;
-        dec->is_negative = is_negat;
+    if((res == -1) && (big_dec.scale <= max_scale) && (max_1_bit < bits_in_mantissa)) {
+        set_dec_by_bigdec(big_dec, dec);
+        dec->is_negative = minus;
         res = OK;
     }
-
     return res;
 }
-
-// void bigdec_round(big_decimal *dec) {
-//     unsigned remainder = 0;
-//     big_decimal init_dec = *dec;
-
-//     bigdec_div_by_10(dec, &remainder);
-//     if (remainder > 5 || (is_odd(*dec) && (remainder == 5))) 
-//         bigdec_add_mantissa(init_dec, one, dec);
-// }
