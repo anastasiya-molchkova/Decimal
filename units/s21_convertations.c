@@ -196,7 +196,7 @@ int s21_from_decimal_to_float(s21_decimal src, float *dst)
         for (unsigned i = 0; (i < bits_in_mantissa) && (res == OK); i++)
         {
             s21_bool is_one = get_bit(src, i);
-            long double tmp = big_float;
+            // long double tmp = big_float;
             if (is_one)
                 big_float += pow_of_2(i);
             // if (big_float < tmp)        // сомнительная, но проверка на переполнение
