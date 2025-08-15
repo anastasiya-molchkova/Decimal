@@ -162,3 +162,48 @@ res_code div_by_10(const s21_decimal value_1, s21_decimal *quotient, unsigned *r
     *remainder = rem;
     return res;
 }
+
+// ФУНКЦИИ ПЕЧАТИ НА ЭКРАН: ____________________________________________________________________
+
+void print_italic_1()
+{
+    printf("\033[3m1\033[0m");
+}
+
+// выводит на экран  число типа unsigned int в двоичной записи    -> *((unsigned*)&num)
+void printBinary(const unsigned num) {
+    for (int i = bits_in_int - 1; i >= 0; i--) {
+        if (((num >> i) & 1) == 0) {
+             printf("0");
+        } else {
+            print_italic_1();
+        }
+        // printf("%d", (num >> i) & 1);
+        if (i % bits_in_byte == 0) printf(" ");
+    }
+    printf("\n");
+}
+
+// выводит на экран decimal число в двоичной записи
+void printDecimalBinary(const s21_decimal num) {
+    for(int i = ints_in_mantissa; i >= 0; i--) {
+        printf("[%d] ", i);
+        printBinary(num.bits[i]);
+    }
+}
+
+// выводит на экран decimal  как инты
+void printDecimalAsInts(const s21_decimal num) {
+    if (num.is_negative) putc('-', stdout);
+    for(int i = ints_in_mantissa-1; i >= 0; i--)
+        printf("%u ", num.bits[i]);
+    printf("scale = %u\n", num.scale);
+}
+
+void printBigDecimalBinary(const big_decimal num, const char *ints) {
+    for(int i = INTS_IN_BIGDECIMAL - 1; i >= 0; i--) {
+        if (strlen(ints) && strchr(ints, '0' + i) == NULL) continue; // Пропускаем индексы, не указанные в строке
+        printf("[%d] ", i);
+        printBinary(num.bits[i]);
+    }
+}

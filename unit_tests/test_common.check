@@ -196,6 +196,19 @@ ck_assert_int_eq(value.bits[3], 0);
 // ----------------------------- div_by_10   --------------------------- //
 // ##################################################################### //
 
+//поделить 0 на 10. ожидание: OK
+#test div_by_10_test0
+s21_decimal value = {0};
+s21_decimal quotient = {0};
+unsigned remainder = 0;
+int res;
+
+res = div_by_10(value, &quotient, &remainder);
+
+ck_assert_int_eq(res, OK);
+ck_assert_int_eq(quotient.bits[0], 0);
+ck_assert_int_eq(quotient.scale, 0);
+
 //поделить 1 на 10. ожидание: OK scale = 1, quotient = 0, remainder = 1
 #test div_by_10_test1
 s21_decimal value = {0};
