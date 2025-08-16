@@ -75,7 +75,6 @@ int decimal_shift_left(s21_decimal *value, unsigned shift) {
         if (overflow != 0)
             res = IS_TOO_LARGE;
     }
-
     return res;
 }
 
@@ -104,9 +103,8 @@ int add_decimal_mantissa(s21_decimal value_1, s21_decimal value_2, s21_decimal *
 res_code decimal_multiply_by_10(s21_decimal* value) {
     res_code res = OK;
     
-    if (value->scale >= max_scale) {
+    if (value->scale >= max_scale)
         res = IS_TOO_LARGE;
-    }
     
     s21_decimal dec1 = *value; 
     s21_decimal dec2 = *value; 
@@ -133,13 +131,13 @@ res_code div_by_10(const s21_decimal value_1, s21_decimal *quotient, unsigned *r
     quot.bits[3] = value_1.bits[3];
     ten.bits[0] = 10;
     
-    if (is_zero(value_1)) {
+    if (is_zero(value_1))
         res = OK;
-    } else if (s21_is_less(s21_mod(value_1), ten)) {
+    else if (s21_is_less(s21_mod(value_1), ten)) {
         //проверка что число 0 < x < 10
-        if (value_1.scale == max_scale) {
+        if (value_1.scale == max_scale)
             res = IS_TOO_SMALL;    // деление на 10 невозможно. Число слишком маленькое
-        } else {
+        else {
             rem = value_1.bits[0]; // остаток равен делимому
             quot.bits[0] = 0;      // частное равно 0.
             quot.scale = value_1.scale + 1; // увеличиваем scale на 1, т.к. делим на 10
@@ -151,11 +149,9 @@ res_code div_by_10(const s21_decimal value_1, s21_decimal *quotient, unsigned *r
             if (rem >= 10) {
                 rem -= 10;
                 set_bit(&quot, i, 1);
-            } else {
+            } else
                 set_bit(&quot, i, 0);
-            }
         }
-        
     }
 
     *quotient = quot;
