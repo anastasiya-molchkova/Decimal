@@ -2,7 +2,6 @@
 #define S21_DECIMAL_H
 
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>   // для конвертации из float в decimal
 #include <limits.h>   // для граничных значений типов (при преобразованиях)
 

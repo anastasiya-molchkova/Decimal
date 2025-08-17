@@ -366,7 +366,7 @@ res_code bigdec_to_decimal(big_decimal big_dec, s21_decimal* dec) {
             }
             max_1_bit = max_nonzero_bit(big_dec);
         }
-        if ((max_1_bit == 0) && (big_dec.scale == max_scale) && (frac_rem > 0) && !is_odd(big_dec)) {res = IS_TOO_SMALL; dec->is_negative = minus;}
+        if ((max_1_bit == 0) && (big_dec.scale == max_scale) && (frac_rem > 0)) {res = IS_TOO_SMALL; dec->is_negative = minus;}
     }
     if ((res == -1) && (big_dec.scale <= max_scale) && (max_1_bit < bits_in_mantissa)) {
         set_dec_by_bigdec(big_dec, dec);
