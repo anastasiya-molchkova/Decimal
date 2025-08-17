@@ -6,8 +6,8 @@ int multiply_by_10(s21_decimal *value) {
 
     s21_decimal dec1 = *value; 
     s21_decimal dec2 = *value; 
-    if (res == OK)
-        res = decimal_shift_left(&dec1, 3);  // умножение на 8
+
+    res = decimal_shift_left(&dec1, 3);  // умножение на 8
     if (res == OK) 
         res = decimal_shift_left(&dec2, 1);  // умножение на 2
     if (res == OK) 

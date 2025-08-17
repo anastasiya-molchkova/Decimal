@@ -73,7 +73,7 @@ clean:
 
 cpptest:
 	cppcheck --enable=all --suppress=missingIncludeSystem *.h
-	cppcheck --enable=all --suppress=missingIncludeSystem *.c c_sharp/*.c sprintf/*.c string_func/*.c
+	cppcheck --enable=all --suppress=missingIncludeSystem *.c units/*.c
 
 clang:
 	cp ../materials/linters/.clang-format .

@@ -189,12 +189,11 @@ long double pow_of_2(const unsigned n)
 int s21_from_decimal_to_float(s21_decimal src, float *dst)
 {
     if (!dst) return CONVERTATION_ERR;
-    res_code res = OK;
     *dst = 0.0;
     if (!is_zero(src))
     {
         long double big_float = 0;
-        for (unsigned i = 0; (i < bits_in_mantissa) && (res == OK); i++)
+        for (unsigned i = 0; i < bits_in_mantissa; i++)
         {
             s21_bool is_one = get_bit(src, i);
             // long double tmp = big_float;
@@ -203,15 +202,12 @@ int s21_from_decimal_to_float(s21_decimal src, float *dst)
             // if (big_float < tmp)        // сомнительная, но проверка на переполнение
             //     res = IS_TOO_LARGE;
         }
-        if (res == OK)
-        {
-            unsigned scale = src.scale;
-            while (scale--) big_float /= 10;
-            *dst = (float)big_float;
-        }
+        unsigned scale = src.scale;
+        while (scale--) big_float /= 10;
+        *dst = (float)big_float;
     }
-    if (src.is_negative && res == OK)
+    if (src.is_negative)
         *dst *= -1;
 
-    return (res == OK)?OK:CONVERTATION_ERR;
+    return OK;
 }
