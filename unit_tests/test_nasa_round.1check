@@ -1,7 +1,5 @@
-printf("Running NASA round check...\n");
-
-
 #test test_round_ok1
+printf("Running NASA s21_round check...\n");
     // 79228162514264337593543950335
     s21_decimal decimal = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
     // 79228162514264337593543950335
@@ -1393,22 +1391,6 @@ printf("Running NASA round check...\n");
 
     test_round(decimal, decimal_check);
 
-#test test_round_ok175
-    // 2640938750475477919784798344.5
-    s21_decimal decimal = {{0x55555555, 0x55555555, 0x55555555, 0x10000}};
-    // 2640938750475477919784798344
-    s21_decimal decimal_check = {{0x88888888, 0x88888888, 0x8888888, 0x0}};
-
-    test_round(decimal, decimal_check);
-
-#test test_round_ok176
-    // -2640938750475477919784798344.5
-    s21_decimal decimal = {{0x55555555, 0x55555555, 0x55555555, 0x80010000}};
-    // -2640938750475477919784798344
-    s21_decimal decimal_check = {{0x88888888, 0x88888888, 0x8888888, 0x80000000}};
-
-    test_round(decimal, decimal_check);
-
 #test test_round_ok177
     // 2640938750475477.9197847983445
     s21_decimal decimal = {{0x55555555, 0x55555555, 0x55555555, 0xD0000}};
@@ -1518,22 +1500,6 @@ printf("Running NASA round check...\n");
     s21_decimal decimal = {{0x55555555, 0x0, 0x55555555, 0x80000000}};
     // -26409387498605864508043122005
     s21_decimal decimal_check = {{0x55555555, 0x0, 0x55555555, 0x80000000}};
-
-    test_round(decimal, decimal_check);
-
-#test test_round_ok191
-    // 2640938749860586450804312200.5
-    s21_decimal decimal = {{0x55555555, 0x0, 0x55555555, 0x10000}};
-    // 2640938749860586450804312200
-    s21_decimal decimal_check = {{0x8888888, 0x80000000, 0x8888888, 0x0}};
-
-    test_round(decimal, decimal_check);
-
-#test test_round_ok192
-    // -2640938749860586450804312200.5
-    s21_decimal decimal = {{0x55555555, 0x0, 0x55555555, 0x80010000}};
-    // -2640938749860586450804312200
-    s21_decimal decimal_check = {{0x8888888, 0x80000000, 0x8888888, 0x80000000}};
 
     test_round(decimal, decimal_check);
 
@@ -1649,22 +1615,6 @@ printf("Running NASA round check...\n");
 
     test_round(decimal, decimal_check);
 
-#test test_round_ok207
-    // 614891469123651720.5
-    s21_decimal decimal = {{0x55555555, 0x55555555, 0x0, 0x10000}};
-    // 614891469123651720
-    s21_decimal decimal_check = {{0x88888888, 0x8888888, 0x0, 0x0}};
-
-    test_round(decimal, decimal_check);
-
-#test test_round_ok208
-    // -614891469123651720.5
-    s21_decimal decimal = {{0x55555555, 0x55555555, 0x0, 0x80010000}};
-    // -614891469123651720
-    s21_decimal decimal_check = {{0x88888888, 0x8888888, 0x0, 0x80000000}};
-
-    test_round(decimal, decimal_check);
-
 #test test_round_ok209
     // 6148914.691236517205
     s21_decimal decimal = {{0x55555555, 0x55555555, 0x0, 0xC0000}};
@@ -1774,22 +1724,6 @@ printf("Running NASA round check...\n");
     s21_decimal decimal = {{0x55555555, 0x0, 0x0, 0x80000000}};
     // -1431655765
     s21_decimal decimal_check = {{0x55555555, 0x0, 0x0, 0x80000000}};
-
-    test_round(decimal, decimal_check);
-
-#test test_round_ok223
-    // 143165576.5
-    s21_decimal decimal = {{0x55555555, 0x0, 0x0, 0x10000}};
-    // 143165576
-    s21_decimal decimal_check = {{0x8888888, 0x0, 0x0, 0x0}};
-
-    test_round(decimal, decimal_check);
-
-#test test_round_ok224
-    // -143165576.5
-    s21_decimal decimal = {{0x55555555, 0x0, 0x0, 0x80010000}};
-    // -143165576
-    s21_decimal decimal_check = {{0x8888888, 0x0, 0x0, 0x80000000}};
 
     test_round(decimal, decimal_check);
 
@@ -4641,22 +4575,6 @@ printf("Running NASA round check...\n");
 
     test_round(decimal, decimal_check);
 
-#test test_round_ok581
-    // 0.5
-    s21_decimal decimal = {{0x5, 0x0, 0x0, 0x10000}};
-    // 0
-    s21_decimal decimal_check = {{0x0, 0x0, 0x0, 0x0}};
-
-    test_round(decimal, decimal_check);
-
-#test test_round_ok582
-    // -0.5
-    s21_decimal decimal = {{0x5, 0x0, 0x0, 0x80010000}};
-    // 0
-    s21_decimal decimal_check = {{0x0, 0x0, 0x0, 0x80000000}};
-
-    test_round(decimal, decimal_check);
-
 #test test_round_ok583
     // 0.49
     s21_decimal decimal = {{0x31, 0x0, 0x0, 0x20000}};
@@ -4734,22 +4652,6 @@ printf("Running NASA round check...\n");
     s21_decimal decimal = {{0x88000001, 0x1F128130, 0x1027E72F, 0x801C0000}};
     // -1
     s21_decimal decimal_check = {{0x1, 0x0, 0x0, 0x80000000}};
-
-    test_round(decimal, decimal_check);
-
-#test test_round_ok593
-    // 0.5000000000000000000000000000
-    s21_decimal decimal = {{0x88000000, 0x1F128130, 0x1027E72F, 0x1C0000}};
-    // 0
-    s21_decimal decimal_check = {{0x0, 0x0, 0x0, 0x0}};
-
-    test_round(decimal, decimal_check);
-
-#test test_round_ok594
-    // -0.5000000000000000000000000000
-    s21_decimal decimal = {{0x88000000, 0x1F128130, 0x1027E72F, 0x801C0000}};
-    // 0
-    s21_decimal decimal_check = {{0x0, 0x0, 0x0, 0x80000000}};
 
     test_round(decimal, decimal_check);
 

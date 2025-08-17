@@ -1,6 +1,5 @@
-printf("Running NASA negate check...\n");
-
 #test test_negate_ok1
+printf("Running NASA s21_negate check...\n");
     // 79228162514264337593543950335
     s21_decimal decimal = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
     // -79228162514264337593543950335

@@ -11,6 +11,7 @@ SRC = common.c $(wildcard units/*.c)
 
 UNIT_TEST_DIR = unit_tests
 TESTS_CHECK = $(wildcard $(UNIT_TEST_DIR)/*.check)
+TESTS_CHECK_HUGE = $(UNIT_TEST_DIR)/test_1_header.check $(wildcard $(UNIT_TEST_DIR)/*.1check)
 TESTS_C = tests.c
 TEST_EXEC = tests.run
 
@@ -53,6 +54,15 @@ $(OBJ_DIR)/%.o: %.c
 	@$(CC) $(CFLAGS) -c $< -o $@
 
 test: all $(TEST_EXEC)
+	@echo "*";
+	@echo "Start of tests\n"
+	@./$(UNIT_TEST_DIR)/$(TEST_EXEC)
+
+hugetest: all
+	@echo "*\c";
+	@checkmk $(TESTS_CHECK_HUGE) > $(UNIT_TEST_DIR)/$(TESTS_C)
+	@echo "*\c";
+	@$(CC) $(CFLAGS) $(UNIT_TEST_DIR)/$(TESTS_C) -o $(UNIT_TEST_DIR)/$(TEST_EXEC) s21_decimal.a $(LDFLAGS)
 	@echo "*";
 	@echo "Start of tests\n"
 	@./$(UNIT_TEST_DIR)/$(TEST_EXEC)

@@ -1,6 +1,5 @@
-printf("Running NASA is_not_equal check...\n");
-
 #test test_is_not_equal_ok1
+printf("Running NASA is_not_equal check...\n");
     // 79228162514264337593543950335
     s21_decimal decimal1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
     // 79228162514264337593543950335

@@ -1,6 +1,5 @@
-printf("Testing NASA s21_from_decimal_to_int...\n");
-
 #test test_from_decimal_to_int_ok1
+    printf("Testing NASA s21_from_decimal_to_int...\n");
     // 792281625.14264337593543950335
     s21_decimal decimal = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x140000}};
     int check = 792281625;

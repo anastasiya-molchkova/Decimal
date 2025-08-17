@@ -2,6 +2,7 @@
 // ----------------------------- s21_negate   --------------------------- //
 // ##################################################################### //
 #test s21_negate_test
+printf("Testing common...\n");
 s21_decimal value, result= {0};
 value.is_negative = 1;
 s21_negate(value, &result);

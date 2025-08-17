@@ -1,4 +1,5 @@
 #test nasa_test_add23
+    printf("Testing NASA s21_add...\n");
     // 79228162514264337593543950335
     s21_decimal decimal1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
     // 1.0000000000000000000000000001

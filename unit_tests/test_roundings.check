@@ -4,6 +4,7 @@
 
 // zero
 #test truncate_1
+printf("Testing truncation...\n");
     s21_decimal dec, round_result;
     make_zero_decimal(&dec);
     res_code res = s21_truncate(dec, &round_result);

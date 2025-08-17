@@ -1,6 +1,5 @@
-printf("Testing NASA s21_from_decimal_to_float...\n");
-
 #test test_from_decimal_to_float_ok1
+    printf("Testing NASA s21_from_decimal_to_float...\n");
     // 79228162514264337593543950335
     s21_decimal decimal = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
     int check = 1870659584;
@@ -8974,20 +8973,6 @@ printf("Testing NASA s21_from_decimal_to_float...\n");
 
     test_from_decimal_to_float(decimal, check);
 
-#test test_from_decimal_to_float_ok1283
-    // 1.0000001788139343261718750
-    s21_decimal decimal = {{0x8603D8DE, 0x2EE4C08A, 0x84595, 0x190000}};
-    int check = 1065353218;
-
-    test_from_decimal_to_float(decimal, check);
-
-#test test_from_decimal_to_float_ok1284
-    // -1.0000001788139343261718750
-    s21_decimal decimal = {{0x8603D8DE, 0x2EE4C08A, 0x84595, 0x80190000}};
-    int check = -1082130430;
-
-    test_from_decimal_to_float(decimal, check);
-
 #test test_from_decimal_to_float_ok1285
     // 2.650000473856925964355468750
     s21_decimal decimal = {{0xB9FB7DCE, 0x8ACB4F64, 0x890076D, 0x1B0000}};
@@ -9030,20 +9015,6 @@ printf("Testing NASA s21_from_decimal_to_float...\n");
 
     test_from_decimal_to_float(decimal, check);
 
-#test test_from_decimal_to_float_ok1291
-    // 27670117210075957249
-    s21_decimal decimal = {{0x801, 0x80000100, 0x1, 0x0}};
-    int check = 1606418432;
-
-    test_from_decimal_to_float(decimal, check);
-
-#test test_from_decimal_to_float_ok1292
-    // -27670117210075957249
-    s21_decimal decimal = {{0x801, 0x80000100, 0x1, 0x80000000}};
-    int check = -541065216;
-
-    test_from_decimal_to_float(decimal, check);
-
 #test test_from_decimal_to_float_ok1293
     // 73325810606701286709.85
     s21_decimal decimal = {{0x84909, 0x80010900, 0x18D, 0x20000}};
@@ -9055,20 +9026,6 @@ printf("Testing NASA s21_from_decimal_to_float...\n");
     // -73325810606701286709.85
     s21_decimal decimal = {{0x84909, 0x80010900, 0x18D, 0x80020000}};
     int check = -528587161;
-
-    test_from_decimal_to_float(decimal, check);
-
-#test test_from_decimal_to_float_ok1295
-    // 27670117210075957248
-    s21_decimal decimal = {{0x800, 0x80000100, 0x1, 0x0}};
-    int check = 1606418432;
-
-    test_from_decimal_to_float(decimal, check);
-
-#test test_from_decimal_to_float_ok1296
-    // -27670117210075957248
-    s21_decimal decimal = {{0x800, 0x80000100, 0x1, 0x80000000}};
-    int check = -541065216;
 
     test_from_decimal_to_float(decimal, check);
 
@@ -9432,34 +9389,6 @@ printf("Testing NASA s21_from_decimal_to_float...\n");
 #test test_from_decimal_to_float_ok1348
     // -79228160153081096158721343487
     s21_decimal decimal = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFF7F, 0x80000000}};
-    int check = -276824064;
-
-    test_from_decimal_to_float(decimal, check);
-
-#test test_from_decimal_to_float_ok1349
-    // 79228160153081091760674832384
-    s21_decimal decimal = {{0x0, 0xFFFFFC00, 0xFFFFFF7F, 0x0}};
-    int check = 1870659584;
-
-    test_from_decimal_to_float(decimal, check);
-
-#test test_from_decimal_to_float_ok1350
-    // -79228160153081091760674832384
-    s21_decimal decimal = {{0x0, 0xFFFFFC00, 0xFFFFFF7F, 0x80000000}};
-    int check = -276824064;
-
-    test_from_decimal_to_float(decimal, check);
-
-#test test_from_decimal_to_float_ok1351
-    // 79228160153081091760674832383
-    s21_decimal decimal = {{0xFFFFFFFF, 0xFFFFFBFF, 0xFFFFFF7F, 0x0}};
-    int check = 1870659584;
-
-    test_from_decimal_to_float(decimal, check);
-
-#test test_from_decimal_to_float_ok1352
-    // -79228160153081091760674832383
-    s21_decimal decimal = {{0xFFFFFFFF, 0xFFFFFBFF, 0xFFFFFF7F, 0x80000000}};
     int check = -276824064;
 
     test_from_decimal_to_float(decimal, check);

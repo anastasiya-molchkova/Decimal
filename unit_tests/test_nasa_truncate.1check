@@ -1,7 +1,5 @@
-printf("Running NASA truncate check...\n");
-
-
 #test test_truncate_ok1
+printf("Running NASA s21_truncate check...\n");
     // 79228162514264337593543950335
     s21_decimal decimal = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
     // 79228162514264337593543950335

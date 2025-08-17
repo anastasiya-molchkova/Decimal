@@ -1,5 +1,5 @@
-
 #test test_div1
+    printf("Testing NASA s21_div...\n");
     // 79228162514264337593543950335
     s21_decimal decimal1 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x0}};
     // 79228162514264337593543950335

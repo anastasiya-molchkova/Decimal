@@ -1,6 +1,5 @@
-printf("Testing NASA s21_from_float_to_decimal...\n");
-
 #test test_from_float_to_decimal_ok1
+    printf("Testing NASA s21_from_float_to_decimal...\n");
     // 2.28401628E-19
     int f = 545706772;
     // 0.0000000000000000002284016
