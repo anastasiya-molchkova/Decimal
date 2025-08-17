@@ -57,8 +57,9 @@ int s21_from_int_to_decimal(int src, s21_decimal *dst)
 unsigned significand_from_float(const float src, const unsigned precision, int* exp)
 {
     const unsigned significand_len = 1 + precision;        // *.precisionE+3
-    const unsigned scntfc_not_len = significand_len + 6;   // мантисса + точка + "E" + знак + двух или трёх значная экспонента
-    char* str_scntfc_not = (char*)calloc(sizeof(char), scntfc_not_len + 1);
+    // const unsigned scntfc_not_len = significand_len + 6;   // мантисса + точка + "E" + знак + двух или трёх значная экспонента
+    // char* str_scntfc_not = (char*)calloc(sizeof(char), scntfc_not_len + 1);
+    char str_scntfc_not[15] = {0}; // мантисса + точка + "E" + знак + двух или трёх значная экспонента
     sprintf(str_scntfc_not, "%.*E", precision, src);
 
     // достаём экспоненту:
@@ -83,7 +84,7 @@ unsigned significand_from_float(const float src, const unsigned precision, int* 
         significand += (str_scntfc_not[str_ind] - '0');
     }
     *exp -= precision;    // т.к. в exp учтена лишь первая цифра significand
-    free(str_scntfc_not);
+    // free(str_scntfc_not);
     return significand;
 }
 
